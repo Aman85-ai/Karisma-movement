@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,sans-serif;background:#e9edf3;display:flex;gap:56px;padding:48px 56px 40px;width:1020px;align-items:flex-start;flex-wrap:wrap}
+.cap{width:100%;text-align:center;font:700 26px Inter;color:#0f172a;margin-bottom:-28px}
+.wrap{display:flex;flex-direction:column;align-items:center;gap:14px}
+.label{font:600 15px Inter;color:#475569}
+.phone{width:390px;height:844px;background:#f5f7fb;border-radius:46px;border:10px solid #0f172a;overflow:hidden;position:relative;box-shadow:0 24px 60px rgba(15,23,42,.25)}
+.top{background:linear-gradient(135deg,#1d4ed8,#2563eb 60%,#3b82f6);color:#fff;padding:44px 20px 70px}
+.brand{font:500 13px Inter;opacity:.85;letter-spacing:.04em}
+.title{font:800 24px Inter;margin-top:2px}
+.search{margin-top:14px;background:rgba(255,255,255,.18);border-radius:14px;padding:12px 14px;font:500 14px Inter;color:#dbeafe;display:flex;gap:8px}
+.stats{display:flex;gap:10px;margin:-52px 16px 0;position:relative}
+.stat{flex:1;background:#fff;border-radius:16px;padding:12px 10px;box-shadow:0 6px 18px rgba(15,23,42,.08)}
+.stat b{display:block;font:800 24px Inter}
+.stat span{font:600 11px Inter;color:#64748b}
+.red b{color:#dc2626}.org b{color:#ea580c}.gry b{color:#64748b}
+.sec{font:700 13px Inter;color:#334155;margin:18px 20px 8px;text-transform:uppercase;letter-spacing:.06em;display:flex;justify-content:space-between}
+.sec i{font-style:normal;color:#2563eb;text-transform:none;letter-spacing:0}
+.card{background:#fff;margin:0 16px 10px;border-radius:18px;padding:14px 16px;box-shadow:0 4px 14px rgba(15,23,42,.06);border-left:5px solid #22c55e}
+.card.o{border-left-color:#f97316}
+.row1{display:flex;justify-content:space-between;align-items:center}
+.plate{font:800 19px Inter;color:#0f172a;letter-spacing:.02em}
+.model{font:600 12px Inter;color:#64748b;margin-left:6px}
+.tag{font:600 10.5px Inter;padding:3px 8px;border-radius:99px;background:#eff6ff;color:#1d4ed8}
+.tag.n{background:#f1f5f9;color:#64748b}
+.items{display:flex;gap:6px;margin-top:10px}
+.it{flex:1;border-radius:10px;padding:7px 8px;background:#f0fdf4}
+.it small{display:block;font:600 10px Inter;color:#64748b}
+.it b{font:700 12.5px Inter;color:#15803d}
+.it.o{background:#fff7ed}.it.o b{color:#c2410c}
+.it.x{background:#f8fafc}.it.x b{color:#94a3b8}
+.btn{margin-top:10px;width:100%;background:#2563eb;color:#fff;border-radius:12px;padding:10px;text-align:center;font:700 14px Inter}
+.nav{position:absolute;bottom:0;left:0;right:0;height:70px;background:#fff;border-top:1px solid #e2e8f0;display:flex;justify-content:space-around;align-items:center;font:600 11px Inter;color:#94a3b8}
+.nav .on{color:#2563eb}
+/* screen 2 */
+.dim{position:absolute;inset:0;background:rgba(15,23,42,.45)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:26px 26px 0 0;padding:12px 20px 26px}
+.grab{width:44px;height:5px;background:#cbd5e1;border-radius:9px;margin:0 auto 14px}
+.sh1{font:800 21px Inter;color:#0f172a}
+.sh2{font:500 13px Inter;color:#64748b;margin:2px 0 16px}
+.opt{display:flex;align-items:center;gap:12px;border:1.5px solid #e2e8f0;border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.opt.on{border-color:#2563eb;background:#eff6ff}
+.ck{width:22px;height:22px;border-radius:7px;border:2px solid #cbd5e1;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font:800 14px Inter}
+.on .ck{background:#2563eb;border-color:#2563eb}
+.opt > div:not(.ck){flex:1}
+.opt b{font:700 15px Inter;color:#0f172a;display:block}
+.opt span{font:500 12px Inter;color:#64748b;white-space:nowrap}
+.add{font:700 12px Inter;color:#1d4ed8;background:#dbeafe;padding:4px 9px;border-radius:99px}
+.save{margin-top:8px;background:#16a34a;color:#fff;border-radius:14px;padding:15px;text-align:center;font:800 16px Inter}
+.note{font:500 11.5px Inter;color:#64748b;text-align:center;margin-top:10px}
+</style></head><body>
+<div class="cap">Lakaran App: Karisma · Semak Tarikh Kereta</div>
+
+<div class="wrap"><div class="label">① Skrin Utama</div>
+<div class="phone">
+ <div class="top"><div class="brand">KARISMA CAR RENTAL</div><div class="title">Semak Tarikh Kereta</div>
+  <div class="search">🔍 Cari nombor plat… (cth: VJB)</div></div>
+ <div class="stats">
+  <div class="stat red"><b>0</b><span>🔴 ≤7 hari</span></div>
+  <div class="stat org"><b>1</b><span>🟠 ≤30 hari</span></div>
+  <div class="stat gry"><b>18</b><span>⚪ Tiada tarikh</span></div>
+ </div>
+ <div class="sec">Perlu urus <i>Lihat semua 48 ›</i></div>
+ <div class="card o">
+  <div class="row1"><div><span class="plate">VJB 8779</span><span class="model">CITY</span></div><span class="tag">Puspakom</span></div>
+  <div class="items">
+   <div class="it o"><small>Road Tax</small><b>12 hari</b></div>
+   <div class="it o"><small>Insurans</small><b>12 hari</b></div>
+   <div class="it o"><small>Puspakom</small><b>12 hari</b></div>
+  </div>
+  <div class="btn">✓ Dah Renew</div>
+ </div>
+ <div class="sec">Kereta lain</div>
+ <div class="card">
+  <div class="row1"><div><span class="plate">VHG 5263</span><span class="model">AXIA</span></div><span class="tag">Puspakom</span></div>
+  <div class="items"><div class="it"><small>Road Tax</small><b>41 hari</b></div><div class="it"><small>Insurans</small><b>41 hari</b></div><div class="it"><small>Puspakom</small><b>41 hari</b></div></div>
+ </div>
+ <div class="card">
+  <div class="row1"><div><span class="plate">VKG 6945</span><span class="model">AXIA</span></div><span class="tag n">Tiada Puspakom</span></div>
+  <div class="items"><div class="it"><small>Road Tax</small><b>96 hari</b></div><div class="it"><small>Insurans</small><b>96 hari</b></div><div class="it x"><small>Puspakom</small><b>—</b></div></div>
+ </div>
+ <div class="nav"><span class="on">● Utama</span><span>＋ Tambah</span><span>☰ Semua</span></div>
+</div></div>
+
+<div class="wrap"><div class="label">② Tekan "Dah Renew"</div>
+<div class="phone">
+ <div class="top"><div class="brand">KARISMA CAR RENTAL</div><div class="title">Semak Tarikh Kereta</div><div class="search">🔍 Cari nombor plat…</div></div>
+ <div class="dim"></div>
+ <div class="sheet">
+  <div class="grab"></div>
+  <div class="sh1">Dah Renew: VJB 8779</div>
+  <div class="sh2">CITY · Perlu Puspakom · Tandakan apa yang dah dibuat</div>
+  <div class="opt on"><div class="ck">✓</div><div><b>Road Tax</b><span>18 Dis 2026 → <b style="display:inline;font-size:12px;color:#1d4ed8">18 Jun 2027</b></span></div><span class="add">+6 bulan</span></div>
+  <div class="opt on"><div class="ck">✓</div><div><b>Insurans</b><span>18 Dis 2026 → <b style="display:inline;font-size:12px;color:#1d4ed8">18 Dis 2027</b></span></div><span class="add">+1 tahun</span></div>
+  <div class="opt on"><div class="ck">✓</div><div><b>Puspakom</b><span>18 Dis 2026 → <b style="display:inline;font-size:12px;color:#1d4ed8">18 Jun 2027</b></span></div><span class="add">+6 bulan</span></div>
+  <div class="save">Simpan</div>
+  <div class="note">Tarikh baru boleh diubah sendiri jika berbeza</div>
+ </div>
+</div></div>
+</body></html>

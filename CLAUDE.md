@@ -13,6 +13,16 @@
 - Papan tanda bulat dalam IMG_9072 masih tunjuk nombor lama (019 958 5234).
 - Jangan reka harga atau promosi yang tidak diberi pengguna.
 
+## App Semak Tarikh Kereta (`apps/semak-tarikh/`)
+- App peribadi pemilik untuk semak tarikh tamat **Road Tax**, **Puspakom** dan **Insurans** 48 kereta.
+  Pautan: https://claude.ai/artifact/6RfmyfoghLJvS24xDQHHdy (slug `2bef70a4-81bc-472d-b11c-bfa6044bdb50`, dipin).
+- Data dalam pangkalan data artifact, koleksi `kereta`, id = plat dengan `-` (cth `kereta/VJB-8779`).
+  Medan: `plat`, `model`, `pp` (perlu Puspakom), `rt`, `pk`, `ins` (`YYYY-MM-DD` atau null), `dikemaskini`.
+- Bila pengguna minta isi atau ubah tarikh: baca dengan `db_list`/`db_get`, kemudian tulis dengan `db_write` (`merge` + `ifVersion`). Ulang semula nilai yang ditulis kepada pengguna.
+- "Dah Renew": perlu Puspakom = Road Tax +6 bulan, Insurans +1 tahun, Puspakom +6 bulan; tiada Puspakom = Road Tax dan Insurans +1 tahun. Dikira dari tarikh tamat lama.
+- Amaran: merah ≤7 hari, oren ≤30 hari. Sheet lama tidak lagi dikemas kini; app adalah sumber utama.
+- Butiran penuh dan cara republish/uji: `apps/semak-tarikh/NOTA.md`.
+
 ## Video promosi (`promo-video/`)
 - Panduan penuh: `promo-video/PANDUAN.md`. Kapsyen TikTok: `promo-video/KAPSYEN-TIKTOK.md`.
 - `render.py` menghasilkan video 1080×1920 30fps. Semua teks, masa dan kedudukan ada dalam `SCENES`.
