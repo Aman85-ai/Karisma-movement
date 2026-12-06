@@ -1,0 +1,434 @@
+[
+{
+"id": "VW-3965",
+"plat": "VW 3965",
+"model": "AXIA",
+"pp": true,
+"rt": "2027-03-23",
+"pk": "2027-03-23",
+"ins": "2027-03-23"
+},
+{
+"id": "VDE-2599",
+"plat": "VDE 2599",
+"model": "AXIA",
+"pp": true,
+"rt": "2027-02-09",
+"pk": "2027-02-09",
+"ins": "2027-02-09"
+},
+{
+"id": "VDV-8456",
+"plat": "VDV 8456",
+"model": "AXIA",
+"pp": true,
+"rt": "2027-03-10",
+"pk": "2027-03-10",
+"ins": "2027-03-10"
+},
+{
+"id": "VHG-5263",
+"plat": "VHG 5263",
+"model": "AXIA",
+"pp": true,
+"rt": "2027-01-16",
+"pk": "2027-01-16",
+"ins": "2027-01-16"
+},
+{
+"id": "VHS-6708",
+"plat": "VHS 6708",
+"model": "AXIA",
+"pp": true,
+"rt": "2027-04-26",
+"pk": "2027-04-26",
+"ins": "2027-04-26"
+},
+{
+"id": "VJQ-6240",
+"plat": "VJQ 6240",
+"model": "AXIA",
+"pp": true,
+"rt": "2027-04-18",
+"pk": "2027-04-18",
+"ins": "2027-04-18"
+},
+{
+"id": "VKG-6945",
+"plat": "VKG 6945",
+"model": "AXIA",
+"pp": true,
+"rt": "2027-03-12",
+"pk": null,
+"ins": "2027-03-12"
+},
+{
+"id": "VLK-6738",
+"plat": "VLK 6738",
+"model": "AXIA",
+"pp": true,
+"rt": null,
+"pk": null,
+"ins": null
+},
+{
+"id": "VME-3900",
+"plat": "VME 3900",
+"model": "AXIA",
+"pp": true,
+"rt": "2027-03-30",
+"pk": null,
+"ins": "2027-03-30"
+},
+{
+"id": "VMK-8074",
+"plat": "VMK 8074",
+"model": "AXIA",
+"pp": true,
+"rt": null,
+"pk": null,
+"ins": null
+},
+{
+"id": "VNT-5970",
+"plat": "VNT 5970",
+"model": "AXIA",
+"pp": true,
+"rt": null,
+"pk": null,
+"ins": null
+},
+{
+"id": "VNU-5093",
+"plat": "VNU 5093",
+"model": "AXIA",
+"pp": true,
+"rt": null,
+"pk": null,
+"ins": null
+},
+{
+"id": "VQM-6309",
+"plat": "VQM 6309",
+"model": "AXIA",
+"pp": true,
+"rt": null,
+"pk": null,
+"ins": null
+},
+{
+"id": "VEM-7515",
+"plat": "VEM 7515",
+"model": "SAGA",
+"pp": true,
+"rt": "2027-03-12",
+"pk": "2027-03-12",
+"ins": "2027-03-12"
+},
+{
+"id": "DCQ-48",
+"plat": "DCQ 48",
+"model": "BEZZA",
+"pp": true,
+"rt": null,
+"pk": null,
+"ins": null
+},
+{
+"id": "VBY-7821",
+"plat": "VBY 7821",
+"model": "BEZZA",
+"pp": true,
+"rt": "2027-03-09",
+"pk": "2027-03-09",
+"ins": "2027-03-09"
+},
+{
+"id": "VBY-7824",
+"plat": "VBY 7824",
+"model": "BEZZA",
+"pp": true,
+"rt": "2027-03-08",
+"pk": "2027-03-08",
+"ins": "2027-03-08"
+},
+{
+"id": "VDE-9807",
+"plat": "VDE 9807",
+"model": "BEZZA",
+"pp": true,
+"rt": "2027-01-26",
+"pk": "2027-01-26",
+"ins": "2027-01-26"
+},
+{
+"id": "VDQ-4871",
+"plat": "VDQ 4871",
+"model": "BEZZA",
+"pp": true,
+"rt": "2027-03-11",
+"pk": "2027-03-11",
+"ins": "2027-03-11"
+},
+{
+"id": "VHJ-6419",
+"plat": "VHJ 6419",
+"model": "BEZZA",
+"pp": true,
+"rt": "2027-02-06",
+"pk": "2027-02-06",
+"ins": "2027-02-06"
+},
+{
+"id": "VHM-8240",
+"plat": "VHM 8240",
+"model": "BEZZA",
+"pp": true,
+"rt": "2027-03-13",
+"pk": null,
+"ins": "2027-03-13"
+},
+{
+"id": "VJR-1148",
+"plat": "VJR 1148",
+"model": "BEZZA",
+"pp": true,
+"rt": "2027-04-17",
+"pk": "2027-04-17",
+"ins": "2027-04-17"
+},
+{
+"id": "VJR-1149",
+"plat": "VJR 1149",
+"model": "BEZZA",
+"pp": true,
+"rt": "2027-04-17",
+"pk": "2027-04-17",
+"ins": "2027-04-17"
+},
+{
+"id": "VKH-597",
+"plat": "VKH 597",
+"model": "BEZZA",
+"pp": true,
+"rt": "2027-03-14",
+"pk": null,
+"ins": "2027-03-14"
+},
+{
+"id": "VKM-1588",
+"plat": "VKM 1588",
+"model": "BEZZA",
+"pp": true,
+"rt": null,
+"pk": null,
+"ins": null
+},
+{
+"id": "VKP-4497",
+"plat": "VKP 4497",
+"model": "BEZZA",
+"pp": true,
+"rt": null,
+"pk": null,
+"ins": null
+},
+{
+"id": "VMC-3673",
+"plat": "VMC 3673",
+"model": "BEZZA",
+"pp": true,
+"rt": "2027-03-17",
+"pk": null,
+"ins": "2027-03-17"
+},
+{
+"id": "VNW-4816",
+"plat": "VNW 4816",
+"model": "BEZZA",
+"pp": true,
+"rt": null,
+"pk": null,
+"ins": null
+},
+{
+"id": "VPH-3245",
+"plat": "VPH 3245",
+"model": "BEZZA",
+"pp": true,
+"rt": null,
+"pk": null,
+"ins": null
+},
+{
+"id": "VQM-1900",
+"plat": "VQM 1900",
+"model": "BEZZA",
+"pp": true,
+"rt": null,
+"pk": null,
+"ins": null
+},
+{
+"id": "FB-5309",
+"plat": "FB 5309",
+"model": "BEZZA",
+"pp": true,
+"rt": null,
+"pk": null,
+"ins": null
+},
+{
+"id": "FB-5310",
+"plat": "FB 5310",
+"model": "BEZZA",
+"pp": true,
+"rt": null,
+"pk": null,
+"ins": null
+},
+{
+"id": "VHG-5292",
+"plat": "VHG 5292",
+"model": "CITY",
+"pp": true,
+"rt": "2027-01-17",
+"pk": "2027-01-17",
+"ins": "2027-01-17"
+},
+{
+"id": "VHG-5294",
+"plat": "VHG 5294",
+"model": "CITY",
+"pp": true,
+"rt": "2027-01-16",
+"pk": "2027-01-16",
+"ins": "2027-01-16"
+},
+{
+"id": "VHP-5072",
+"plat": "VHP 5072",
+"model": "CITY",
+"pp": true,
+"rt": "2027-03-27",
+"pk": null,
+"ins": "2027-03-27"
+},
+{
+"id": "VHR-3604",
+"plat": "VHR 3604",
+"model": "CITY",
+"pp": true,
+"rt": "2027-04-10",
+"pk": "2027-04-10",
+"ins": "2027-04-10"
+},
+{
+"id": "VJB-8779",
+"plat": "VJB 8779",
+"model": "CITY",
+"pp": true,
+"rt": "2026-12-18",
+"pk": "2026-12-18",
+"ins": "2026-12-18"
+},
+{
+"id": "VJN-1745",
+"plat": "VJN 1745",
+"model": "CITY",
+"pp": true,
+"rt": "2027-04-02",
+"pk": "2027-04-02",
+"ins": "2027-04-02"
+},
+{
+"id": "VKD-4569",
+"plat": "VKD 4569",
+"model": "CITY",
+"pp": true,
+"rt": "2027-02-04",
+"pk": "2027-02-04",
+"ins": "2027-02-04"
+},
+{
+"id": "VKD-4574",
+"plat": "VKD 4574",
+"model": "CITY",
+"pp": true,
+"rt": "2027-02-04",
+"pk": "2027-02-04",
+"ins": "2027-02-04"
+},
+{
+"id": "VMD-1733",
+"plat": "VMD 1733",
+"model": "CITY",
+"pp": true,
+"rt": "2027-03-23",
+"pk": null,
+"ins": "2027-03-23"
+},
+{
+"id": "VMD-1736",
+"plat": "VMD 1736",
+"model": "CITY",
+"pp": true,
+"rt": "2027-03-23",
+"pk": null,
+"ins": "2027-03-23"
+},
+{
+"id": "VNA-7658",
+"plat": "VNA 7658",
+"model": "CITY",
+"pp": true,
+"rt": null,
+"pk": null,
+"ins": null
+},
+{
+"id": "VHQ-4167",
+"plat": "VHQ 4167",
+"model": "VIOS",
+"pp": true,
+"rt": "2027-04-09",
+"pk": "2027-04-09",
+"ins": "2027-04-09"
+},
+{
+"id": "VGK-4046",
+"plat": "VGK 4046",
+"model": "ARUZ",
+"pp": true,
+"rt": null,
+"pk": null,
+"ins": null
+},
+{
+"id": "VPQ-4150",
+"plat": "VPQ 4150",
+"model": "ALZA",
+"pp": true,
+"rt": null,
+"pk": null,
+"ins": null
+},
+{
+"id": "VPC-3117",
+"plat": "VPC 3117",
+"model": "SERENA",
+"pp": true,
+"rt": null,
+"pk": null,
+"ins": null
+},
+{
+"id": "DEG-3117",
+"plat": "DEG 3117",
+"model": "HONDA",
+"pp": true,
+"rt": null,
+"pk": null,
+"ins": null
+}
+]
