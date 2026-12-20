@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: "Inter", sans-serif; }
+      .shot { position: absolute; inset: 0; overflow: hidden; opacity: 1; }
+      .shot video, .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .shot img.pan { width: auto; height: 1920px; left: 0; object-fit: initial; }
+      .flag { display: inline-flex; flex-direction: column; width: 84px; height: 56px; border-radius: 8px; overflow: hidden; vertical-align: middle; box-shadow: 0 4px 14px rgba(0,0,0,.35); }
+      .flag i { display: block; width: 100%; }
+      .flag .r { background: #a51931; flex: 1; } .flag .w { background: #f4f5f8; flex: 1; } .flag .b { background: #2d2a4a; flex: 2; }
+      .card { position: absolute; left: 90px; right: 90px; padding: 46px 40px 50px; border-radius: 36px;
+               background: rgba(10,10,12,.62); color: #fff; text-align: center; z-index: 50; }
+      #title { top: 330px; }
+      #title .day .tw { display: inline-block; }
+      #title .day { font-weight: 900; font-size: 190px; line-height: .95; letter-spacing: -4px; }
+      #title .trip { margin-top: 18px; font-weight: 700; font-size: 70px; letter-spacing: 3px; }
+      #title .trip .tw { display: inline-block; margin-right: 22px; }
+      #title .sub { margin-top: 26px; font-weight: 400; font-size: 40px; letter-spacing: 6px; text-transform: uppercase; color: #f1d9a6; }
+      #endcard { top: 360px; }
+      #endcard .l1 { font-weight: 900; font-size: 150px; line-height: .95; letter-spacing: -3px; }
+      #endcard .l2 { margin-top: 20px; white-space: nowrap; font-weight: 700; font-size: 56px; letter-spacing: 3px; }
+      #endcard .l3 { margin-top: 22px; font-weight: 400; font-size: 40px; letter-spacing: 6px; text-transform: uppercase; color: #f1d9a6; }
+      #endcard .tw { display: inline-block; margin-right: 18px; }
+      #title .day .tw, #endcard .l1 .tw { margin-right: 44px; } #title .day .tw:last-child, #endcard .l1 .tw:last-child { margin-right: 0; }
+      .label { position: absolute; left: 90px; top: 300px; z-index: 50; display: flex; align-items: center;
+                padding: 22px 40px 24px 32px; border-radius: 999px; background: rgba(10,10,12,.62); }
+      .label .dot { width: 20px; height: 20px; border-radius: 50%; background: #f1d9a6; margin-right: 22px; }
+      .label .lt { color: #fff; font-weight: 700; font-size: 54px; letter-spacing: 1px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="43.7" data-width="1080" data-height="1920">
+      <div class="shot" id="w_atrium" style="z-index:1">
+        <video id="atrium" class="clip" src="assets/v9498_atrium.mp4" data-start="0.0" data-duration="5.6" data-media-start="0.0" data-track-index="0" playsinline data-has-audio="true" data-volume="1" data-fade-in="0.3" data-fade-out="0.3"></video>
+      </div>
+      <div class="shot" id="w_kuih" style="z-index:2">
+        <video id="kuih" class="clip" src="assets/v9480_kuih.mp4" data-start="5.2" data-duration="4.6" data-media-start="0.6" data-track-index="1" playsinline data-has-audio="true" data-volume="1" data-fade-in="0.3" data-fade-out="0.3"></video>
+      </div>
+      <div class="shot" id="w_ketam1" style="z-index:3">
+        <img id="ketam1" class="clip " src="assets/p9482_ketam.jpg" alt="" data-start="9.4" data-duration="2.6" data-track-index="0" />
+      </div>
+      <div class="shot" id="w_ketam2" style="z-index:4">
+        <img id="ketam2" class="clip " src="assets/p9485_ketam.jpg" alt="" data-start="11.6" data-duration="2.4" data-track-index="1" />
+      </div>
+      <div class="shot" id="w_daging" style="z-index:5">
+        <img id="daging" class="clip " src="assets/p9486_daging.jpg" alt="" data-start="13.6" data-duration="2.6" data-track-index="0" />
+      </div>
+      <div class="shot" id="w_cincau" style="z-index:6">
+        <img id="cincau" class="clip " src="assets/p9488_cincau.jpg" alt="" data-start="15.8" data-duration="2.4" data-track-index="1" />
+      </div>
+      <div class="shot" id="w_toro" style="z-index:7">
+        <img id="toro" class="clip " src="assets/p9490_toro.jpg" alt="" data-start="17.8" data-duration="2.4" data-track-index="0" />
+      </div>
+      <div class="shot" id="w_torov" style="z-index:8">
+        <video id="torov" class="clip" src="assets/v9491_toro.mp4" data-start="19.8" data-duration="3.9" data-media-start="0.3" data-track-index="1" playsinline data-has-audio="true" data-volume="1" data-fade-in="0.3" data-fade-out="0.3"></video>
+      </div>
+      <div class="shot" id="w_fries" style="z-index:9">
+        <video id="fries" class="clip" src="assets/v_fries.mp4" data-start="23.3" data-duration="3.2" data-media-start="0.5" data-track-index="0" playsinline muted></video>
+      </div>
+      <div class="shot" id="w_donutv" style="z-index:10">
+        <video id="donutv" class="clip" src="assets/v9492_donut.mp4" data-start="26.1" data-duration="3.8" data-media-start="0.1" data-track-index="1" playsinline data-has-audio="true" data-volume="1" data-fade-in="0.3" data-fade-out="0.3"></video>
+      </div>
+      <div class="shot" id="w_donut" style="z-index:11">
+        <img id="donut" class="clip " src="assets/p9493_donut.jpg" alt="" data-start="29.5" data-duration="2.4" data-track-index="0" />
+      </div>
+      <div class="shot" id="w_mochi" style="z-index:12">
+        <img id="mochi" class="clip pan" src="assets/p9495_mochi.jpg" alt="" data-start="31.5" data-duration="3.0" data-track-index="1" />
+      </div>
+      <div class="shot" id="w_afteryou" style="z-index:13">
+        <img id="afteryou" class="clip " src="assets/p9496_afteryou.jpg" alt="" data-start="34.1" data-duration="2.6" data-track-index="0" />
+      </div>
+      <div class="shot" id="w_mochi1" style="z-index:14">
+        <video id="mochi1" class="clip" src="assets/v_mochi1.mp4" data-start="36.3" data-duration="3.2" data-media-start="0.6" data-track-index="1" playsinline muted></video>
+      </div>
+      <div class="shot" id="w_mochi2" style="z-index:15">
+        <video id="mochi2" class="clip" src="assets/v_mochi2.mp4" data-start="39.1" data-duration="4.6" data-media-start="0.4" data-track-index="0" playsinline muted></video>
+      </div>
+
+      <div id="title" class="clip card" data-start="0" data-duration="3.0" data-track-index="2" data-track-kind="graphics">
+        <div class="day"><span class="tw">DAY</span><span class="tw">1</span></div>
+        <div class="trip"><span class="tw">TRIP</span><span class="tw">TO</span><span class="tw">HAT</span><span class="tw">YAI</span><span class="flag"><i class="r"></i><i class="w"></i><i class="b"></i><i class="w"></i><i class="r"></i></span></div>
+        <div class="sub">Perjalanan bermula</div>
+      </div>
+      <div id="lb_welcome" class="clip label" data-start="3.1" data-duration="2.3" data-track-index="3" data-track-kind="graphics"><span class="dot"></span><span class="lt">Welcome to Hat Yai</span></div>
+      <div id="lb_explore" class="clip label" data-start="5.6" data-duration="3.2" data-track-index="3" data-track-kind="graphics"><span class="dot"></span><span class="lt">Exploring Hat Yai</span></div>
+      <div id="lb_food" class="clip label" data-start="9.7" data-duration="3.6" data-track-index="3" data-track-kind="graphics"><span class="dot"></span><span class="lt">Food Hunting</span></div>
+      <div id="lb_enjoy" class="clip label" data-start="34.4" data-duration="3.4" data-track-index="3" data-track-kind="graphics"><span class="dot"></span><span class="lt">Enjoying the Trip</span></div>
+      <div id="endcard" class="clip card" data-start="41.1" data-duration="2.6" data-track-index="2" data-track-kind="graphics">
+        <div class="l1"><span class="tw">DAY</span><span class="tw">1</span></div>
+        <div class="l2"><span class="tw">HAT</span><span class="tw">YAI</span><span class="tw">TRAVEL</span><span class="tw">VLOG</span><span class="flag"><i class="r"></i><i class="w"></i><i class="b"></i><i class="w"></i><i class="r"></i></span></div>
+        <div class="l3">See you on Day 2</div>
+      </div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#atrium", {scale:1.0}, {scale:1.10, duration:5.6, ease:"none"}, 0.0);
+      tl.fromTo("#w_kuih", {opacity:0}, {opacity:1, duration:0.4, ease:"sine.inOut"}, 5.2);
+      tl.fromTo("#kuih", {scale:1.12}, {scale:1.0, duration:4.6, ease:"none"}, 5.2);
+      tl.fromTo("#w_ketam1", {opacity:0}, {opacity:1, duration:0.4, ease:"sine.inOut"}, 9.4);
+      tl.fromTo("#ketam1", {scale:1.0}, {scale:1.10, duration:2.6, ease:"none"}, 9.4);
+      tl.fromTo("#w_ketam2", {opacity:0}, {opacity:1, duration:0.4, ease:"sine.inOut"}, 11.6);
+      tl.fromTo("#ketam2", {scale:1.14, y:70}, {scale:1.14, y:-70, duration:2.4, ease:"none"}, 11.6);
+      tl.fromTo("#w_daging", {opacity:0}, {opacity:1, duration:0.4, ease:"sine.inOut"}, 13.6);
+      tl.fromTo("#daging", {scale:1.12}, {scale:1.0, duration:2.6, ease:"none"}, 13.6);
+      tl.fromTo("#w_cincau", {opacity:0}, {opacity:1, duration:0.4, ease:"sine.inOut"}, 15.8);
+      tl.fromTo("#cincau", {scale:1.0}, {scale:1.10, duration:2.4, ease:"none"}, 15.8);
+      tl.fromTo("#w_toro", {opacity:0}, {opacity:1, duration:0.4, ease:"sine.inOut"}, 17.8);
+      tl.fromTo("#toro", {scale:1.12}, {scale:1.0, duration:2.4, ease:"none"}, 17.8);
+      tl.fromTo("#w_torov", {opacity:0}, {opacity:1, duration:0.4, ease:"sine.inOut"}, 19.8);
+      tl.fromTo("#torov", {scale:1.0}, {scale:1.10, duration:3.9, ease:"none"}, 19.8);
+      tl.fromTo("#w_fries", {opacity:0}, {opacity:1, duration:0.4, ease:"sine.inOut"}, 23.3);
+      tl.fromTo("#fries", {scale:1.12}, {scale:1.0, duration:3.2, ease:"none"}, 23.3);
+      tl.fromTo("#w_donutv", {opacity:0}, {opacity:1, duration:0.4, ease:"sine.inOut"}, 26.1);
+      tl.fromTo("#donutv", {scale:1.0}, {scale:1.10, duration:3.8, ease:"none"}, 26.1);
+      tl.fromTo("#w_donut", {opacity:0}, {opacity:1, duration:0.4, ease:"sine.inOut"}, 29.5);
+      tl.fromTo("#donut", {scale:1.14, y:70}, {scale:1.14, y:-70, duration:2.4, ease:"none"}, 29.5);
+      tl.fromTo("#w_mochi", {opacity:0}, {opacity:1, duration:0.4, ease:"sine.inOut"}, 31.5);
+      tl.fromTo("#mochi", {x:-260}, {x:-1220, duration:3.0, ease:"sine.inOut"}, 31.5);
+      tl.fromTo("#w_afteryou", {opacity:0}, {opacity:1, duration:0.4, ease:"sine.inOut"}, 34.1);
+      tl.fromTo("#afteryou", {scale:1.0}, {scale:1.10, duration:2.6, ease:"none"}, 34.1);
+      tl.fromTo("#w_mochi1", {opacity:0}, {opacity:1, duration:0.4, ease:"sine.inOut"}, 36.3);
+      tl.fromTo("#mochi1", {scale:1.12}, {scale:1.0, duration:3.2, ease:"none"}, 36.3);
+      tl.fromTo("#w_mochi2", {opacity:0}, {opacity:1, duration:0.4, ease:"sine.inOut"}, 39.1);
+      tl.fromTo("#mochi2", {scale:1.0}, {scale:1.10, duration:4.6, ease:"none"}, 39.1);
+      // Tajuk pembuka: kad statik dari frame 0 (thumbnail), perkataan naik halus
+      tl.fromTo("#title", {scale:1.0}, {scale:1.04, duration:2.55, ease:"none"}, 0);
+      tl.to("#title", {opacity:0, y:-30, duration:0.4, ease:"power2.in"}, 2.55);
+      tl.fromTo("#lb_welcome .lt, #lb_welcome .dot", {y:40, opacity:0, filter:"blur(8px)"}, {y:0, opacity:1, filter:"blur(0px)", duration:0.55, ease:"power3.out", stagger:0.05}, 3.15);
+      tl.fromTo("#lb_welcome", {opacity:0}, {opacity:1, duration:0.3}, 3.1);
+      tl.to("#lb_welcome", {opacity:0, y:-20, duration:0.35, ease:"power2.in"}, 5.0);
+      tl.fromTo("#lb_explore .lt, #lb_explore .dot", {y:40, opacity:0, filter:"blur(8px)"}, {y:0, opacity:1, filter:"blur(0px)", duration:0.55, ease:"power3.out", stagger:0.05}, 5.65);
+      tl.fromTo("#lb_explore", {opacity:0}, {opacity:1, duration:0.3}, 5.6);
+      tl.to("#lb_explore", {opacity:0, y:-20, duration:0.35, ease:"power2.in"}, 8.4);
+      tl.fromTo("#lb_food .lt, #lb_food .dot", {y:40, opacity:0, filter:"blur(8px)"}, {y:0, opacity:1, filter:"blur(0px)", duration:0.55, ease:"power3.out", stagger:0.05}, 9.75);
+      tl.fromTo("#lb_food", {opacity:0}, {opacity:1, duration:0.3}, 9.7);
+      tl.to("#lb_food", {opacity:0, y:-20, duration:0.35, ease:"power2.in"}, 12.9);
+      tl.fromTo("#lb_enjoy .lt, #lb_enjoy .dot", {y:40, opacity:0, filter:"blur(8px)"}, {y:0, opacity:1, filter:"blur(0px)", duration:0.55, ease:"power3.out", stagger:0.05}, 34.45);
+      tl.fromTo("#lb_enjoy", {opacity:0}, {opacity:1, duration:0.3}, 34.4);
+      tl.to("#lb_enjoy", {opacity:0, y:-20, duration:0.35, ease:"power2.in"}, 37.4);
+      tl.fromTo("#endcard", {opacity:0}, {opacity:1, duration:0.4}, 41.1);
+      tl.fromTo("#endcard .l1, #endcard .l2, #endcard .l3", {y:50, opacity:0, filter:"blur(10px)"}, {y:0, opacity:1, filter:"blur(0px)", duration:0.6, ease:"power3.out", stagger:0.15}, 41.2);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
