@@ -105,19 +105,11 @@
         <video id="hidangan" class="clip" src="assets/v9521_hidangan.mp4" data-start="52.0" data-duration="5.2" data-media-start="0.3" data-track-index="1" playsinline data-has-audio="true" data-volume="1" data-fade-in="0.3" data-fade-out="0.3"></video>
       </div>
 
-      <div id="title" class="clip card" data-start="0" data-duration="3.0" data-track-index="2" data-track-kind="graphics">
-        <div class="trip"><span class="tw">TRIP</span><span class="tw">TO</span><span class="tw">HAT</span><span class="tw">YAI</span><span class="flag"><i class="r"></i><i class="w"></i><i class="b"></i><i class="w"></i><i class="r"></i></span></div>
-        <div class="sub">Perjalanan bermula</div>
-      </div>
       <div id="lb_welcome" class="clip label" data-start="3.1" data-duration="2.3" data-track-index="3" data-track-kind="graphics"><span class="dot"></span><span class="lt">Welcome to Hat Yai</span></div>
       <div id="lb_explore" class="clip label" data-start="5.2" data-duration="3.2" data-track-index="3" data-track-kind="graphics"><span class="dot"></span><span class="lt">Exploring Hat Yai</span></div>
       <div id="lb_food" class="clip label" data-start="8.7" data-duration="3.4" data-track-index="3" data-track-kind="graphics"><span class="dot"></span><span class="lt">Food Hunting</span></div>
       <div id="lb_enjoy" class="clip label" data-start="38.1" data-duration="2.4" data-track-index="3" data-track-kind="graphics"><span class="dot"></span><span class="lt">Enjoying the Trip</span></div>
       <div id="lb_dinner" class="clip label low" data-start="40.5" data-duration="3.2" data-track-index="3" data-track-kind="graphics"><span class="dot"></span><span class="lt">Dinner Time</span></div>
-      <div id="endcard" class="clip card" data-start="54.6" data-duration="2.6" data-track-index="2" data-track-kind="graphics">
-        <div class="l2"><span class="tw">HAT</span><span class="tw">YAI</span><span class="tw">TRAVEL</span><span class="tw">VLOG</span><span class="flag"><i class="r"></i><i class="w"></i><i class="b"></i><i class="w"></i><i class="r"></i></span></div>
-        <div class="l3">See you on Day 2</div>
-      </div>
     </div>
     <script>
       const tl = gsap.timeline({ paused: true });
@@ -164,9 +156,6 @@
       tl.fromTo("#makan", {scale:1.14, y:70}, {scale:1.14, y:-70, duration:2.4, ease:"none"}, 50.0);
       tl.fromTo("#w_hidangan", {opacity:0}, {opacity:1, duration:0.4, ease:"sine.inOut"}, 52.0);
       tl.fromTo("#hidangan", {scale:1.0}, {scale:1.10, duration:5.2, ease:"none"}, 52.0);
-      // Tajuk pembuka: kad statik dari frame 0 (thumbnail), perkataan naik halus
-      tl.fromTo("#title", {scale:1.0}, {scale:1.04, duration:2.55, ease:"none"}, 0);
-      tl.to("#title", {opacity:0, y:-30, duration:0.4, ease:"power2.in"}, 2.55);
       tl.fromTo("#lb_welcome .lt, #lb_welcome .dot", {y:40, opacity:0, filter:"blur(8px)"}, {y:0, opacity:1, filter:"blur(0px)", duration:0.55, ease:"power3.out", stagger:0.05}, 3.15);
       tl.fromTo("#lb_welcome", {opacity:0}, {opacity:1, duration:0.3}, 3.1);
       tl.to("#lb_welcome", {opacity:0, y:-20, duration:0.35, ease:"power2.in"}, 5.0);
@@ -182,8 +171,6 @@
       tl.fromTo("#lb_dinner .lt, #lb_dinner .dot", {y:40, opacity:0, filter:"blur(8px)"}, {y:0, opacity:1, filter:"blur(0px)", duration:0.55, ease:"power3.out", stagger:0.05}, 40.55);
       tl.fromTo("#lb_dinner", {opacity:0}, {opacity:1, duration:0.3}, 40.5);
       tl.to("#lb_dinner", {opacity:0, y:-20, duration:0.35, ease:"power2.in"}, 43.3);
-      tl.fromTo("#endcard", {opacity:0}, {opacity:1, duration:0.4}, 54.6);
-      tl.fromTo("#endcard .l2, #endcard .l3", {y:50, opacity:0, filter:"blur(10px)"}, {y:0, opacity:1, filter:"blur(0px)", duration:0.6, ease:"power3.out", stagger:0.15}, 54.7);
       window.__timelines["main"] = tl;
       tl.seek(0);
     </script>

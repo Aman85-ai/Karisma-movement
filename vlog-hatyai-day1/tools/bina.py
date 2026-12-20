@@ -120,25 +120,12 @@ html = f'''<!doctype html>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL}" data-width="1080" data-height="1920">
 {shots_html}
 
-      <div id="title" class="clip card" data-start="0" data-duration="3.0" data-track-index="2" data-track-kind="graphics">
-        <div class="trip"><span class="tw">TRIP</span><span class="tw">TO</span><span class="tw">HAT</span><span class="tw">YAI</span>{FLAG}</div>
-        <div class="sub">Perjalanan bermula</div>
-      </div>
 {labels_html}
-      <div id="endcard" class="clip card" data-start="{END_START}" data-duration="{round(TOTAL-END_START,2)}" data-track-index="2" data-track-kind="graphics">
-        <div class="l2"><span class="tw">HAT</span><span class="tw">YAI</span><span class="tw">TRAVEL</span><span class="tw">VLOG</span>{FLAG}</div>
-        <div class="l3">See you on Day 2</div>
-      </div>
     </div>
     <script>
       const tl = gsap.timeline({{ paused: true }});
 {motion_js}
-      // Tajuk pembuka: kad statik dari frame 0 (thumbnail), perkataan naik halus
-      tl.fromTo("#title", {{scale:1.0}}, {{scale:1.04, duration:2.55, ease:"none"}}, 0);
-      tl.to("#title", {{opacity:0, y:-30, duration:0.4, ease:"power2.in"}}, 2.55);
 {labels_js}
-      tl.fromTo("#endcard", {{opacity:0}}, {{opacity:1, duration:0.4}}, {END_START});
-      tl.fromTo("#endcard .l2, #endcard .l3", {{y:50, opacity:0, filter:"blur(10px)"}}, {{y:0, opacity:1, filter:"blur(0px)", duration:0.6, ease:"power3.out", stagger:0.15}}, {END_START + 0.1});
       window.__timelines["main"] = tl;
       tl.seek(0);
     </script>
