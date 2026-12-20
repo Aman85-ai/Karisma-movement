@@ -100,12 +100,12 @@ html = f'''<!doctype html>
       #title {{ top: 330px; }}
       #title .day .tw {{ display: inline-block; }}
       #title .day {{ font-weight: 900; font-size: 190px; line-height: .95; letter-spacing: -4px; }}
-      #title .trip {{ margin-top: 18px; font-weight: 700; font-size: 70px; letter-spacing: 3px; }}
+      #title .trip {{ margin-top: 0; font-weight: 700; font-size: 70px; letter-spacing: 3px; }}
       #title .trip .tw {{ display: inline-block; margin-right: 22px; }}
       #title .sub {{ margin-top: 26px; font-weight: 400; font-size: 40px; letter-spacing: 6px; text-transform: uppercase; color: #f1d9a6; }}
       #endcard {{ top: 360px; }}
       #endcard .l1 {{ font-weight: 900; font-size: 150px; line-height: .95; letter-spacing: -3px; }}
-      #endcard .l2 {{ margin-top: 20px; white-space: nowrap; font-weight: 700; font-size: 56px; letter-spacing: 3px; }}
+      #endcard .l2 {{ margin-top: 0; white-space: nowrap; font-weight: 700; font-size: 56px; letter-spacing: 3px; }}
       #endcard .l3 {{ margin-top: 22px; font-weight: 400; font-size: 40px; letter-spacing: 6px; text-transform: uppercase; color: #f1d9a6; }}
       #endcard .tw {{ display: inline-block; margin-right: 18px; }}
       #title .day .tw, #endcard .l1 .tw {{ margin-right: 44px; }} #title .day .tw:last-child, #endcard .l1 .tw:last-child {{ margin-right: 0; }}
@@ -121,13 +121,11 @@ html = f'''<!doctype html>
 {shots_html}
 
       <div id="title" class="clip card" data-start="0" data-duration="3.0" data-track-index="2" data-track-kind="graphics">
-        <div class="day"><span class="tw">DAY</span><span class="tw">1</span></div>
         <div class="trip"><span class="tw">TRIP</span><span class="tw">TO</span><span class="tw">HAT</span><span class="tw">YAI</span>{FLAG}</div>
         <div class="sub">Perjalanan bermula</div>
       </div>
 {labels_html}
       <div id="endcard" class="clip card" data-start="{END_START}" data-duration="{round(TOTAL-END_START,2)}" data-track-index="2" data-track-kind="graphics">
-        <div class="l1"><span class="tw">DAY</span><span class="tw">1</span></div>
         <div class="l2"><span class="tw">HAT</span><span class="tw">YAI</span><span class="tw">TRAVEL</span><span class="tw">VLOG</span>{FLAG}</div>
         <div class="l3">See you on Day 2</div>
       </div>
@@ -140,7 +138,7 @@ html = f'''<!doctype html>
       tl.to("#title", {{opacity:0, y:-30, duration:0.4, ease:"power2.in"}}, 2.55);
 {labels_js}
       tl.fromTo("#endcard", {{opacity:0}}, {{opacity:1, duration:0.4}}, {END_START});
-      tl.fromTo("#endcard .l1, #endcard .l2, #endcard .l3", {{y:50, opacity:0, filter:"blur(10px)"}}, {{y:0, opacity:1, filter:"blur(0px)", duration:0.6, ease:"power3.out", stagger:0.15}}, {END_START + 0.1});
+      tl.fromTo("#endcard .l2, #endcard .l3", {{y:50, opacity:0, filter:"blur(10px)"}}, {{y:0, opacity:1, filter:"blur(0px)", duration:0.6, ease:"power3.out", stagger:0.15}}, {END_START + 0.1});
       window.__timelines["main"] = tl;
       tl.seek(0);
     </script>
