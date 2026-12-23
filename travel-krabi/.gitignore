@@ -1,0 +1,7 @@
+# Gambar & klip peribadi: jangan commit (repo awam)
+assets/*.jpg
+assets/*.mp4
+*.mp4
+snapshots/
+renders/
+.hyperframes/

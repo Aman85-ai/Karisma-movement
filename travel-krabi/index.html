@@ -1,0 +1,151 @@
+<!doctype html>
+<!-- Dijana oleh bina.mjs. Ubah di sana, kemudian: node bina.mjs -->
+<html lang="ms" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <title>KRABI, THAILAND | TRAVEL</title>
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Marcellus"; src: url("assets/fonts/marcellus-latin-400-normal.woff2") format("woff2"); }
+      @font-face { font-family: "Outfit"; font-weight: 400; src: url("assets/fonts/outfit-latin-400-normal.woff2") format("woff2"); }
+      @font-face { font-family: "Outfit"; font-weight: 500; src: url("assets/fonts/outfit-latin-500-normal.woff2") format("woff2"); }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0b1218; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+      .layer { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; }
+      video.layer { object-fit: cover; }
+      .foto { position: absolute; left: 0; top: 0; width: 1440px; height: 1920px; max-width: none; transform-origin: 0 0; will-change: transform; }
+      .teks { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 50; color: #fff; text-align: center; text-shadow: 0 2px 26px rgba(6,14,22,.55); }
+      .skrim { position: absolute; left: 0; top: 0; width: 1080px; height: 960px;
+        background: linear-gradient(to bottom, rgba(8,16,24,.40) 0%, rgba(8,16,24,.34) 50%, rgba(8,16,24,0) 100%); }
+      .blok { position: absolute; left: 90px; right: 90px; top: 250px; }
+      .topeng { overflow: hidden; padding: 4px 30px; margin: 0 -30px; }
+      .baris { font-family: "Marcellus", serif; font-size: 112px; line-height: 1.12; }
+      .satu .baris { font-size: 96px; white-space: nowrap; }
+      .kecil { font-family: "Outfit", sans-serif; font-weight: 500; font-size: 48px; line-height: 1.3; letter-spacing: .03em; padding-top: 10px; }
+      .kecil.lokasi { font-size: 68px; }
+      .judul { font-family: "Marcellus", serif; line-height: 1; }
+      .judul .besar { font-size: 262px; letter-spacing: .02em; }
+      .judul .sedang { font-size: 104px; letter-spacing: .16em; margin-right: -.16em; }
+      .judul .bawah { font-family: "Outfit", sans-serif; font-weight: 500; font-size: 46px; letter-spacing: .3em; margin-right: -.3em; line-height: 1.3; }
+      #t-akhir { color: #14222d; text-shadow: none; }
+      #t-akhir .blok { top: 210px; }
+      .baris-hujung { display: flex; justify-content: center; align-items: center; gap: 34px; padding-top: 26px; }
+      .baris-hujung .bendera { margin-top: 0; width: 84px; height: 56px; }
+      .bendera { display: inline-flex; flex-direction: column; width: 108px; height: 72px; border-radius: 6px; overflow: hidden; margin-top: 34px; }
+      .bendera i { flex: 1; background: #a51931; } .bendera i:nth-child(2), .bendera i:nth-child(4) { background: #f4f5f8; } .bendera i:nth-child(3) { flex: 2; background: #2d2a4a; }
+      #kilat { z-index: 40; background: #fff3dc; opacity: 0; }
+      #gelap { z-index: 60; background: #05080b; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position:absolute"><filter id="sapuan" x="-10%" y="0" width="120%" height="100%"><feGaussianBlur id="kabur" stdDeviation="0 0" edgeMode="duplicate" /></filter></svg>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="65.5" data-width="1080" data-height="1920">
+      <div class="layer" id="w-v-hook" style="z-index:1"><video id="v-hook" class="clip layer" src="assets/v-hook.mp4" data-start="0" data-duration="5.1" data-track-index="0" muted playsinline></video></div>
+      <div class="clip layer" id="p9546" style="z-index:2" data-start="4.5" data-duration="4.1" data-track-index="1" data-track-kind="graphics" data-layout-allow-overflow><div class="layer" id="w-p9546"><img class="foto" id="f-p9546" src="assets/p9546.jpg" alt="" /></div></div>
+      <div class="clip layer" id="p9550" style="z-index:3" data-start="8" data-duration="3.1" data-track-index="0" data-track-kind="graphics" data-layout-allow-overflow><div class="layer" id="w-p9550"><img class="foto" id="f-p9550" src="assets/p9550.jpg" alt="" /></div></div>
+      <div class="clip layer" id="p9562" style="z-index:4" data-start="10.5" data-duration="4" data-track-index="1" data-track-kind="graphics" data-layout-allow-overflow><div class="layer" id="w-p9562"><img class="foto" id="f-p9562" src="assets/p9562.jpg" alt="" /></div></div>
+      <div class="clip layer" id="p9574" style="z-index:5" data-start="14.5" data-duration="3.1" data-track-index="0" data-track-kind="graphics" data-layout-allow-overflow><div class="layer" id="w-p9574"><img class="foto" id="f-p9574" src="assets/p9574.jpg" alt="" /></div></div>
+      <div class="layer" id="w-v-dome" style="z-index:6"><video id="v-dome" class="clip layer" src="assets/v-dome.mp4" data-start="17" data-duration="5.1" data-track-index="1" muted playsinline></video></div>
+      <div class="clip layer" id="p9706" style="z-index:7" data-start="21.5" data-duration="2.5" data-track-index="0" data-track-kind="graphics" data-layout-allow-overflow><div class="layer" id="w-p9706"><img class="foto" id="f-p9706" src="assets/p9706.jpg" alt="" /></div></div>
+      <div class="clip layer" id="p9708" style="z-index:8" data-start="24" data-duration="3.1" data-track-index="1" data-track-kind="graphics" data-layout-allow-overflow><div class="layer" id="w-p9708"><img class="foto" id="f-p9708" src="assets/p9708.jpg" alt="" /></div></div>
+      <div class="layer" id="w-v-duduk" style="z-index:9"><video id="v-duduk" class="clip layer" src="assets/v-duduk.mp4" data-start="26.5" data-duration="3.6" data-track-index="0" muted playsinline></video></div>
+      <div class="layer" id="w-v-senja" style="z-index:10"><video id="v-senja" class="clip layer" src="assets/v-senja.mp4" data-start="29.5" data-duration="4.1" data-track-index="1" muted playsinline></video></div>
+      <div class="clip layer" id="p9723" style="z-index:11" data-start="33" data-duration="2.5" data-track-index="0" data-track-kind="graphics" data-layout-allow-overflow><div class="layer" id="w-p9723"><img class="foto" id="f-p9723" src="assets/p9723.jpg" alt="" /></div></div>
+      <div class="clip layer" id="p9727" style="z-index:12" data-start="35.5" data-duration="3.1" data-track-index="1" data-track-kind="graphics" data-layout-allow-overflow><div class="layer" id="w-p9727"><img class="foto" id="f-p9727" src="assets/p9727.jpg" alt="" /></div></div>
+      <div class="clip layer" id="p9770" style="z-index:13" data-start="38" data-duration="3.6" data-track-index="0" data-track-kind="graphics" data-layout-allow-overflow><div class="layer" id="w-p9770"><img class="foto" id="f-p9770" src="assets/p9770.jpg" alt="" /></div></div>
+      <div class="clip layer" id="p9772" style="z-index:14" data-start="41" data-duration="2.5" data-track-index="1" data-track-kind="graphics" data-layout-allow-overflow><div class="layer" id="w-p9772"><img class="foto" id="f-p9772" src="assets/p9772.jpg" alt="" /></div></div>
+      <div class="clip layer" id="p9784" style="z-index:15" data-start="43.5" data-duration="3.5" data-track-index="0" data-track-kind="graphics" data-layout-allow-overflow><div class="layer" id="w-p9784"><img class="foto" id="f-p9784" src="assets/p9784.jpg" alt="" /></div></div>
+      <div class="clip layer" id="p9803" style="z-index:16" data-start="47" data-duration="3.6" data-track-index="1" data-track-kind="graphics" data-layout-allow-overflow><div class="layer" id="w-p9803"><img class="foto" id="f-p9803" src="assets/p9803.jpg" alt="" /></div></div>
+      <div class="layer" id="w-v-gajus1" style="z-index:17"><video id="v-gajus1" class="clip layer" src="assets/v-gajus1.mp4" data-start="50" data-duration="2" data-track-index="0" muted playsinline></video></div>
+      <div class="layer" id="w-v-gajus2" style="z-index:18"><video id="v-gajus2" class="clip layer" src="assets/v-gajus2.mp4" data-start="52" data-duration="2" data-track-index="1" muted playsinline></video></div>
+      <div class="layer" id="w-v-gajus3" style="z-index:19"><video id="v-gajus3" class="clip layer" src="assets/v-gajus3.mp4" data-start="54" data-duration="2.6" data-track-index="0" muted playsinline></video></div>
+      <div class="clip layer" id="p9730" style="z-index:20" data-start="56" data-duration="4.6" data-track-index="1" data-track-kind="graphics" data-layout-allow-overflow><div class="layer" id="w-p9730"><img class="foto" id="f-p9730" src="assets/p9730.jpg" alt="" /></div></div>
+      <div class="layer" id="w-v-tutup" style="z-index:21"><video id="v-tutup" class="clip layer" src="assets/v-tutup.mp4" data-start="60" data-duration="5.5" data-track-index="0" muted playsinline></video></div>
+      <div class="clip teks" id="t-tiba" data-start="5" data-duration="2.9" data-track-index="3" data-track-kind="graphics"><div class="skrim"></div><div class="blok "><div class="topeng"><div class="baris">Selamat Datang</div></div><div class="topeng"><div class="baris">ke Krabi</div></div><div class="topeng"><div class="kecil">Lapangan Terbang Krabi</div></div></div></div>
+      <div class="clip teks" id="t-makan" data-start="12.1" data-duration="2.3" data-track-index="3" data-track-kind="graphics"><div class="skrim"></div><div class="blok "><div class="topeng"><div class="baris">Jamuan Seafood</div></div><div class="topeng"><div class="kecil">Paknam Krabi</div></div></div></div>
+      <div class="clip teks" id="t-indah" data-start="17.5" data-duration="3.6" data-track-index="3" data-track-kind="graphics"><div class="skrim"></div><div class="blok "><div class="topeng"><div class="baris">Pemandangan</div></div><div class="topeng"><div class="baris">Indah</div></div><div class="topeng"><div class="kecil">Senja di Dome, Krabi</div></div></div></div>
+      <div class="clip teks" id="t-teroka" data-start="38.4" data-duration="2.5" data-track-index="3" data-track-kind="graphics"><div class="skrim"></div><div class="blok "><div class="topeng"><div class="baris">Meneroka Krabi</div></div><div class="topeng"><div class="kecil">Keesokan harinya</div></div></div></div>
+      <div class="clip teks" id="t-aonang" data-start="41.4" data-duration="2" data-track-index="3" data-track-kind="graphics"><div class="skrim"></div><div class="blok "><div class="topeng"><div class="kecil lokasi">Ao Nang</div></div></div></div>
+      <div class="clip teks" id="t-pekan" data-start="48.2" data-duration="1.8" data-track-index="3" data-track-kind="graphics"><div class="skrim"></div><div class="blok "><div class="topeng"><div class="kecil lokasi">Pekan Krabi</div></div></div></div>
+      <div class="clip teks" id="t-gajus" data-start="50.4" data-duration="3.4" data-track-index="3" data-track-kind="graphics"><div class="skrim"></div><div class="blok satu"><div class="topeng"><div class="baris">Proses Kacang Gajus</div></div><div class="topeng"><div class="kecil">Dikupas dengan tangan</div></div></div></div>
+      <div class="clip teks" id="t-kenangan" data-start="56.7" data-duration="3" data-track-index="3" data-track-kind="graphics"><div class="skrim"></div><div class="blok "><div class="topeng"><div class="baris">Kenangan</div></div><div class="topeng"><div class="baris">Tak Terlupakan</div></div></div></div>
+      <div class="clip teks" id="t-judul" data-start="0" data-duration="4.4" data-track-index="3" data-track-kind="graphics"><div class="skrim"></div>
+        <div class="blok judul"><div class="topeng"><div class="besar baris-j">KRABI</div></div><div class="topeng"><div class="sedang baris-j">THAILAND</div></div><div id="bendera-1"><span class="bendera"><i></i><i></i><i></i><i></i><i></i></span></div></div></div>
+      <div class="clip teks" id="t-akhir" data-start="60.6" data-duration="4.9" data-track-index="3" data-track-kind="graphics">
+        <div class="blok judul"><div class="topeng"><div class="besar baris-a">KRABI</div></div><div class="topeng"><div class="sedang baris-a">THAILAND</div></div><div class="topeng"><div class="baris-hujung baris-a"><span class="bendera"><i></i><i></i><i></i><i></i><i></i></span><span class="bawah">TRAVEL</span></div></div></div></div>
+      <div class="layer" id="kilat"></div>
+      <div class="layer" id="gelap"></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const larut = (w, t, d) => tl.fromTo(w, { opacity: 0 }, { opacity: 1, duration: d, ease: "sine.inOut" }, t);
+      // Cahaya pagi: skrin menjadi cerah seketika semasa bertukar hari
+      const cahaya = (w, t) => {
+        tl.fromTo(w, { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "none" }, t);
+        tl.fromTo("#kilat", { opacity: 0 }, { opacity: 0.85, duration: 0.3, ease: "sine.in" }, t - 0.05);
+        tl.to("#kilat", { opacity: 0, duration: 0.6, ease: "sine.out" }, t + 0.25);
+      };
+      // Sapuan kamera (whip pan) dengan kabur mendatar
+      const sapu = (o, w, t) => {
+        tl.set([o, w], { filter: "url(#sapuan)" }, t);
+        tl.fromTo(o, { x: 0 }, { x: -1080, duration: 0.45, ease: "power3.inOut", immediateRender: false }, t);
+        tl.fromTo(w, { x: 1080 }, { x: 0, duration: 0.45, ease: "power3.inOut" }, t);
+        tl.fromTo("#kabur", { attr: { stdDeviation: "0 0" } }, { attr: { stdDeviation: "48 0" }, duration: 0.22, ease: "sine.in" }, t);
+        tl.to("#kabur", { attr: { stdDeviation: "0 0" }, duration: 0.23, ease: "sine.out" }, t + 0.22);
+        tl.set([o, w], { filter: "none" }, t + 0.46);
+      };
+      const teks = (id, t, d) => {
+        tl.fromTo(id + " .skrim", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.out" }, t);
+        tl.fromTo(id + " .topeng > div", { yPercent: 115 }, { yPercent: 0, duration: 0.8, ease: "power4.out", stagger: 0.1 }, t + 0.05);
+        tl.to(id + " .blok", { opacity: 0, duration: 0.35, ease: "sine.in" }, t + d - 0.38);
+        tl.to(id + " .skrim", { opacity: 0, duration: 0.35, ease: "sine.in" }, t + d - 0.38);
+      };
+      tl.fromTo("#f-p9546", {"x":-74.4,"y":-268.8,"scale":1.6}, { ...{"x":-427.68,"y":-230.246,"scale":1.12}, duration: 4.1, ease: "none" }, 4.5);
+      larut("#w-p9546", 4.5, 0.5);
+      tl.fromTo("#f-p9550", {"x":-189.6,"y":0,"scale":1}, { ...{"x":-264.384,"y":-254.784,"scale":1.14}, duration: 3.1, ease: "sine.out" }, 8);
+      sapu("#w-p9546", "#w-p9550", 8);
+      tl.fromTo("#f-p9562", {"x":-996,"y":-1728,"scale":2}, { ...{"x":-280.8,"y":0,"scale":1}, duration: 4, ease: "power2.inOut" }, 10.5);
+      larut("#w-p9562", 10.5, 0.5);
+      tl.fromTo("#f-p9574", {"x":-408,"y":0,"scale":1.25}, { ...{"x":-168.48,"y":0,"scale":1}, duration: 3.1, ease: "sine.inOut" }, 14.5);
+      larut("#w-v-dome", 17, 0.5);
+      tl.fromTo("#f-p9706", {"x":-112.8,"y":0,"scale":1}, { ...{"x":-178.08,"y":-180.48,"scale":1.1}, duration: 2.5, ease: "none" }, 21.5);
+      larut("#w-p9706", 21.5, 0.5);
+      tl.fromTo("#f-p9708", {"x":-204.192,"y":-243.84,"scale":1.14}, { ...{"x":-103.2,"y":0,"scale":1}, duration: 3.1, ease: "none" }, 24);
+      larut("#w-v-duduk", 26.5, 0.5);
+      larut("#w-v-senja", 29.5, 0.5);
+      tl.fromTo("#f-p9723", {"x":-60,"y":0,"scale":1}, { ...{"x":-188.64,"y":-169.92,"scale":1.1}, duration: 2.5, ease: "none" }, 33);
+      larut("#w-p9723", 33, 0.5);
+      tl.fromTo("#f-p9727", {"x":-248.64,"y":-108.48,"scale":1.06}, { ...{"x":-204,"y":0,"scale":1}, duration: 3.1, ease: "none" }, 35.5);
+      tl.fromTo("#f-p9770", {"x":-408.48,"y":-0.96,"scale":1.3}, { ...{"x":-191.52,"y":0,"scale":1}, duration: 3.6, ease: "sine.inOut" }, 38);
+      cahaya("#w-p9770", 38);
+      tl.fromTo("#f-p9772", {"x":-13.248,"y":-19.2,"scale":1.02}, { ...{"x":-370.656,"y":-19.2,"scale":1.02}, duration: 2.5, ease: "sine.inOut" }, 41);
+      sapu("#w-p9770", "#w-p9772", 41);
+      tl.fromTo("#f-p9784", {"x":-1287.84,"y":0,"scale":1.7}, { ...{"x":-358.56,"y":-383.232,"scale":1.2}, duration: 3.5, ease: "power2.inOut" }, 43.5);
+      tl.fromTo("#f-p9803", {"x":-871.2,"y":-1392,"scale":1.75}, { ...{"x":-132,"y":0,"scale":1}, duration: 3.6, ease: "power2.inOut" }, 47);
+      sapu("#w-p9803", "#w-v-gajus1", 50);
+      tl.fromTo("#f-p9730", {"x":-192,"y":-363.456,"scale":1.22}, { ...{"x":-50.4,"y":0,"scale":1}, duration: 4.6, ease: "sine.inOut" }, 56);
+      larut("#w-p9730", 56, 0.5);
+      larut("#w-v-tutup", 60, 0.6);
+      teks("#t-tiba", 5, 2.9);
+      teks("#t-makan", 12.1, 2.3);
+      teks("#t-indah", 17.5, 3.6);
+      teks("#t-teroka", 38.4, 2.5);
+      teks("#t-aonang", 41.4, 2);
+      teks("#t-pekan", 48.2, 1.8);
+      teks("#t-gajus", 50.4, 3.4);
+      teks("#t-kenangan", 56.7, 3);
+      // Pembukaan: tajuk naik, zum masuk perlahan ke arah laut
+      tl.fromTo("#w-v-hook", { scale: 1.12 }, { scale: 1, duration: 5.1, ease: "sine.out" }, 0);
+      tl.fromTo("#t-judul .baris-j", { yPercent: 60, opacity: 0.0 }, { yPercent: 0, opacity: 1, duration: 0.9, ease: "power4.out", stagger: 0.14 }, 0);
+      tl.fromTo("#bendera-1", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 0.7);
+      tl.to("#t-judul", { opacity: 0, duration: 0.45, ease: "sine.in" }, 3.92);
+      // Penutup
+      tl.fromTo("#t-akhir .baris-a", { yPercent: 115 }, { yPercent: 0, duration: 1, ease: "power4.out", stagger: 0.14 }, 60.7);
+      tl.to("#gelap", { opacity: 1, duration: 0.7, ease: "sine.in" }, 64.75);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
