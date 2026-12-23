@@ -5,3 +5,5 @@ assets/*.mp4
 snapshots/
 renders/
 .hyperframes/
+work-*/
+.*.hf-transaction-*/
