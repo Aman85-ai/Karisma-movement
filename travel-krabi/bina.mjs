@@ -41,7 +41,6 @@ const T = [
   { id: "t-aonang", l: [], s: "Ao Nang", t: at("p9772") + 0.4, d: 2.0 },
   { id: "t-pekan", l: [], s: "Pekan Krabi", t: at("p9803") + 1.2, d: 1.8 },
   { id: "t-gajus", l: ["Proses Kacang Gajus"], kls: "satu", s: "Dikupas dengan tangan", t: at("v-gajus1") + 0.4, d: 3.4 },
-  { id: "t-kenangan", l: ["Kenangan", "Tak Terlupakan"], s: "", t: at("p9730") + 0.7, d: 3.0 },
 ];
 
 const r = (n) => +n.toFixed(3);
