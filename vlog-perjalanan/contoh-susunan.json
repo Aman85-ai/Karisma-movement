@@ -1,0 +1,9 @@
+{"sumber": "/laluan/ke/folder/gambar-dan-klip",
+ "tajuk": ["Baris tajuk 1", "Baris tajuk 2"],
+ "babak": [
+  {"id": "buka", "fail": "IMG_0001", "mod": "pan", "saat": 4.2, "label": "Nama tempat", "label_saat": 4.0},
+  {"id": "keluarga", "fail": "IMG_0002", "mod": "penuh", "saat": 3.0, "label": "Nama tempat"},
+  {"id": "klip-a", "fail": "IMG_0003", "mula": 4.2, "saat": 2.3, "hdr": true, "trek_audio": "0:2", "gain": -4},
+  {"id": "klip-b", "fail": "IMG_0003", "mula": 9.4, "saat": 1.5, "hdr": true, "trek_audio": "0:2", "sambung": true},
+  {"id": "tutup", "fail": "IMG_0004", "mod": "pan-kiri", "saat": 4.6}
+ ]}

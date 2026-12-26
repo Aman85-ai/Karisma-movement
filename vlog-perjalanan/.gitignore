@@ -1,0 +1,9 @@
+assets/media/
+assets/gsap.min.js
+keluaran/
+renders/
+snapshots/
+node_modules/
+.hyperframes/
+index.html
+susunan.json

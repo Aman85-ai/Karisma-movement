@@ -50,3 +50,7 @@
   Muzik latar: fail audio pengguna, atau jana dengan FFmpeg. Jangan guna lagu berhak cipta.
 - CLI menghantar telemetri penggunaan. Pengguna boleh matikan dengan `npx hyperframes telemetry disable` atau `HYPERFRAMES_NO_TELEMETRY=1`.
 - Kemas kini kemudian: `npx hyperframes update` (CLI + skill). Salin semula skill dari `~/.claude/skills/` ke `.claude/skills/` dan commit.
+
+## Vlog perjalanan (`vlog-perjalanan/`)
+- `bina.py` + satu fail JSON menggabungkan gambar dan klip menjadi vlog 9:16 dengan HyperFrames. Panduan: `vlog-perjalanan/PANDUAN.md`.
+- Repo ini awam: jangan commit gambar, klip atau video peribadi pengguna.
