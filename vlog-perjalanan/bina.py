@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Bina vlog 9:16 daripada gambar + klip (tanpa muzik) untuk HyperFrames.
 
-  python3 bina.py susunan.json --html  -> ubah teks/susunan sahaja (klip tidak dikod semula)
   python3 bina.py susunan.json   -> sediakan assets/media/ dan index.html
 
 susunan.json: {"tajuk": [...], "sumber": "/folder", "babak": [...]}
-Babak gambar: {"id","fail","mod":"pan|pan-kiri|penuh","saat","label"?}
+Babak gambar: {"id","fail","mod":"pan|pan-kiri|penuh|tingkap|zum","saat","label"?}
   pan / pan-kiri = isi skrin, kamera menyusur seluruh lebar gambar
+  tingkap        = gambar melintang: tinggi 1080 atas latar kabur, menyusur kiri ke kanan
+  zum            = gambar yang sudah 9:16, zum keluar perlahan
   penuh          = gambar penuh tanpa potongan, latar kabur daripada gambar sama
 Babak klip:   {"id","fail","mula","saat","trek_audio"?,"hdr"?,"gain"?,"label"?}
 "sambung": true = potongan terus (tiada cross dissolve) daripada babak sebelumnya.
@@ -30,21 +31,22 @@ def cari(awalan):
 
 def gambar(b):
     im = ImageOps.exif_transpose(Image.open(cari(b["fail"]))).convert("RGB")
-    if b["mod"] == "penuh":
+    if b["mod"] in ("penuh", "tingkap"):
         latar = ImageOps.fit(im, (W // 4, H // 4)).filter(ImageFilter.GaussianBlur(16))
         ImageEnhance.Brightness(latar).enhance(0.6).resize((W, H), Image.BICUBIC).save(MEDIA / f"{b['id']}-latar.jpg", quality=90)
-    lebar = 1620
+    lebar = 1620 if b["mod"] != "zum" else 1296
     im.resize((lebar, round(im.height * lebar / im.width)), Image.LANCZOS).save(MEDIA / f"{b['id']}.jpg", quality=94)
     return im.width / im.height
 
 
 def klip(b, tempoh):
-    if "--html" in sys.argv:       # hanya bina semula HTML, guna media sedia ada
+    kunci, tanda = MEDIA / f"{b['id']}.kunci", json.dumps([{k: v for k, v in b.items() if "label" not in k}, tempoh])
+    if kunci.exists() and kunci.read_text() == tanda:      # klip tidak berubah, guna semula
         return
     vf = []
     if b.get("hdr"):   # HLG iPhone -> SDR
-        vf += ["zscale=t=linear:npl=203", "format=gbrpf32le", "zscale=p=bt709", "tonemap=mobius:desat=0",
-               "zscale=t=bt709:m=bt709:r=tv"]
+        vf += ["zscale=t=linear:npl=400", "format=gbrpf32le", "zscale=p=bt709", "tonemap=mobius:desat=0",
+               "zscale=t=bt709:m=bt709:r=tv", "format=yuv420p", "eq=saturation=0.92"]
     vf += [f"scale={W}:{H}:flags=lanczos:force_original_aspect_ratio=increase", f"crop={W}:{H}", "fps=30", "format=yuv420p"]
     af = f"volume={b.get('gain', 0)}dB,afade=t=in:d=0.45,afade=t=out:st={tempoh - .5:.3f}:d=0.5"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(b["mula"]), "-t", f"{tempoh:.3f}", "-i", str(cari(b["fail"])),
@@ -52,6 +54,7 @@ def klip(b, tempoh):
                     "-c:v", "libx264", "-crf", "15", "-preset", "medium", "-g", "30", "-bf", "0",
                     "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
                     "-c:a", "aac", "-b:a", "256k", "-ar", "48000", "-ac", "2", str(MEDIA / f"{b['id']}.mp4")], check=True)
+    kunci.write_text(tanda)
 
 
 badan, js, t = [], [], 0.0
@@ -72,6 +75,14 @@ for i, b in enumerate(B):
             isi = (f'<div id="{n}-g" class="clip isi" {masa} data-track-index="{i % 2}"><img class="isi" src="assets/media/{n}-latar.jpg" alt="">'
                    f'<img id="{n}-i" class="foto" style="width:{W}px;height:{h}px;top:{(H - h) // 2}px;left:0" src="assets/media/{n}.jpg" alt=""></div>')
             js.append(f'tl.fromTo("#{n}-i",{{scale:.94}},{{scale:1,duration:{d},ease:"none"}},{t:.3f});')
+        elif b["mod"] == "tingkap":
+            h, w = 1080, round(1080 * r)
+            isi = (f'<div id="{n}-g" class="clip isi" {masa} data-track-index="{i % 2}" data-layout-allow-overflow><img class="isi" src="assets/media/{n}-latar.jpg" alt="">'
+                   f'<img id="{n}-i" class="foto" style="width:{w}px;height:{h}px;top:{(H - h) // 2}px;left:0" src="assets/media/{n}.jpg" alt=""></div>')
+            js.append(f'tl.fromTo("#{n}-i",{{x:0}},{{x:{W - w},duration:{d},ease:"sine.inOut"}},{t:.3f});')
+        elif b["mod"] == "zum":
+            isi = f'<div id="{n}-g" class="clip isi" {masa} data-track-index="{i % 2}"><img id="{n}-i" class="isi" src="assets/media/{n}.jpg" alt=""></div>'
+            js.append(f'tl.fromTo("#{n}-i",{{scale:1.07}},{{scale:1,duration:{d},ease:"none"}},{t:.3f});')
         else:
             w = round(H * r)
             a, z = (0, W - w) if b["mod"] == "pan" else (W - w, 0)
