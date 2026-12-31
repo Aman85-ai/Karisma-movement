@@ -50,3 +50,9 @@
   Muzik latar: fail audio pengguna, atau jana dengan FFmpeg. Jangan guna lagu berhak cipta.
 - CLI menghantar telemetri penggunaan. Pengguna boleh matikan dengan `npx hyperframes telemetry disable` atau `HYPERFRAMES_NO_TELEMETRY=1`.
 - Kemas kini kemudian: `npx hyperframes update` (CLI + skill). Salin semula skill dari `~/.claude/skills/` ke `.claude/skills/` dan commit.
+
+## Video korporat TikTok (`video-korporat-tiktok/`)
+- Video 38.5 saat (sambutan Visit Malaysia di pejabat) yang diluluskan pengguna. HyperFrames + `sediakan.py`; panduan: `video-korporat-tiktok/README.md`.
+- Gaya korporat: Anton putih atas jalur biru `#1420c8`, garis merah, audio asal sahaja.
+- Kaburkan papan Hawk, nombor lama 019 dan muka kanak-kanak. Papan tanda mesti habis dibaca sebelum babak bertukar.
+- Bahan asal dan video tidak di-commit; minta pengguna hantar semula jika perlu render.

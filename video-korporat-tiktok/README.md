@@ -18,6 +18,9 @@ Buka `index.html` dan ubah nilai `default` dalam `data-composition-variables` di
 4. `npx hyperframes check`
 5. `npx hyperframes render --quality high -o renders/karisma-korporat.mp4`
 
+## Cover TikTok
+Ubah tajuk dalam `cover.html`, kemudian `node cover.cjs` (perlu Playwright). Hasil: `renders/cover-tiktok.png`. Perlu `assets/clips/pejabat.jpg` daripada `sediakan.py`.
+
 ## Ubah klip
 Masa potongan ada dalam `KLIP`, audio dalam `AUDIO` (`sediakan.py`). Masa di skrin ada pada `data-start` dan `data-duration` (`index.html`).
 
