@@ -21,10 +21,10 @@ ENC = ["-c:v","libx264","-preset","medium","-crf","15","-pix_fmt","yuv420p","-g"
 # nama: (fail, mula, tempoh sumber, HDR?, crop "w:h:x:y" pada 1080x1920, faktor perlahan)
 KLIP = {
  "pembuka": ("IMG_9976.mp4", 25.7, 3.25, 0, None, 1),
- "kaunter": ("IMG_9932.mov", 3.0, 2.25, 1, None, 1),
+ "kaunter": ("IMG_9932.mov", 3.3, 3.35, 1, None, 1),
  "dua":     ("IMG_9951.mov", 0.1, 3.25, 1, None, 1),
- "perlahan":("IMG_9932.mov", 0.3, 1.625, 1, "765:1360:60:480", 2),  # potong nombor lama; sumber 60fps
- "gaya":    ("IMG_9976.mp4", 13.0, 3.25, 0, None, 1),
+ "perlahan":("IMG_9932.mov", 0.3, 1.425, 1, "765:1360:60:480", 2),  # potong nombor lama; sumber 60fps
+ "gaya":    ("IMG_9976.mp4", 13.0, 2.85, 0, None, 1),
  "penyanyi":("IMG_9976.mp4", 19.5, 2.25, 0, None, 1),
  "kumpulan":("IMG_9958.mp4", 2.5, 4.75, 0, None, 1),
  "visit":   ("IMG_9959.mp4", 9.7, 6.25, 0, None, 1),
@@ -46,6 +46,7 @@ def klip(n):
 
 def kabur(im, kotak, r, bulu=6, elips=False):
     """Kaburkan satu kawasan dengan tepi lembut."""
+    if kotak[2]<0 or kotak[0]>im.width: return im
     m=Image.new("L",im.size,0); d=ImageDraw.Draw(m)
     (d.ellipse if elips else d.rectangle)(kotak,fill=255)
     x0,y0,x1,y1=[int(v) for v in kotak]; p=3*r+2*bulu
@@ -78,18 +79,26 @@ def kaunter():
                 if sc<.6: break
                 v=nx-a; a,b=nx,ny; pos[k]=(a,b); k+=arah
         return {k:(a*q,b*q) for k,(a,b) in pos.items()}
-    bulat=jejak(33,(500,425,125,185)); hawk=jejak(55,(500,630,222,72))
-    print("kaunter: bulat",min(bulat),max(bulat),"hawk",min(hawk),max(hawk),"daripada",N)
+    # Bingkai templat dikira dari masa mula 3.3s
+    bulat=jejak(24,(500,425,125,185)); h1=jejak(46,(500,630,222,72)); h2=jejak(90,(576,652,229,64))
+    print("kaunter:",{n:(min(d),max(d)) for n,d in dict(bulat=bulat,hawk1=h1,hawk2=h2).items()},"daripada",N)
+    # Kedudukan HAWK pertama bagi setiap bingkai; isi jurang dengan anggaran lurus
+    asas={}
+    for k in range(N):
+        if k in h1: asas[k]=h1[k]
+        elif k in bulat: asas[k]=(bulat[k][0]+472,bulat[k][1]+205)
+        elif k in h2: asas[k]=(h2[k][0]-1029,h2[k][1]-20)
+    ks=sorted(asas); ax=np.interp(range(N),ks,[asas[k][0] for k in ks]); ay=np.interp(range(N),ks,[asas[k][1] for k in ks])
     p=sp.Popen(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r","30","-i","-",
                 *ENC,str(C/"kaunter.mp4")],stdin=sp.PIPE)
     for k in range(N):
-        im=Image.fromarray(F[k]); bx=bulat.get(k); hx=hawk.get(k)
-        if hx is None and bx: hx=(bx[0]+472,bx[1]+205)
-        if bx is None and hx: bx=(hx[0]-472,hx[1]-205)
-        if bx: kabur(im,(bx[0]+18,bx[1]+128,bx[0]+124,bx[1]+174),9)
-        if hx:
-            kabur(im,(hx[0]-8,hx[1]-10,hx[0]+234,hx[1]+82),15)
-            kabur(im,(hx[0]+392,hx[1]+148,hx[0]+484,hx[1]+262),14,10,True)
+        im=Image.fromarray(F[k]); x,y=ax[k],ay[k]
+        bx=bulat.get(k,(x-472,y-205)); hx=h2.get(k,(x+1029,y+20))
+        kabur(im,(bx[0]+18,bx[1]+128,bx[0]+124,bx[1]+174),9)            # nombor lama
+        kabur(im,(x-8,y-10,x+234,y+82),15)                              # HAWK kiri
+        kabur(im,(hx[0]-10,hx[1]-12,hx[0]+242,hx[1]+78),15)             # HAWK kanan
+        cx,cy=(hx[0]-563,hx[1]+167) if k in h2 else (x+438,y+205)       # muka bayi
+        kabur(im,(cx-60,cy-60,cx+60,cy+60),14,10,True)
         p.stdin.write(im.tobytes())
     p.stdin.close(); assert p.wait()==0
 

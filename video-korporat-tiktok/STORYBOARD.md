@@ -5,11 +5,11 @@
 | Masa | Babak | Sumber | Teks |
 |---|---|---|---|
 | 0-3s | Pembuka: maskot ke arah kamera | IMG_9976 dari 25.7s | Sewa Kereta Terus di Airport Kota Bharu |
-| 3-6.5s | Pejabat, Ken Burns, potong Hertz | IMG_9968 | Karisma Car Rental |
-| 6.5-8.5s | Kaunter | IMG_9932 dari 3.0s | Karisma Car Rental |
-| 8.5-11.5s | Dua maskot | IMG_9951 dari 0.1s | Selamat Datang ke Kelantan! |
-| 11.5-14.5s | Maskot, slow motion 50% | IMG_9932 dari 0.3s | (sambung hingga 12.5s) |
-| 14.5-17.5s | Maskot bergaya | IMG_9976 dari 13s | - |
+| 3-6.2s | Pejabat, Ken Burns, potong Hertz | IMG_9968 | Karisma Car Rental |
+| 6.2-9.3s | Kaunter, pan sampai nama syarikat habis | IMG_9932 dari 3.3s | Karisma Car Rental |
+| 9.3-12.3s | Dua maskot | IMG_9951 dari 0.1s | Selamat Datang ke Kelantan! |
+| 12.3-14.9s | Maskot, slow motion 50% | IMG_9932 dari 0.3s | (sambung hingga 12.5s) |
+| 14.9-17.5s | Maskot bergaya | IMG_9976 dari 13s | - |
 | 17.5-19.5s | Bersama maskot | IMG_9957 | - |
 | 19.5-21.5s | Penyanyi | IMG_9976 dari 19.5s | - |
 | 21.5-26s | Kumpulan persembahan | IMG_9958 dari 2.5s | Visit Malaysia 2026-2027 |

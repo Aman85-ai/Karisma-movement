@@ -21,7 +21,7 @@ Buka `index.html` dan ubah nilai `default` dalam `data-composition-variables` di
 ## Ubah klip
 Masa potongan ada dalam `KLIP`, audio dalam `AUDIO` (`sediakan.py`). Masa di skrin ada pada `data-start` dan `data-duration` (`index.html`).
 
-Jika masa klip `kaunter` diubah, bingkai templat jejakan (33 dan 55) dalam fungsi `kaunter()` mesti dikira semula, kemudian semak setiap bingkai.
+Jika masa klip `kaunter` diubah, bingkai templat jejakan (24, 46 dan 90) dalam fungsi `kaunter()` mesti dikira semula, kemudian semak setiap bingkai.
 
 ## Privasi dan jenama
 Dikaburkan: papan/logo Hawk, nombor lama 019, muka bayi di kaunter, kad ID pada baju. Papan Hertz dipotong.
