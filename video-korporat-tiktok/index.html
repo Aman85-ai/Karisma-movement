@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait" data-composition-variables='[
+  {"id":"tajuk1a","type":"string","label":"Pembuka baris 1","default":"Sewa Kereta Terus"},
+  {"id":"tajuk1b","type":"string","label":"Pembuka baris 2","default":"di Airport Kota Bharu"},
+  {"id":"tajuk2","type":"string","label":"Pejabat","default":"Karisma Car Rental"},
+  {"id":"tajuk3a","type":"string","label":"Maskot baris 1","default":"Selamat Datang"},
+  {"id":"tajuk3b","type":"string","label":"Maskot baris 2","default":"ke Kelantan!"},
+  {"id":"tajuk4a","type":"string","label":"Persembahan baris 1","default":"Visit Malaysia"},
+  {"id":"tajuk4b","type":"string","label":"Persembahan baris 2","default":"2026-2027"},
+  {"id":"syarikat1","type":"string","label":"Syarikat baris 1","default":"Karisma Car Rental"},
+  {"id":"syarikat2","type":"string","label":"Syarikat baris 2","default":"Sdn Bhd"},
+  {"id":"waktu","type":"string","label":"Waktu operasi","default":"07:30-23:30"},
+  {"id":"telefon","type":"string","label":"WhatsApp","default":"013-792 9025"},
+  {"id":"laman","type":"string","label":"Laman web","default":"www.carrentalkelantan.com"}
+]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Karisma Car Rental: video korporat TikTok</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Anton"; src: url("assets/fonts/Anton-Regular.ttf") format("truetype"); }
+      :root { --biru: #1420c8; --biru-gelap: #070b52; --merah: #e02430; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #070b52; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+      .babak { position: absolute; inset: 0; overflow: hidden; }
+      .isi { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      /* Zon selamat TikTok: teks antara y 168-1330, kanan berhenti pada x 940 */
+      .tajuk { position: absolute; left: 72px; width: 860px; z-index: 30; font-family: "Anton", sans-serif; color: #fff; }
+      .atas { top: 250px; }
+      #t4 { top: 172px; } /* di atas logo latar pentas */
+      .bawah { top: 1130px; }
+      .topeng { display: block; width: fit-content; overflow: hidden; }
+      .jalur { display: block; width: fit-content; background: var(--biru); font-size: 88px; line-height: 124px; padding: 0 30px 6px; white-space: nowrap; }
+      .garis { display: block; width: 150px; height: 10px; background: var(--merah); margin-top: 16px; }
+      #penutup { position: absolute; inset: 0; z-index: 40; }
+      #kad { position: absolute; inset: 0; background: linear-gradient(180deg, #1420c8 0%, #0b1186 45%, #070b52 100%); color: #fff; text-align: center; font-family: "Inter", sans-serif; }
+      #kad > div { position: absolute; left: 90px; right: 90px; }
+      #k-nama { top: 390px; font: 400 116px/1.24 "Anton", sans-serif; }
+      #k-garis { top: 712px; height: 10px; }
+      #k-garis span { display: block; width: 190px; height: 10px; margin: 0 auto; background: var(--merah); }
+      .label { font-size: 40px; font-weight: 400; line-height: 1.4; }
+      .nilai { font-size: 82px; font-weight: 700; line-height: 1.2; }
+      #k-waktu { top: 780px; }
+      #k-wa { top: 975px; }
+      #k-web { top: 1195px; font-size: 52px; font-weight: 700; }
+      #hitam { position: absolute; inset: 0; background: #000; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="38.5" data-width="1080" data-height="1920">
+      <!-- BABAK: dijana oleh sediakan.py ke assets/clips -->
+      <div id="b-pembuka" class="babak" style="z-index:1"><video id="v-pembuka" class="clip isi" src="assets/clips/pembuka.mp4" data-start="0" data-duration="3.25" data-track-index="0" muted playsinline></video></div>
+      <div id="b-pejabat" class="babak" style="z-index:2"><img id="v-pejabat" class="clip isi" src="assets/clips/pejabat.jpg" alt="" data-start="3" data-duration="3.75" data-track-index="1" /></div>
+      <div id="b-kaunter" class="babak" style="z-index:3"><video id="v-kaunter" class="clip isi" src="assets/clips/kaunter.mp4" data-start="6.5" data-duration="2.25" data-track-index="0" muted playsinline></video></div>
+      <div id="b-dua" class="babak" style="z-index:4"><video id="v-dua" class="clip isi" src="assets/clips/dua.mp4" data-start="8.5" data-duration="3.25" data-track-index="1" muted playsinline></video></div>
+      <div id="b-perlahan" class="babak" style="z-index:5"><video id="v-perlahan" class="clip isi" src="assets/clips/perlahan.mp4" data-start="11.5" data-duration="3.25" data-track-index="0" muted playsinline></video></div>
+      <div id="b-gaya" class="babak" style="z-index:6"><video id="v-gaya" class="clip isi" src="assets/clips/gaya.mp4" data-start="14.5" data-duration="3.25" data-track-index="1" muted playsinline></video></div>
+      <div id="b-pasukan" class="babak" style="z-index:7"><img id="v-pasukan" class="clip isi" src="assets/clips/pasukan.jpg" alt="" data-start="17.5" data-duration="2.25" data-track-index="0" /></div>
+      <div id="b-penyanyi" class="babak" style="z-index:8"><video id="v-penyanyi" class="clip isi" src="assets/clips/penyanyi.mp4" data-start="19.5" data-duration="2.25" data-track-index="1" muted playsinline></video></div>
+      <div id="b-kumpulan" class="babak" style="z-index:9"><video id="v-kumpulan" class="clip isi" src="assets/clips/kumpulan.mp4" data-start="21.5" data-duration="4.75" data-track-index="0" muted playsinline></video></div>
+      <div id="b-visit" class="babak" style="z-index:10"><video id="v-visit" class="clip isi" src="assets/clips/visit.mp4" data-start="26" data-duration="6.25" data-track-index="1" muted playsinline></video></div>
+
+      <!-- TEKS: ubah dalam data-composition-variables di atas -->
+      <div id="t1" class="clip tajuk atas" data-start="0" data-duration="2.9" data-track-index="3" data-track-kind="graphics">
+        <span class="topeng"><span class="jalur" data-var-text="tajuk1a">Sewa Kereta Terus</span></span>
+        <span class="topeng"><span class="jalur" data-var-text="tajuk1b">di Airport Kota Bharu</span></span>
+        <span class="garis"></span>
+      </div>
+      <div id="t2" class="clip tajuk bawah" data-start="3.4" data-duration="5" data-track-index="3" data-track-kind="graphics">
+        <span class="topeng"><span class="jalur" data-var-text="tajuk2">Karisma Car Rental</span></span>
+        <span class="garis"></span>
+      </div>
+      <div id="t3" class="clip tajuk atas" data-start="8.8" data-duration="3.7" data-track-index="3" data-track-kind="graphics">
+        <span class="topeng"><span class="jalur" data-var-text="tajuk3a">Selamat Datang</span></span>
+        <span class="topeng"><span class="jalur" data-var-text="tajuk3b">ke Kelantan!</span></span>
+        <span class="garis"></span>
+      </div>
+      <div id="t4" class="clip tajuk atas" data-start="21.9" data-duration="4.6" data-track-index="3" data-track-kind="graphics">
+        <span class="topeng"><span class="jalur" data-var-text="tajuk4a">Visit Malaysia</span></span>
+        <span class="topeng"><span class="jalur" data-var-text="tajuk4b">2026-2027</span></span>
+        <span class="garis"></span>
+      </div>
+
+      <div id="penutup" class="clip" data-start="32" data-duration="6.5" data-track-index="4" data-track-kind="graphics">
+        <div id="kad">
+          <div id="k-nama"><span data-var-text="syarikat1">Karisma Car Rental</span><br /><span data-var-text="syarikat2">Sdn Bhd</span></div>
+          <div id="k-garis"><span></span></div>
+          <div id="k-waktu"><p class="label">Waktu operasi</p><p class="nilai" data-var-text="waktu">07:30-23:30</p></div>
+          <div id="k-wa"><p class="label">WhatsApp</p><p class="nilai" data-var-text="telefon">013-792 9025</p></div>
+          <div id="k-web" data-var-text="laman">www.carrentalkelantan.com</div>
+        </div>
+        <div id="hitam"></div>
+      </div>
+
+      <audio id="audio-asal" class="clip" src="assets/audio.wav" data-start="0" data-duration="38.5" data-track-index="5" data-volume="1"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      // Setiap babak: crossfade 0.25s dan zum perlahan (Ken Burns)
+      const babak = (id, mula, tempoh, z0, z1, asal) => {
+        tl.fromTo(id, { scale: z0, transformOrigin: asal }, { scale: z1, transformOrigin: asal, duration: tempoh, ease: "none" }, mula);
+        if (mula > 0) tl.fromTo(id, { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "none" }, mula);
+      };
+      babak("#b-pembuka", 0, 3.25, 1.0, 1.05, "40% 45%");
+      babak("#b-pejabat", 3, 3.75, 1.0, 1.1, "52% 34%");
+      babak("#b-kaunter", 6.5, 2.25, 1.0, 1.03, "50% 35%");
+      babak("#b-dua", 8.5, 3.25, 1.0, 1.06, "50% 42%");
+      babak("#b-perlahan", 11.5, 3.25, 1.0, 1.04, "60% 35%");
+      babak("#b-gaya", 14.5, 3.25, 1.05, 1.0, "50% 45%");
+      babak("#b-pasukan", 17.5, 2.25, 1.0, 1.08, "60% 45%");
+      babak("#b-penyanyi", 19.5, 2.25, 1.1, 1.18, "70% 45%");
+      babak("#b-kumpulan", 21.5, 4.75, 1.1, 1.18, "50% 52%");
+      babak("#b-visit", 26, 6.25, 1.08, 1.2, "35% 52%");
+      // Tajuk: jalur biru naik dari topeng, garis merah memanjang, kemudian keluar
+      const tajuk = (id, mula, tamat, terus) => {
+        if (!terus) tl.fromTo(id + " .jalur", { yPercent: 110 }, { yPercent: 0, duration: 0.55, stagger: 0.12, ease: "power3.out" }, mula);
+        tl.fromTo(id + " .garis", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.5, ease: "power2.out" }, mula + 0.4);
+        tl.to(id + " .jalur", { yPercent: -110, duration: 0.3, stagger: 0.05, ease: "power2.in" }, tamat - 0.4);
+        tl.to(id + " .garis", { scaleX: 0, duration: 0.25, ease: "power2.in" }, tamat - 0.4);
+      };
+      tajuk("#t1", 0, 2.9, true); // teks sudah ada pada bingkai pertama
+      tajuk("#t2", 3.4, 8.4);
+      tajuk("#t3", 8.8, 12.5);
+      tajuk("#t4", 21.9, 26.5);
+      // Penutup
+      tl.fromTo("#kad", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power1.inOut" }, 32);
+      ["#k-nama", "#k-garis", "#k-waktu", "#k-wa", "#k-web"].forEach((s, i) =>
+        tl.fromTo(s, { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 32.4 + i * 0.18));
+      tl.to("#hitam", { opacity: 1, duration: 1.1, ease: "power1.in" }, 37.35);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
