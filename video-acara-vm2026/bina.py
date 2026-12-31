@@ -8,17 +8,18 @@ Ubah SUSUNAN untuk tukar turutan, masa mula klip, atau tempoh.
 import pathlib, subprocess, sys
 SRC, OUT = pathlib.Path(sys.argv[1]), pathlib.Path(__file__).parent
 FADE = 0.3
-# (jenis, fail, masa mula dalam klip, tempoh)  |  gambar: (.., (x mula, x akhir) %, tempoh)
+# (jenis, fail, masa mula dalam klip, tempoh)  |  gambar: (.., (x mula, x akhir) % atau None jika sudah 9:16, tempoh)
 SUSUNAN = [
     ("v", "*IMG_9976.mp4", 25.6, 3.4),          # beruang mendekati kamera
     ("g", "*77a4b8e5-image.jpg", (56, 62), 3.2),  # kumpulan muzik di pentas
     ("v", "*IMG_9976.mp4", 19.4, 2.4),          # pentas
-    ("v", "*IMG_9975.mp4", 24.6, 6.4),          # menari berdua
+    ("v", "*IMG_9975.mp4", 24.6, 5.8),          # menari berdua
     ("g", "*11ab9a91-image.jpg", (0, 100), 4.2),  # gambar kumpulan, pan kiri ke kanan
-    ("v", "*IMG_9976.mp4", 0.3, 8.2),           # menari
+    ("v", "*IMG_9976.mp4", 0.3, 6.2),           # menari
     ("v", "*IMG_9975.mp4", 33.0, 3.0),          # menari bersama pengunjung
     ("v", "*IMG_9976.mp4", 11.9, 4.4),          # lambai tangan
-    ("v", "*IMG_9975.mp4", 41.2, 3.4),
+    ("g", "*65519871-image.jpg", None, 3.6),    # peluk beruang (gambar sudah 9:16)
+    ("v", "*IMG_9975.mp4", 41.2, 2.4),
     ("g", "*bd848a57-image.jpg", (47, 47), 5.4),  # gambar penutup
 ]
 (OUT / "assets").mkdir(exist_ok=True)
@@ -35,9 +36,9 @@ for i, (k, pat, a, d) in enumerate(SUSUNAN):
         html.append(f'<video id="k{i}" class="clip" src="assets/k{i}.mp4" muted playsinline data-start="{s:.2f}" data-duration="{n:.2f}" data-track-index="{i%2}"></video>')
     else:
         subprocess.run(["ffmpeg","-v","error","-y","-i",f,"-q:v","2",OUT/f"assets/g{i}.jpg"],check=True)
-        html.append(f'<div id="g{i}" class="clip foto" data-start="{s:.2f}" data-duration="{d:.2f}" data-track-index="2" data-layout-allow-overflow><img id="g{i}i" src="assets/g{i}.jpg" alt="" /></div>')
-        x = [-(1440-1080)*p/100 for p in a]
-        z = 1.0 if a[0] != a[1] else 1.05   # gambar penutup: zum keluar perlahan
+        html.append(f'<div id="g{i}" class="clip foto" data-start="{s:.2f}" data-duration="{d:.2f}" data-track-index="2" data-layout-allow-overflow><img id="g{i}i"{"" if a else ' class="penuh"'} src="assets/g{i}.jpg" alt="" /></div>')
+        x = [-(1440-1080)*p/100 for p in a] if a else [0, 0]
+        z = 1.0 if a and a[0] != a[1] else 1.05   # gambar tanpa pan: zum keluar perlahan
         js.append(f'tl.fromTo("#g{i}i",{{x:{x[0]:.0f},scale:{z}}},{{x:{x[1]:.0f},scale:1,duration:{d:.2f},ease:"sine.inOut"}},{s:.2f});')
         js.append(f'tl.fromTo("#g{i}i",{{opacity:0}},{{opacity:1,duration:{FADE},ease:"none"}},{s:.2f});')
         if i + 1 < len(SUSUNAN): js.append(f'tl.to("#g{i}i",{{opacity:0,duration:{FADE-.02:.2f},ease:"none"}},{e-FADE:.2f});')
@@ -53,6 +54,7 @@ html,body{{width:1080px;height:1920px;overflow:hidden;background:#000}}
 video{{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover}}
 .foto{{position:absolute;inset:0;z-index:5;overflow:hidden}}
 .foto img{{position:absolute;left:0;top:0;width:1440px;height:1920px}}
+.foto img.penuh{{width:1080px;object-fit:cover}}
 </style></head>
 <body><div id="root" data-composition-id="main" data-start="0" data-duration="{t:.2f}" data-width="1080" data-height="1920">
 {chr(10).join(html)}
