@@ -31,3 +31,6 @@ Suara yang tiada (`suara/<babak>.mp3`) dibiarkan senyap dengan masa anggaran. Le
 - Garisan ke Havana ialah simbol "dari Amerika Syarikat", bukan laluan serangan sebenar.
 - Kashmir tiada kesan bunyi.
 - Semak semula Iran, Ukraine dan Kashmir pada hari hantar.
+
+## Tukar suara (sedang dibuat)
+Pengguna memilih **Imran** (`3jxi1CZwNEucz07D3nOw`, `eleven_v4`, arahan `[calm, warm news narration, slow relaxed pace]`) kerana Amirul terasa kasar dan laju. Skrip sama. Rakaman dikumpul dalam `suara/calon/imran-<no>.mp3` dan masa perkataan dalam `suara/calon/imran-kata.json`; bila 10 babak lengkap, pindahkan ke `suara/` dan bina semula. Pelan percuma kadang-kadang sibuk: cuba semula kemudian.
