@@ -1,6 +1,6 @@
 # 7 Berita, 1 Soalan (Januari 2027)
 
-Video TikTok 9:16 untuk @penulis_berita_semasa. Gaya **Atlas Kertas**, suara Amirul (ElevenLabs `SMnPnL68Hg9KG4Np8hWY`, `eleven_v4`). Tiada muzik.
+Video TikTok 9:16 untuk @penulis_berita_semasa. Gaya **Atlas Kertas**, suara Imran (ElevenLabs `3jxi1CZwNEucz07D3nOw`, `eleven_v4`). Tiada muzik.
 
 ## Bina semula
 ```bash
@@ -32,5 +32,5 @@ Suara yang tiada (`suara/<babak>.mp3`) dibiarkan senyap dengan masa anggaran. Le
 - Kashmir tiada kesan bunyi.
 - Semak semula Iran, Ukraine dan Kashmir pada hari hantar.
 
-## Tukar suara (sedang dibuat)
-Pengguna memilih **Imran** (`3jxi1CZwNEucz07D3nOw`, `eleven_v4`, arahan `[calm, warm news narration, slow relaxed pace]`) kerana Amirul terasa kasar dan laju. Skrip sama. Rakaman dikumpul dalam `suara/calon/imran-<no>.mp3` dan masa perkataan dalam `suara/calon/imran-kata.json`; bila 10 babak lengkap, pindahkan ke `suara/` dan bina semula. Pelan percuma kadang-kadang sibuk: cuba semula kemudian.
+## Suara
+Versi pertama guna Amirul; pengguna rasa terlalu kasar dan laju. Diganti dengan **Imran**, arahan `[calm, warm news narration, slow relaxed pace]` (Kashmir: `calm, respectful`). Skrip sama. Rakaman Amirul masih ada dalam sejarah git. Pelan percuma kadang-kadang sibuk: cuba semula beberapa minit kemudian.
