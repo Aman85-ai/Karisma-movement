@@ -14,7 +14,7 @@ Untuk TikTok **@penulis_berita_semasa**. Tiada kaitan dengan Karisma: jangan gun
 | 1 JAN (siap) | Baru tiga hari tahun baru, tentera Amerika tangkap Presiden Venezuela, Maduro. |
 | 2 FEB (siap) | Februari, Amerika dan Israel serang Iran. Khamenei terbunuh. Selat Hormuz ditutup, harga minyak melambung. (angka $118) |
 | 3 APR (siap) | April, empat manusia terbang mengelilingi Bulan. Kali pertama sejak 1972. |
-| 4 JUL | Julai, Sepanyol juara Piala Dunia. Argentina tewas 1-0. |
+| 4 JUL (siap) | Julai, Sepanyol juara Piala Dunia. Argentina tewas 1-0. |
 | 5 OGOS | Ogos, glasier runtuh di Nepal. Lebih 5,000 terkorban. Di Pakistan, banjir ragut lebih 180 nyawa. |
 | 6 SEP | September, jerebu. Bacaan di Serian melebihi 500. |
 | 7 DIS | Disember, perang Ukraine masih belum tamat. Senjata berhenti, tapi hanya 48 jam. |
@@ -27,7 +27,7 @@ Untuk TikTok **@penulis_berita_semasa**. Tiada kaitan dengan Karisma: jangan gun
 1. `bash alat/sedia-data.sh` (data peta, ±230 MB, tidak di-commit).
 2. `python3 alat/glob.py babak/<nama>/glob.json x --frame 0,2,5 uji.png` untuk uji, kemudian
    `python3 alat/glob.py babak/<nama>/glob.json babak/<nama>/assets/glob-malam-glob.mp4`.
-3. Dalam folder babak: `hyperframes check --json`, kemudian `hyperframes render -o renders/x.mp4`.
+3. `bash alat/siap.sh babak/<nama> hasil/<nama>.mp4 <10 masa>`: semak, render, mampat dan buat lembaran 10 bingkai untuk dilihat.
 
 `glob.json`: `kamera` (t, lon, lat, r = jejari piksel, cy = pusat menegak), `negara` (kod ISO angka, warna, kunci terang), `pin`.
 Pilihan: `garis` (lengkung serangan bercahaya), `letupan` (gelang di lokasi), `palang` (garisan sekatan). Contoh: `babak/02-februari-iran/glob.json`.
@@ -49,3 +49,6 @@ arahan `[serious, confident news narration, brisk pace]`. Masa setiap perkataan 
 - Foto kru: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Artemis_2_Crew_Portrait.jpg), NASA, domain awam.
 - Foto Earthset: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Earthset_(art002e009288).jpg), NASA, domain awam, 6 Apr 2026.
 - Fakta April: Artemis II, 1 hingga 11 April 2026, penerbangan berkru pertama melepasi orbit rendah Bumi sejak Apollo 17 pada 1972 ([Wikipedia](https://en.wikipedia.org/wiki/Artemis_II)).
+- Foto Julai: [Sepanyol menjulang piala](https://commons.wikimedia.org/wiki/File:Spain_World_Cup_winners_Argentina_v_Spain_19_July_2026-341.jpg) dan [Messi](https://commons.wikimedia.org/wiki/File:Lionel_Messi_Argentina_v_Spain_19_July_2026-305.jpg), Bryan Berlin / WikiPortraits, CC BY-SA 4.0 (kredit wajib, gambar dipotong). Letak juga kredit dalam kapsyen TikTok.
+- Fakta Julai: Sepanyol 1-0 Argentina selepas masa tambahan, 19 Julai 2026, gol Ferran Torres ([Wikipedia](https://en.wikipedia.org/wiki/2026_FIFA_World_Cup_final)).
+- Skor "1-0" ditulis "satu kosong" dalam teks suara supaya disebut dengan betul.

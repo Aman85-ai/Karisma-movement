@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Goodbye 2026 - Babak 4: Julai, Piala Dunia</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root { --malam: #04070f; --putih: #ffffff; --emas: #ffc53d; --merah: #ff4b40; --malap: #8d9bb5; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--malam); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; color: var(--putih); font-family: "Montserrat", sans-serif; }
+      #glob { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 0; }
+      .lapis { position: absolute; inset: 0; }
+      .tebal { font-family: "Archivo Black", sans-serif; }
+
+
+      #hud { z-index: 4; }
+      #hud::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 520px; background: linear-gradient(rgba(4, 7, 15, .9) 0%, rgba(4, 7, 15, .82) 62%, rgba(4, 7, 15, 0) 100%); }
+      #hud-isi { position: absolute; top: 196px; left: 80px; right: 80px; }
+      #hud-baris { display: flex; align-items: baseline; gap: 22px; }
+      #hud-bulan { font-size: 118px; line-height: 1; color: var(--emas); letter-spacing: -2px; }
+      #hud-tahun { font-size: 52px; font-weight: 700; letter-spacing: 2px; }
+      #hud-garis { display: flex; gap: 10px; margin-top: 20px; }
+      #hud-garis i { display: block; flex: 1; height: 10px; border-radius: 5px; background: rgba(255, 255, 255, .2); overflow: hidden; }
+      #hud-garis b { display: block; width: 100%; height: 100%; background: var(--emas); transform-origin: 0 50%; }
+
+      #label { z-index: 3; }
+      #label-sepanyol { position: absolute; left: 240px; top: 640px; width: 600px; text-align: center; font-size: 66px; letter-spacing: 1px; text-shadow: 0 4px 18px rgba(70, 0, 0, .9); }
+
+      .kad { position: absolute; background: #f6f3ec; color: #14161d; box-shadow: 0 26px 60px rgba(0, 0, 0, .7); }
+      .kad img { display: block; width: 100%; object-fit: cover; }
+      .kad .nama { text-align: center; line-height: 1.1; }
+      #juara { z-index: 4; }
+      #juara-kad { left: 70px; top: 420px; width: 940px; padding: 18px 18px 20px; transform-origin: 0 100%; }
+      #juara-kad img { height: 560px; object-position: 50% 30%; }
+      #juara-kad .nama { margin-top: 18px; font-size: 60px; }
+      #messi { z-index: 4; }
+      #messi-kad { left: 626px; top: 690px; width: 372px; padding: 14px 14px 14px; }
+      #messi-kad img { height: 352px; object-position: 50% 20%; }
+      #messi-kad .nama { margin-top: 12px; font-size: 32px; }
+      #konfeti { z-index: 5; }
+      #konfeti i { position: absolute; top: -60px; display: block; }
+
+      #skor { z-index: 5; }
+      #skor-kad { position: absolute; left: 70px; right: 70px; top: 386px; padding: 22px 0 20px; background: rgba(4, 8, 18, .94); border: 3px solid var(--emas); border-radius: 22px; text-align: center; }
+      #skor-baris { display: flex; align-items: center; justify-content: space-between; padding: 0 34px; }
+      .pasukan { width: 300px; font-size: 36px; }
+      .bendera { width: 96px; height: 64px; margin: 0 auto 10px; border-radius: 6px; }
+      #b-esp { background: linear-gradient(#c60b1e 25%, #ffc400 25% 75%, #c60b1e 75%); }
+      #b-arg { background: linear-gradient(#74acdf 33.3%, #fff 33.3% 66.6%, #74acdf 66.6%); }
+      #skor-nombor { display: flex; align-items: center; gap: 18px; font-size: 128px; line-height: 1; }
+      #gol { display: inline-block; color: var(--emas); }
+      #skor-nota { margin-top: 12px; font-size: 29px; font-weight: 700; letter-spacing: 1px; color: #c3cde0; }
+      #kredit { z-index: 5; }
+      #kredit-teks { position: absolute; left: 40px; right: 40px; top: 1148px; text-align: center; font-size: 28px; font-weight: 700; color: #dbe3f2; text-shadow: 0 2px 10px #000; }
+
+      #akaun { z-index: 4; }
+      #akaun-nama { position: absolute; left: 0; right: 0; top: 1400px; text-align: center; font-size: 30px; font-weight: 700; letter-spacing: 1px; color: #c3cde0; }
+
+      #kapsyen { z-index: 6; }
+      .ayat { position: absolute; left: 70px; right: 70px; top: 1206px; text-align: center; font-size: 66px; line-height: 1.12; text-transform: uppercase; text-shadow: 0 4px 22px rgba(0, 0, 0, .95); opacity: 0; }
+      .ayat span { display: inline-block; margin: 0 .16em; color: var(--malap); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="6.4" data-width="1080" data-height="1920" data-fps="30">
+      <video id="glob" class="clip" src="assets/glob-malam-glob.mp4" muted playsinline data-start="0" data-duration="6.4" data-track-index="0"></video>
+      <audio id="suara" src="assets/suara.wav" data-start="0.2" data-duration="5.2" data-track-index="9"></audio>
+
+      <div id="hud" class="clip lapis" data-start="0" data-duration="6.4" data-track-index="2">
+        <div id="hud-isi">
+          <div id="hud-baris"><div id="hud-bulan" class="tebal">JUL</div><div id="hud-tahun">2026</div></div>
+          <div id="hud-garis"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b id="hud-isi-5"></b></i><i><b id="hud-isi-6"></b></i><i><b id="hud-isi-7"></b></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+
+      <div id="label" class="clip lapis" data-start="0.9" data-duration="0.95" data-track-index="3"><div id="label-sepanyol" class="tebal">SEPANYOL</div></div>
+
+      <div id="juara" class="clip lapis" data-start="1.55" data-duration="4.85" data-track-index="4">
+        <div id="juara-kad" class="kad" data-layout-allow-overlap><img id="foto-juara" src="assets/juara.jpg" alt="Pasukan Sepanyol menjulang Piala Dunia, 19 Julai 2026" /><div class="nama tebal">JUARA DUNIA 2026</div></div>
+      </div>
+      <div id="messi" class="clip lapis" data-start="3.05" data-duration="3.35" data-track-index="5">
+        <div id="messi-kad" class="kad" data-layout-allow-overlap><img id="foto-messi" src="assets/messi.jpg" alt="Lionel Messi selepas perlawanan akhir, 19 Julai 2026" /><div class="nama tebal">LIONEL MESSI</div></div>
+      </div>
+
+      <div id="konfeti" class="clip lapis" data-start="1.6" data-duration="4.8" data-track-index="8" data-layout-ignore></div>
+
+      <div id="skor" class="clip lapis" data-start="3" data-duration="3.4" data-track-index="4">
+        <div id="skor-kad">
+          <div id="skor-baris">
+            <div class="pasukan tebal"><div class="bendera" id="b-esp"></div>SEPANYOL</div>
+            <div id="skor-nombor" class="tebal"><span id="gol">1</span><span>-</span><span>0</span></div>
+            <div class="pasukan tebal"><div class="bendera" id="b-arg"></div>ARGENTINA</div>
+          </div>
+          <div id="skor-nota">Final, 19 Julai, selepas masa tambahan</div>
+        </div>
+      </div>
+
+      <div id="kredit" class="clip lapis" data-start="1.75" data-duration="4.65" data-track-index="3"><div id="kredit-teks">Foto: Bryan Berlin / WikiPortraits, CC BY-SA 4.0</div></div>
+
+      <div id="akaun" class="clip lapis" data-start="0" data-duration="6.4" data-track-index="6"><div id="akaun-nama">@penulis_berita_semasa</div></div>
+
+      <div id="kapsyen" class="clip lapis tebal" data-start="0" data-duration="6.4" data-track-index="7" data-track-kind="captions">
+        <div class="ayat" id="a1" data-m="0.2" data-h="0.96"><span data-t="0.3" data-w="emas">Julai,</span></div>
+        <div class="ayat" id="a2" data-m="0.98" data-h="3.04"><span data-t="1.04" data-w="emas">Sepanyol</span><span data-t="1.68" data-w="emas">juara</span><br /><span data-t="2.08">Piala</span><span data-t="2.4">Dunia</span></div>
+        <div class="ayat" id="a3" data-m="3.06" data-h="6.4"><span data-t="3.12">Argentina</span><br /><span data-t="3.76">tewas</span><span data-t="4.4" data-w="merah">1-0</span></div>
+      </div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const warna = { emas: "#ffc53d", merah: "#ff6a5f" };
+
+      // Kaunter melangkau MEI, JUN, JUL
+      const bulan = { v: 0 }, elBulan = document.getElementById("hud-bulan");
+      tl.fromTo(bulan, { v: 0 }, { v: 3, duration: 0.5, ease: "none", onUpdate: () => { elBulan.textContent = ["MEI", "JUN", "JUL", "JUL"][Math.floor(bulan.v + 0.02)]; } }, 0);
+      tl.fromTo("#hud-isi-5", { scaleX: 0 }, { scaleX: 1, duration: 0.17, ease: "none" }, 0);
+      tl.fromTo("#hud-isi-6", { scaleX: 0 }, { scaleX: 1, duration: 0.17, ease: "none" }, 0.17);
+      tl.fromTo("#hud-isi-7", { scaleX: 0 }, { scaleX: 1, duration: 5.8, ease: "none" }, 0.34);
+
+      tl.fromTo("#label-sepanyol", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 1.0);
+
+      // Juara: kad besar, kemudian mengecil ke kiri untuk beri ruang skor dan Messi
+      tl.fromTo("#juara-kad", { opacity: 0, y: 700, rotation: 7 }, { opacity: 1, y: 0, rotation: -1.5, duration: 0.45, ease: "back.out(1.15)" }, 1.6);
+      tl.fromTo("#foto-juara", { scale: 1 }, { scale: 1, duration: 0.1 }, 1.6);
+      tl.to("#juara-kad", { scale: 0.56, x: 0, y: 22, rotation: -4, duration: 0.5, ease: "power3.inOut" }, 2.9);
+      tl.fromTo("#kredit-teks", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 1.95);
+
+      // Skor: 0-0 sehingga suara sebut "satu kosong"
+      tl.fromTo("#skor-kad", { opacity: 0, y: -90 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 3.1);
+      const gol = { v: 0 }, elGol = document.getElementById("gol");
+      tl.fromTo(gol, { v: 0 }, { v: 1, duration: 0.07, ease: "none", onUpdate: () => { elGol.textContent = gol.v > 0.5 ? "1" : "0"; } }, 4.4);
+      tl.fromTo("#gol", { scale: 1 }, { scale: 1.45, duration: 0.14, ease: "power2.out", yoyo: true, repeat: 1 }, 4.44);
+      tl.fromTo("#messi-kad", { opacity: 0, x: 520, rotation: 16 }, { opacity: 1, x: 0, rotation: 4, duration: 0.5, ease: "back.out(1.15)" }, 3.25);
+      tl.to("#messi-kad", { rotation: 2.8, duration: 2.5, ease: "none" }, 3.8);
+
+      // Konfeti (rawak berbenih, sama setiap kali render)
+      let benih = 2026; const rawak = () => (benih = (benih * 16807) % 2147483647) / 2147483647;
+      const kotak = document.getElementById("konfeti"), cat = ["#ffc53d", "#e0262b", "#ffe08a", "#ffffff", "#ffb020"];
+      for (let n = 0; n < 90; n++) {
+        const k = document.createElement("i"), l = 10 + rawak() * 12;
+        k.style.cssText = `left:${rawak() * 1080}px;width:${l}px;height:${l * (0.5 + rawak())}px;background:${cat[Math.floor(rawak() * 5)]}`;
+        kotak.appendChild(k);
+        const mula = 1.65 + rawak() * 2.9, lama = 1.7 + rawak() * 1.3;
+        tl.fromTo(k, { y: 0, x: 0, rotation: rawak() * 360, rotationX: 0 }, { y: 1180, x: (rawak() - 0.5) * 260, rotation: rawak() * 900, rotationX: 360 + rawak() * 900, duration: lama, ease: "none" }, mula);
+        tl.fromTo(k, { opacity: 1 }, { opacity: 0, duration: 0.35, immediateRender: false }, mula + lama - 0.35);
+      }
+
+      // Kapsyen menyala ikut suara
+      document.querySelectorAll(".ayat").forEach((a) => {
+        const m = +a.dataset.m, h = +a.dataset.h;
+        tl.fromTo(a, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, m);
+        a.querySelectorAll("span").forEach((s) => {
+          tl.to(s, { color: warna[s.dataset.w] || "#ffffff", duration: 0.08 }, +s.dataset.t);
+          tl.fromTo(s, { scale: 1 }, { scale: 1.09, duration: 0.08, yoyo: true, repeat: 1, immediateRender: false }, +s.dataset.t);
+        });
+        if (h < 6.4) tl.set(a, { opacity: 0 }, h);
+      });
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
