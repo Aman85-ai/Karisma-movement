@@ -60,6 +60,67 @@ def ding(f=1237):
     t = masa(1.1); x = sum(a * np.sin(2 * np.pi * f * m * t) * np.exp(-t * k) for m, a, k in ((1, 1, 4.5), (2, .45, 7), (2.99, .25, 11)))
     return pan(puncak(gema(x * np.minimum(1, t * 700), .5, .15)), .25)
 
+def lengkung(n, masuk, keluar):             # masuk dan reda perlahan (saat)
+    t = np.arange(n) / SR; return np.minimum(1, t / masuk) * np.minimum(1, (n / SR - t) / keluar)
+def letak(d, acara):                        # susun bunyi pendek: [(saat, mono)]
+    o = np.zeros(int(d * SR))
+    for t, x in acara:
+        i = int(t * SR); x = x[:max(0, len(o) - i)]; o[i:i + len(x)] += x
+    return o
+def dengung(d):                             # angkasa: nada rendah berlapis yang beralun
+    t = masa(d); o = []
+    for geser in (0, .6):
+        x = sum(a * np.sin(2 * np.pi * f * t + geser * k + .5 * np.sin(2 * np.pi * (.15 + .07 * k) * t)) * (1 + .35 * np.sin(2 * np.pi * (.3 + .11 * k) * t + geser))
+                for k, (f, a) in enumerate(((110, 1), (164.8, .7), (220.6, .6), (329.6, .35), (441, .18))))
+        o.append(x / 3 + .25 * angin(d, lambda v: 500 + 500 * np.sin(np.pi * v), .5))
+    return np.stack(o, 1) * lengkung(len(t), .6, .8)[:, None]
+def sorak(d=2.0, orang=90):                 # stadium: ramai suara "aaa/ooo" + hingar orang ramai + tepukan
+    t = masa(d); f = np.fft.rfftfreq(len(t), 1 / SR); o = np.zeros((len(t), 2))
+    for _ in range(orang):
+        f0 = rng.uniform(150, 420) * (1 + .12 * np.sin(np.pi * np.minimum(1, t / d * rng.uniform(.8, 1.3))) + .02 * np.sin(2 * np.pi * rng.uniform(4, 7) * t + rng.uniform(0, 6)))
+        ph = np.cumsum(f0) / SR + rng.uniform(); x = 2 * (ph % 1) - 1 + .25 * rng.standard_normal(len(t))
+        F1, F2 = ((800, 1250), (550, 950), (700, 1700))[rng.integers(3)]; g = rng.uniform(.9, 1.15)
+        X = np.fft.rfft(x) * (np.exp(-.5 * ((f - F1 * g) / 130) ** 2) + .6 * np.exp(-.5 * ((f - F2 * g) / 180) ** 2) + .2 * np.exp(-.5 * ((f - 2800 * g) / 350) ** 2))
+        a = rng.uniform(0, .45); e = np.clip((t - a) / .3, 0, 1) * rng.uniform(.4, 1)
+        o += pan(np.fft.irfft(X, len(t)) * e, rng.uniform(-.9, .9))
+    o /= np.abs(o).max()
+    for c in (0, 1):
+        o[:, c] += .35 * puncak(tapis(rng.standard_normal(len(t)), 500, 3000)) * np.minimum(1, t / .4)
+        tepuk = letak(d, [(rng.uniform(.1, d - .1), tapis(rng.standard_normal(1200), 900, 4000) * np.exp(-np.arange(1200) / 160) * rng.uniform(.3, 1)) for _ in range(260)])
+        o[:, c] = gema(o[:, c] + .35 * puncak(tepuk), .8, .3)[:len(t)]
+    return o * lengkung(len(t), .15, .9)[:, None]
+def gemuruh(d):                             # runtuhan: rendah, bergolek, reda sebelum jumlah korban
+    t = masa(d); x = puncak(tapis(rng.standard_normal(len(t)), 90, 380)); g = tapis(rng.standard_normal(len(t)), .5, 9)
+    batu = letak(d, [(rng.uniform(.05, d * .6), tapis(rng.standard_normal(3600), 150, 900) * np.exp(-np.arange(3600) / 700) * rng.uniform(.2, .8)) for _ in range(28)])
+    return pan((x * (1 + .8 * puncak(g)) + .6 * puncak(batu)) * lengkung(len(t), .2, .8), 0)
+def hujan(d):                               # desir + titisan
+    t = masa(d); o = []
+    for _ in (0, 1):
+        x = puncak(tapis(rng.standard_normal(len(t)), 900, 7000)) * .5
+        titis = letak(d, [(rng.uniform(0, d - .02), np.sin(2 * np.pi * rng.uniform(1800, 5200) * np.arange(700) / SR) * np.exp(-np.arange(700) / 110) * rng.uniform(.05, .5) ** 1.5) for _ in range(int(d * 260))])
+        o.append(x + puncak(titis) * .6)
+    return np.stack(o, 1) * lengkung(len(t), .35, .5)[:, None]
+def klik(f=1900, k=130, d=.06):
+    t = masa(d); return (np.sin(2 * np.pi * f * t) + .5 * np.sin(2 * np.pi * f * 1.52 * t)) * np.exp(-t * k) * np.minimum(1, t * 2500)
+def meter(d=1.15, n=24):                    # detik makin rapat dan makin tinggi sehingga 521
+    return pan(letak(d + .1, [(d * (k / n) ** .6, klik(900 + 900 * k / n) * (.45 + .55 * k / n)) for k in range(1, n + 1)]), 0)
+def jam(d=1.75, n=7):                       # tik, tok; tik terakhir tepat pada "48"
+    return pan(letak(d + .4, [(d * k / n, klik(2300 if k % 2 else 1700, 90, .09) * (1.6 if k == n else 1)) for k in range(1, n + 1)]), 0)
+def digital():                              # kad teknologi: dua nada naik + sapuan
+    t = masa(.1); n = lambda f: np.sin(2 * np.pi * f * t + 1.2 * np.sin(4 * np.pi * f * t)) * np.exp(-t * 32) * np.minimum(1, t * 900)
+    return pan(puncak(gema(letak(.3, [(0, n(880)), (.075, n(1318)), (.15, n(1760) * .7)]), .3, .15)), -.2, .2)
+def tik(f):                                 # kiraan 3-2-1
+    t = masa(.22); return pan((np.sin(2 * np.pi * f * t) + .3 * np.sin(4 * np.pi * f * t)) * np.exp(-t * 20) * np.minimum(1, t * 900), 0)
+def kaca(d=1.3):                            # pecah: hentaman, kemudian serpihan berdenting jatuh
+    def s(f, k): t = masa(.35); return np.sin(2 * np.pi * f * t) * np.exp(-t * k)
+    o = [letak(d, [(0, puncak(tapis(rng.standard_normal(9600), 1800, 11000)) * np.exp(-np.arange(9600) / 1300) * 1.5)]
+              + [(rng.exponential(.22), s(rng.uniform(2200, 7800), rng.uniform(14, 45)) * rng.uniform(.05, .4)) for _ in range(75)]) for _ in (0, 1)]
+    return np.stack(o, 1) * lengkung(int(d * SR), .001, .3)[:, None]
+def bunga(x):                               # satu bunga api: dentum kecil + gemersik; x = kedudukan pada skrin
+    t = masa(1.3); b = puncak(tapis(rng.standard_normal(len(t)), 100, 700)) * np.exp(-t * 13) * np.minimum(1, t * 500)
+    r = letak(1.3, [(rng.uniform(.25, 1.1), tapis(rng.standard_normal(500), 1800, 9000) * np.exp(-np.arange(500) / 60) * rng.uniform(.05, .22)) for _ in range(55)])
+    return pan(puncak(gema(b + r * np.exp(-t * 1.2), .9, .35)), x)
+
 # (mula dalam saat, bunyi, aras dB: RMS 100 ms paling kuat; suara sekitar -14)
 ACARA = [
     # Babak 1: zoom ke Venezuela
@@ -71,6 +132,26 @@ ACARA = [
     (14.85, lambda: whoosh(1.1, .65, 180, 800), -26),
     (16.06, cap, -20),
     (16.80, harga, -22), (17.70, ding, -24),
+    # Babak 3: Artemis mengelilingi Bulan
+    (20.00, lambda: dengung(3.4), -25),
+    # Babak 4: zoom ke Sepanyol, juara
+    (26.65, lambda: whoosh(1.2, .65, 170, 700), -28), (28.15, sorak, -18),
+    # Babak 5: glasier (reda sebelum "lebih 5,000"), hujan (reda sebelum "lebih 180 nyawa")
+    (34.40, lambda: gemuruh(1.5), -21), (38.15, lambda: hujan(1.6), -21),
+    # Babak 6: meter Serian, cap DARURAT
+    (42.45, lambda: whoosh(1.1, .65, 170, 650), -29), (45.38, meter, -23), (47.15, cap, -20),
+    # Babak 7: dentuman Ukraine, jam ke 48
+    (50.15, lambda: dentum(1.1), -22), (50.65, lambda: dentum(1.1), -25), (51.95, lambda: dentum(1.1), -23), (52.45, jam, -19),
+    # Babak 8: Miami ke Havana
+    (56.70, lambda: whoosh(.9, .65, 170, 650), -29),
+    (57.65, lambda: luncur(.85, .35, -.2), -21), (58.50, lambda: dentum(1.2), -19), (59.05, lambda: dentum(1.0), -25),
+    # Babak 9: tiga kad teknologi
+    (64.68, digital, -24), (67.83, digital, -24), (70.87, digital, -24),
+    # Babak 10: zoom ke Malaysia sahaja; soalan dibiarkan senyap
+    (74.75, lambda: whoosh(1.15, .65, 170, 700), -28),
+    # Babak 11: 3-2-1, kaca pecah, bunga api (masa dan kedudukan sama dengan `letus` dalam index.html)
+    (80.31, lambda: tik(880), -19), (80.76, lambda: tik(880), -19), (81.21, lambda: tik(1175), -18), (83.38, kaca, -19),
+    *[(80.3 + m, (lambda q=q: bunga(q)), a) for m, q, a in ((3.95, -.5, -19), (4.1, .55, -22), (4.5, 0, -19), (4.9, -.6, -22), (5.15, .6, -21), (5.6, -.4, -21), (5.95, .4, -20), (6.35, 0, -21), (6.75, -.6, -22), (7.05, .6, -22))],
 ]
 
 def utama(masuk, keluar, tamat=None):

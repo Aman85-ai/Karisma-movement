@@ -8,7 +8,7 @@ Untuk TikTok **@penulis_berita_semasa**. Tiada kaitan dengan Karisma: jangan gun
 - Fakta dicari sendiri dan disemak semula sebelum video akhir (Cuba, Iran dan Ukraine masih bergerak).
 
 ## Skrip (88.3 saat)
-Video penuh: `hasil/goodbye-2026-welcome-2027-penuh.mp4`. Kapsyen TikTok dengan kredit: `KAPSYEN-TIKTOK.md`.
+Video penuh: `hasil/goodbye-2026-welcome-2027-bunyi.mp4` (dengan kesan bunyi) dan `hasil/goodbye-2026-welcome-2027-penuh.mp4` (suara sahaja, sumber untuk `alat/bunyi.py`). Kapsyen TikTok dengan kredit: `KAPSYEN-TIKTOK.md`.
 
 | Babak | Suara |
 |---|---|
