@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Goodbye 2026 - Babak 6: September, jerebu</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root { --malam: #04070f; --putih: #ffffff; --emas: #ffc53d; --merah: #ff4b40; --malap: #8d9bb5; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--malam); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; color: var(--putih); font-family: "Montserrat", sans-serif; }
+      #glob { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 0; }
+      .lapis { position: absolute; inset: 0; }
+      .tebal { font-family: "Archivo Black", sans-serif; }
+
+
+      #hud { z-index: 4; }
+      #hud::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 520px; background: linear-gradient(rgba(4, 7, 15, .9) 0%, rgba(4, 7, 15, .82) 62%, rgba(4, 7, 15, 0) 100%); }
+      #hud-isi { position: absolute; top: 196px; left: 80px; right: 80px; }
+      #hud-baris { display: flex; align-items: baseline; gap: 22px; }
+      #hud-bulan { font-size: 118px; line-height: 1; color: var(--emas); letter-spacing: -2px; }
+      #hud-tahun { font-size: 52px; font-weight: 700; letter-spacing: 2px; }
+      #hud-garis { display: flex; gap: 10px; margin-top: 20px; }
+      #hud-garis i { display: block; flex: 1; height: 10px; border-radius: 5px; background: rgba(255, 255, 255, .2); overflow: hidden; }
+      #hud-garis b { display: block; width: 100%; height: 100%; background: var(--emas); transform-origin: 0 50%; }
+
+      #satelit { z-index: 4; }
+      #satelit-kad { position: absolute; left: 70px; top: 400px; width: 940px; padding: 18px; background: #f6f3ec; box-shadow: 0 26px 60px rgba(0, 0, 0, .7); }
+      #imej { position: relative; height: 600px; overflow: hidden; }
+      #imej img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+      #cap-tarikh { position: absolute; left: 0; top: 0; padding: 12px 20px; font-size: 32px; color: #fff; background: #14161d; }
+      #kredit { z-index: 5; }
+      #kredit-teks { position: absolute; left: 40px; right: 40px; top: 1066px; text-align: center; font-size: 28px; font-weight: 700; color: #dbe3f2; text-shadow: 0 2px 10px #000; }
+
+      #pin { z-index: 3; }
+      #pin-titik { position: absolute; left: 494px; top: 562px; width: 26px; height: 26px; border-radius: 50%; background: #fff; border: 6px solid var(--merah); }
+      #pin-nama { position: absolute; left: 536px; top: 547px; padding: 8px 18px; border-radius: 10px; background: #fff; color: #14161d; font-size: 38px; }
+
+      #meter { z-index: 5; }
+      #meter-kad { position: absolute; left: 70px; right: 70px; top: 742px; padding: 24px 36px 26px; background: rgba(4, 8, 18, .95); border: 3px solid var(--merah); border-radius: 22px; }
+      #meter-atas { display: flex; align-items: center; justify-content: space-between; }
+      #meter-tajuk { font-size: 32px; line-height: 1.3; font-weight: 700; color: #dbe3f2; }
+      #angka { width: 400px; text-align: right; font-size: 150px; line-height: 1; color: #fff; }
+      #skala { position: relative; display: flex; height: 26px; margin-top: 26px; border-radius: 13px; overflow: hidden; }
+      #skala i { display: block; height: 100%; }
+      #jarum { position: absolute; left: 30px; top: 192px; width: 12px; height: 50px; border-radius: 6px; background: #fff; box-shadow: 0 0 0 4px #04070f; }
+      #skala-nota { display: flex; justify-content: space-between; margin-top: 18px; font-size: 28px; font-weight: 700; color: #dbe3f2; }
+      #darurat { z-index: 6; }
+      #darurat-cap { position: absolute; left: 190px; top: 1076px; width: 700px; padding: 14px 0; text-align: center; font-size: 46px; color: #fff; background: #b3201a; border-radius: 10px; }
+
+      #akaun { z-index: 4; }
+      #akaun-nama { position: absolute; left: 0; right: 0; top: 1400px; text-align: center; font-size: 30px; font-weight: 700; letter-spacing: 1px; color: #c3cde0; }
+
+      #kapsyen { z-index: 6; }
+      .ayat { position: absolute; left: 70px; right: 70px; top: 1206px; text-align: center; font-size: 66px; line-height: 1.12; text-transform: uppercase; text-shadow: 0 4px 22px rgba(0, 0, 0, .95); opacity: 0; }
+      .ayat span { display: inline-block; margin: 0 .16em; color: var(--malap); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="6.6" data-width="1080" data-height="1920" data-fps="30">
+      <video id="glob" class="clip" src="assets/glob-malam-glob.mp4" muted playsinline data-start="0" data-duration="6.6" data-track-index="0"></video>
+      <audio id="suara" src="assets/suara.wav" data-start="0.2" data-duration="4.48" data-track-index="9"></audio>
+
+      <div id="hud" class="clip lapis" data-start="0" data-duration="6.6" data-track-index="2">
+        <div id="hud-isi">
+          <div id="hud-baris"><div id="hud-bulan" class="tebal">SEP</div><div id="hud-tahun">2026</div></div>
+          <div id="hud-garis"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b id="hud-isi-9"></b></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+
+      <div id="satelit" class="clip lapis" data-start="1.4" data-duration="1.6" data-track-index="4">
+        <div id="satelit-kad">
+          <div id="imej" data-layout-allow-overflow>
+            <img id="imej-satelit" src="assets/satelit.jpg" alt="Imej satelit NASA: asap menyelubungi Borneo, 1 September 2026" />
+            <div class="tebal" id="cap-tarikh" data-layout-allow-overlap>1 SEPTEMBER 2026</div>
+          </div>
+        </div>
+      </div>
+      <div id="kredit" class="clip lapis" data-start="1.5" data-duration="1.45" data-track-index="5"><div id="kredit-teks">Imej satelit: NASA Earth Observatory</div></div>
+
+      <div id="pin" class="clip lapis" data-start="2.95" data-duration="3.65" data-track-index="3"><div id="pin-titik"></div><div id="pin-nama" class="tebal">SERIAN</div></div>
+      <div id="meter" class="clip lapis" data-start="2.9" data-duration="3.7" data-track-index="4">
+        <div id="meter-kad">
+          <div id="meter-atas">
+            <div id="meter-tajuk">Indeks Pencemaran<br />Udara (IPU)<br />4 September</div>
+            <div id="angka" class="tebal">521</div>
+          </div>
+          <div id="skala"><i style="width:9.09%;background:#3b82f6"></i><i style="width:9.09%;background:#22a356"></i><i style="width:18.18%;background:#f2c200"></i><i style="width:18.18%;background:#f07f13"></i><i style="width:45.45%;background:#d92a22"></i></div>
+          <div id="jarum"></div>
+          <div id="skala-nota"><span>Baik</span><span>Lebih 300: berbahaya</span></div>
+        </div>
+      </div>
+      <div id="darurat" class="clip lapis" data-start="4.4" data-duration="2.2" data-track-index="6"><div id="darurat-cap" class="tebal" data-layout-allow-overlap>DARURAT DIISYTIHAR</div></div>
+
+      <div id="akaun" class="clip lapis" data-start="0" data-duration="6.6" data-track-index="7"><div id="akaun-nama">@penulis_berita_semasa</div></div>
+
+      <div id="kapsyen" class="clip lapis tebal" data-start="0" data-duration="6.6" data-track-index="10" data-track-kind="captions">
+        <div class="ayat" id="a1" data-m="0.2" data-h="2.08"><span data-t="0.3" data-w="emas">September,</span><br /><span data-t="1.24">jerebu</span></div>
+        <div class="ayat" id="a2" data-m="2.1" data-h="6.6"><span data-t="2.16">Bacaan</span><span data-t="2.62">di</span><span data-t="2.76" data-w="emas">Serian</span><br /><span data-t="3.14">melebihi</span><span data-t="3.66" data-w="merah">500</span></div>
+      </div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const warna = { emas: "#ffc53d", merah: "#ff6a5f" };
+
+      const bulan = { v: 0 }, elBulan = document.getElementById("hud-bulan");
+      tl.fromTo(bulan, { v: 0 }, { v: 1, duration: 0.2, ease: "none", onUpdate: () => { elBulan.textContent = bulan.v > 0.6 ? "SEP" : "OGO"; } }, 0);
+      tl.fromTo("#hud-isi-9", { scaleX: 0 }, { scaleX: 1, duration: 6.3, ease: "none" }, 0.2);
+
+      tl.fromTo("#satelit-kad", { opacity: 0, y: 260, rotation: 4 }, { opacity: 1, y: 0, rotation: -1, duration: 0.4, ease: "power3.out" }, 1.42);
+      tl.fromTo("#imej-satelit", { scale: 1 }, { scale: 1.1, duration: 1.6, ease: "none" }, 1.4);
+      tl.fromTo("#kredit-teks", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 1.55);
+      tl.to("#satelit-kad", { opacity: 0, duration: 0.18 }, 2.8);
+
+      tl.fromTo("#pin-titik", { scale: 0 }, { scale: 1, duration: 0.3, ease: "back.out(2.5)" }, 3.0);
+      tl.fromTo("#pin-nama", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, 3.05);
+
+      // Meter naik 0 ke 521, melepasi 500 semasa suara sebut "lima ratus"
+      tl.fromTo("#meter-kad", { opacity: 0, y: 90 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 2.92);
+      const ipu = { v: 0 }, elAngka = document.getElementById("angka");
+      tl.fromTo(ipu, { v: 0 }, { v: 521, duration: 1.15, ease: "power1.inOut", onUpdate: () => { elAngka.textContent = Math.round(ipu.v); } }, 2.98);
+      tl.fromTo("#jarum", { x: 0 }, { x: 860 * 521 / 550, duration: 1.15, ease: "power1.inOut" }, 2.98);
+      tl.to("#angka", { color: "#ff6a5f", duration: 0.25 }, 3.7);
+      tl.fromTo("#angka", { scale: 1 }, { scale: 1.08, duration: 0.13, yoyo: true, repeat: 1, transformOrigin: "100% 60%" }, 4.13);
+      tl.fromTo("#darurat-cap", { opacity: 0, scale: 1.5, rotation: -7 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.28, ease: "power4.in" }, 4.5);
+
+      // Kapsyen menyala ikut suara
+      document.querySelectorAll(".ayat").forEach((a) => {
+        const m = +a.dataset.m, h = +a.dataset.h;
+        tl.fromTo(a, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, m);
+        a.querySelectorAll("span").forEach((s) => {
+          tl.to(s, { color: warna[s.dataset.w] || "#ffffff", duration: 0.08 }, +s.dataset.t);
+          tl.fromTo(s, { scale: 1 }, { scale: 1.09, duration: 0.08, yoyo: true, repeat: 1, immediateRender: false }, +s.dataset.t);
+        });
+        if (h < 6.6) tl.set(a, { opacity: 0 }, h);
+      });
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

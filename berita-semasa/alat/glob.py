@@ -74,6 +74,12 @@ def init(cfg):
     G['neg'] = {n['id']: [[xyz(r) for r in p] for p in c[n['id']]] for n in cfg['negara']}
     c5, arcs5 = topo(f'{D}/countries-50m.json', 'countries')
     G['arcs'] = [xyz(a) for a in arcs if len(a) > 1]
+    if 'asap' in cfg:   # tekstur asap berulang: beberapa lapis hingar kabur, 12 darjah setiap ulangan
+        q = np.random.default_rng(904); a = np.zeros((768, 768), np.float32)
+        for o, k in ((6, 1), (12, .55), (24, .3), (48, .17), (96, .08)):
+            n = np.tile(q.random((o, o)).astype(np.float32), (3, 3))
+            a += k * cv2.resize(n, (2304, 2304), interpolation=cv2.INTER_CUBIC)[768:1536, 768:1536]
+        G['awan'] = (a - a.min()) / (a.max() - a.min())
     rng = np.random.default_rng(2026)
     G['stars'] = np.stack([rng.uniform(0, W, 420), rng.uniform(0, H, 420), rng.uniform(.15, .9, 420) ** 2, rng.choice([1, 1, 1, 2], 420)], 1)
 
@@ -121,6 +127,26 @@ def lapisan(out, t, proj, R):
         m = np.zeros((H, W), np.uint8); cv2.polylines(m, [np.int32(garis(b['dari'], b['ke'], 0, max(u, .01), 0) * 16)], False, 255, 16, cv2.LINE_AA, 4)
         tambah(m, bgr(b.get('warna', '#FF2D20')), 9)
     return out
+
+def api(out, t, proj):
+    """Titik api berkelip: {mula, di: [[lon, lat], ...]}."""
+    A = G['cfg']['api']; k = float(np.clip((t - A['mula']) / .5, 0, 1))
+    if k <= 0: return out
+    m = np.zeros((H, W), np.uint8)
+    for i, (q, p) in enumerate(zip(*proj(xyz(np.array(A['di'], float))))):
+        if q[2] > 0: cv2.circle(m, tuple(int(v * 16) for v in p), int((6 + 2.5 * np.sin(t * 9 + i * 2.1)) * 16 * k), 255, -1, cv2.LINE_AA, 4)
+    m = m.astype(np.float32) / 255; g = cv2.GaussianBlur(m, (0, 0), 16)
+    return out * (1 - m[..., None]) + m[..., None] * np.array([.45, .8, 1], np.float32) + g[..., None] * np.array([.05, .35, 1], np.float32) * 3
+
+def asap(out, t, lo, la, ins):
+    """Asap hanyut: {kunci: [[t, pekat]], laju: [darjah/s timur, utara], di: [[lon, lat, jejari darjah], ...]}."""
+    A = G['cfg']['asap']; k = kunci(A['kunci'], t)
+    if k < .01: return out
+    w = sum(np.exp(-((lo - x) ** 2 + (la - y) ** 2) / (r * r)) for x, y, r in A['di']); vx, vy = A['laju']
+    f = lambda sk, lj: cv2.remap(G['awan'], (((lo - vx * t * lj) * sk) % 12 * 64).astype(np.float32), (((-la + vy * t * lj) * sk) % 12 * 64).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP)
+    a = np.clip(np.clip(w, 0, 1) * (f(1, 1) * .65 + f(2.3, 1.4) * .5 - .28) * 1.75, 0, .86) * k
+    a = a.astype(np.float32)[..., None] * ins
+    return out * (1 - a) + a * np.array([.66, .70, .74], np.float32) * (.72 + .28 * f(1, 1)[..., None])
 
 def laluan(B, n=500):
     """Laluan lapan (free return) dalam unit jejari Bumi: keluar dari Bumi, pusing belakang Bulan, balik."""
@@ -231,6 +257,8 @@ def bingkai(t):
     bg += atm[..., None] * biru
     ins = inside[..., None]
     out = bg * (1 - ins) + (col + rim * biru) * ins + glow * (1 - .8 * muka_m)
+    if 'api' in G['cfg']: out = api(out, t, proj)
+    if 'asap' in G['cfg']: out = asap(out, t, lo, la, ins)
     if 'bulan' in G['cfg']: out = bulan(out, t, cx, cy, R)
     out = lapisan(out, t, proj, R)
     # gelapkan atas dan bawah untuk tulisan
