@@ -50,3 +50,7 @@
   Muzik latar: fail audio pengguna, atau jana dengan FFmpeg. Jangan guna lagu berhak cipta.
 - CLI menghantar telemetri penggunaan. Pengguna boleh matikan dengan `npx hyperframes telemetry disable` atau `HYPERFRAMES_NO_TELEMETRY=1`.
 - Kemas kini kemudian: `npx hyperframes update` (CLI + skill). Salin semula skill dari `~/.claude/skills/` ke `.claude/skills/` dan commit.
+
+## Video berita TikTok (`berita-semasa/`)
+- Untuk akaun **@penulis_berita_semasa**, **bukan Karisma**: jangan masukkan apa-apa tentang Karisma.
+- Skrip yang diluluskan, gaya, suara dan cara bina: `berita-semasa/NOTA.md`.

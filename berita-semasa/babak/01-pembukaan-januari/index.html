@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Goodbye 2026 - Babak 1: Pembukaan + Januari</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root { --malam: #04070f; --putih: #ffffff; --emas: #ffc53d; --merah: #ff4b40; --malap: #8d9bb5; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--malam); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; color: var(--putih); font-family: "Montserrat", sans-serif; }
+      #glob { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 0; }
+      .lapis { position: absolute; inset: 0; }
+      .tebal { font-family: "Archivo Black", sans-serif; }
+
+      #tahun { z-index: 3; }
+      #tahun-nombor { position: absolute; top: 186px; left: 0; right: 0; text-align: center; font-size: 330px; line-height: 1; letter-spacing: -12px; text-shadow: 0 14px 50px rgba(0, 0, 0, .75); }
+
+      #hud { z-index: 4; }
+      #hud-isi { position: absolute; top: 196px; left: 80px; right: 80px; }
+      #hud-baris { display: flex; align-items: baseline; gap: 22px; }
+      #hud-bulan { font-size: 118px; line-height: 1; color: var(--emas); letter-spacing: -2px; }
+      #hud-tahun { font-size: 52px; font-weight: 700; letter-spacing: 2px; }
+      #hud-garis { display: flex; gap: 10px; margin-top: 20px; }
+      #hud-garis i { display: block; flex: 1; height: 10px; border-radius: 5px; background: rgba(255, 255, 255, .2); overflow: hidden; }
+      #hud-garis b { display: block; width: 100%; height: 100%; background: var(--emas); transform-origin: 0 50%; }
+
+      #label { z-index: 3; }
+      #label-venezuela { position: absolute; left: 290px; top: 622px; width: 480px; text-align: center; font-size: 58px; letter-spacing: 1px; text-shadow: 0 4px 18px rgba(70, 0, 0, .9); }
+      #pin { position: absolute; left: 508px; top: 551px; width: 0; height: 0; }
+      #pin .titik { position: absolute; left: -11px; top: -11px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 7px rgba(150, 0, 0, .9); }
+      #pin .gelang { position: absolute; left: -50px; top: -50px; width: 100px; height: 100px; border-radius: 50%; border: 5px solid #fff; }
+      #pin-nama { position: absolute; left: 30px; top: -92px; padding: 9px 20px; border-radius: 10px; background: #fff; color: #10131c; font-size: 32px; font-weight: 700; letter-spacing: 2px; white-space: nowrap; }
+
+      #tarikh { z-index: 4; }
+      #tarikh-kotak { position: absolute; left: 80px; top: 880px; width: 330px; padding: 24px 0 20px; text-align: center; background: rgba(4, 8, 18, .88); border: 3px solid var(--merah); border-radius: 22px; }
+      #tarikh-hari { font-size: 170px; line-height: .95; }
+      #tarikh-bulan { font-size: 36px; font-weight: 700; letter-spacing: 3px; color: var(--emas); }
+
+      #foto { z-index: 5; }
+      #foto-bingkai { position: absolute; right: 78px; top: 752px; width: 352px; padding: 16px 16px 14px; background: #f6f3ec; color: #14161d; box-shadow: 0 26px 60px rgba(0, 0, 0, .7); }
+      #foto-bingkai img { display: block; width: 320px; height: 300px; object-fit: cover; object-position: 30% 20%; }
+      #foto-nama { margin-top: 14px; font-size: 32px; line-height: 1.1; text-align: center; }
+      #foto-kredit { margin-top: 6px; font-size: 21px; font-weight: 700; text-align: center; color: #4a4f5c; }
+
+      #akaun { z-index: 4; }
+      #akaun-nama { position: absolute; left: 0; right: 0; top: 1400px; text-align: center; font-size: 30px; font-weight: 700; letter-spacing: 1px; color: #c3cde0; }
+
+      #kapsyen { z-index: 6; }
+      .ayat { position: absolute; left: 70px; right: 70px; top: 1206px; text-align: center; font-size: 66px; line-height: 1.12; text-transform: uppercase; text-shadow: 0 4px 22px rgba(0, 0, 0, .95); opacity: 0; }
+      .ayat span { display: inline-block; margin: 0 .13em; color: var(--malap); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="10.2" data-width="1080" data-height="1920" data-fps="30">
+      <video id="glob" class="clip" src="assets/glob-malam-glob.mp4" muted playsinline data-start="0" data-duration="10.2" data-track-index="0"></video>
+      <audio id="suara" src="assets/suara.wav" data-start="0.15" data-duration="9.6" data-track-index="9"></audio>
+
+      <div id="tahun" class="clip lapis" data-start="0" data-duration="4.7" data-track-index="1"><div id="tahun-nombor" class="tebal">2026</div></div>
+
+      <div id="hud" class="clip lapis" data-start="4.4" data-duration="5.8" data-track-index="2">
+        <div id="hud-isi">
+          <div id="hud-baris"><div id="hud-bulan" class="tebal">JAN</div><div id="hud-tahun">2026</div></div>
+          <div id="hud-garis"><i><b id="hud-isi-1"></b></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+
+      <div id="label" class="clip lapis" data-start="5.7" data-duration="4.5" data-track-index="3">
+        <div id="label-venezuela" class="tebal">VENEZUELA</div>
+        <div id="pin"><div class="gelang" id="gelang"></div><div class="titik" id="titik"></div><div id="pin-nama">CARACAS</div></div>
+      </div>
+
+      <div id="tarikh" class="clip lapis" data-start="4.95" data-duration="5.25" data-track-index="4">
+        <div id="tarikh-kotak"><div id="tarikh-hari" class="tebal">3</div><div id="tarikh-bulan">JANUARI</div></div>
+      </div>
+
+      <div id="foto" class="clip lapis" data-start="7.05" data-duration="3.15" data-track-index="5">
+        <div id="foto-bingkai" data-layout-allow-overlap>
+          <img id="foto-maduro" src="assets/maduro.jpg" alt="Nicolás Maduro dalam tahanan di atas kapal USS Iwo Jima" />
+          <div id="foto-nama" class="tebal">MADURO</div>
+          <div id="foto-kredit" data-layout-ignore>Foto: Tentera AS</div>
+        </div>
+      </div>
+
+      <div id="akaun" class="clip lapis" data-start="0" data-duration="10.2" data-track-index="6"><div id="akaun-nama">@penulis_berita_semasa</div></div>
+
+      <div id="kapsyen" class="clip lapis tebal" data-start="0" data-duration="10.2" data-track-index="7" data-track-kind="captions">
+        <div class="ayat" id="a1" data-m="1.6" data-h="4.5"><span data-t="1.72">Tahun</span><span data-t="2.13">dunia</span><span data-t="2.55">tak</span><br /><span data-t="2.76" data-w="emas">sempat</span><span data-t="3.38" data-w="emas">tarik</span><span data-t="3.6" data-w="emas">nafas</span></div>
+        <div class="ayat" id="a2" data-m="4.6" data-h="6.36"><span data-t="4.72">Baru</span><span data-t="5.0" data-w="emas">3</span><span data-t="5.25" data-w="emas">hari</span><br /><span data-t="5.55">tahun</span><span data-t="5.84">baru,</span></div>
+        <div class="ayat" id="a3" data-m="6.38" data-h="7.74"><span data-t="6.45">tentera</span><span data-t="6.77">Amerika</span><br /><span data-t="7.2" data-w="merah">tangkap</span></div>
+        <div class="ayat" id="a4" data-m="7.76" data-h="10.2"><span data-t="7.8">Presiden</span><span data-t="8.2">Venezuela,</span><br /><span data-t="9.07" data-w="merah">Maduro</span></div>
+      </div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const warna = { emas: "#ffc53d", merah: "#ff6a5f" };
+
+      // Pembukaan: 2026 sudah ada pada bingkai pertama (gambar muka), kemudian mengecil menjadi kaunter bulan
+      tl.fromTo("#tahun-nombor", { scale: 1.12 }, { scale: 1, duration: 1.1, ease: "power3.out" }, 0);
+      tl.to("#tahun-nombor", { scale: 0.22, x: -250, y: -60, opacity: 0, duration: 0.45, ease: "power3.in" }, 4.2);
+      tl.fromTo("#hud-isi", { opacity: 0, x: -50 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 4.5);
+      tl.fromTo("#hud-isi-1", { scaleX: 0 }, { scaleX: 1, duration: 5.3, ease: "none" }, 4.7);
+
+      // Januari
+      tl.fromTo("#tarikh-kotak", { opacity: 0, scale: 1.7, rotation: -12 }, { opacity: 1, scale: 1, rotation: -4, duration: 0.32, ease: "power4.in" }, 4.95);
+      tl.fromTo("#label-venezuela", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 5.95);
+      tl.fromTo("#label", { x: -12, y: 2 }, { x: 16, y: 0, duration: 4.2, ease: "none" }, 6);
+      tl.fromTo("#titik", { scale: 0 }, { scale: 1, duration: 0.35, ease: "back.out(2.5)" }, 6.35);
+      tl.fromTo("#pin-nama", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 6.45);
+      tl.fromTo("#gelang", { scale: 0.2, opacity: 1 }, { scale: 1.9, opacity: 0, duration: 1.1, ease: "power2.out", repeat: 2 }, 6.4);
+      tl.fromTo("#foto-bingkai", { opacity: 0, y: 420, rotation: 18 }, { opacity: 1, y: 0, rotation: 5, duration: 0.5, ease: "back.out(1.25)" }, 7.15);
+      tl.to("#foto-bingkai", { rotation: 3.2, scale: 1.05, duration: 2.5, ease: "none" }, 7.65);
+
+      // Kapsyen menyala ikut suara
+      document.querySelectorAll(".ayat").forEach((a) => {
+        const m = +a.dataset.m, h = +a.dataset.h;
+        tl.fromTo(a, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, m);
+        a.querySelectorAll("span").forEach((s) => {
+          tl.to(s, { color: warna[s.dataset.w] || "#ffffff", duration: 0.08 }, +s.dataset.t);
+          tl.fromTo(s, { scale: 1 }, { scale: 1.09, duration: 0.08, yoyo: true, repeat: 1, immediateRender: false }, +s.dataset.t);
+        });
+        if (h < 10.2) tl.set(a, { opacity: 0 }, h);
+      });
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

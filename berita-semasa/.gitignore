@@ -1,0 +1,6 @@
+data/
+node_modules/
+renders/
+snapshots/
+.hyperframes/
+*-glob.mp4

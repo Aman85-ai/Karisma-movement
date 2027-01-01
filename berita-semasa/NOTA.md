@@ -1,0 +1,41 @@
+# Video berita: GOODBYE 2026, WELCOME 2027
+Untuk TikTok **@penulis_berita_semasa**. Tiada kaitan dengan Karisma: jangan guna nama, logo, font atau gayanya di sini.
+
+## Keputusan yang diluluskan
+- Gaya "Glob 365 Hari": glob malam, negara timbul menyala (emas/merah), kaunter bulan JAN → DIS, kapsyen menyala ikut suara.
+- Suara lelaki Bahasa Melayu, rentak laju gaya berita. **Tiada muzik dan tiada kesan bunyi.**
+- Gambar sebenar berlesen bebas dengan kredit. Tiada gambar AI bagi peristiwa sebenar, tiada tiruan kad agensi berita.
+- Fakta dicari sendiri dan disemak semula sebelum video akhir (Cuba, Iran dan Ukraine masih bergerak).
+
+## Skrip (±80 saat)
+| Babak | Suara |
+|---|---|
+| 1 Pembukaan (siap) | 2026. Tahun dunia tak sempat tarik nafas. |
+| 1 JAN (siap) | Baru tiga hari tahun baru, tentera Amerika tangkap Presiden Venezuela, Maduro. |
+| 2 FEB | Februari, Amerika dan Israel serang Iran. Khamenei terbunuh. Selat Hormuz ditutup, harga minyak melambung. (angka $118) |
+| 3 APR | April, empat manusia terbang mengelilingi Bulan. Kali pertama sejak 1972. |
+| 4 JUL | Julai, Sepanyol juara Piala Dunia. Argentina tewas 1-0. |
+| 5 OGOS | Ogos, glasier runtuh di Nepal. Lebih 5,000 terkorban. Di Pakistan, banjir ragut lebih 180 nyawa. |
+| 6 SEP | September, jerebu. Bacaan di Serian melebihi 500. |
+| 7 DIS | Disember, perang Ukraine masih belum tamat. Senjata berhenti, tapi hanya 48 jam. |
+| 8 AS-Cuba (ringkas) | 28 Disember, Amerika serang Havana. 2027, berunding atau perang? |
+| 9 Teknologi | Teknologi pula? Robot manusia dijangka mula bekerja di kilang. Teksi tanpa pemandu masuk lebih banyak bandar. Dan NASA rancang hantar empat lagi angkasawan ke orbit. (label: Jangkaan 2027) |
+| 10 Malaysia | Dan Malaysia pula... bagaimana agaknya keadaan kita pada 2027? |
+| 11 Penutup | Goodbye 2026. Welcome 2027. (teks: Tulis harapan anda di komen) |
+
+## Cara bina
+1. `bash alat/sedia-data.sh` (data peta, ±230 MB, tidak di-commit).
+2. `python3 alat/glob.py babak/<nama>/glob.json x --frame 0,2,5 uji.png` untuk uji, kemudian
+   `python3 alat/glob.py babak/<nama>/glob.json babak/<nama>/assets/glob-malam-glob.mp4`.
+3. Dalam folder babak: `hyperframes check --json`, kemudian `hyperframes render -o renders/x.mp4`.
+
+`glob.json`: `kamera` (t, lon, lat, r = jejari piksel, cy = pusat menegak), `negara` (kod ISO angka, warna, kunci terang), `pin`.
+
+## Suara
+ElevenLabs `eleven_v4`, suara "Shahrul - Energetic Social Media Creator" (`1uDSnuWUOvbosqTWAzfW`),
+arahan `[serious, confident news narration, brisk pace]`. Masa setiap perkataan datang daripada `creative_get_flow_run_status`.
+
+## Sumber
+- Peta: Natural Earth (domain awam), world-atlas, lampu malam NASA.
+- Gambar Maduro: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Nicolas_Maduro_on_board_the_USS_Iwo_Jima.jpg), domain awam, tentera AS, 3 Jan 2026.
+- Fakta Januari: [PBS](https://www.pbs.org/newshour/world/how-u-s-forces-captured-venezuelan-leader-nicolas-maduro-in-caracas).
