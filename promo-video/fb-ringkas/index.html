@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Anton"; src: url("assets/fonts/Anton-Regular.ttf") format("truetype"); }
+      :root { --ground: #ece5d8; --ink: #080808; --blue: #1a22c9; --red: #e02020; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: "Anton", sans-serif; color: var(--ink); text-transform: uppercase; }
+      .layer { position: absolute; inset: 0; }
+      .page { position: absolute; inset: 0; background: var(--ground); overflow: hidden; }
+      .photo { position: absolute; left: 0; right: 0; top: 800px; height: 1120px; overflow: hidden; border-top: 16px solid var(--blue); }
+      .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .copy { position: absolute; left: 80px; right: 80px; top: 200px; line-height: 1.12; }
+      .ln { display: block; white-space: nowrap; }
+      .row { border-bottom: 8px solid var(--blue); padding: 44px 0 50px; }
+      .row .a { font-size: 134px; line-height: 1.15; display: block; }
+      .row .b { font-size: 60px; line-height: 1.25; display: block; }
+      #s4 .copy { top: 430px; text-align: center; }
+      .bar { position: absolute; left: 0; right: 0; height: 200px; background: var(--blue); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="13.5" data-width="1080" data-height="1920">
+      <!-- Babak 1: kaunter -->
+      <div id="s1" class="clip layer" style="z-index:1" data-start="0" data-duration="3.6" data-track-index="0" data-track-kind="graphics">
+        <div class="page" id="p1">
+          <div class="photo"><img id="img1" src="assets/kaunter.jpg" alt="Kaunter Karisma Car Rental" style="object-position:50% 46%" /></div>
+          <div class="copy">
+            <span class="ln" id="a1" style="font-size:150px">Mendarat di</span>
+            <span class="ln" id="a2" style="font-size:184px">Kota Bharu?</span>
+          </div>
+        </div>
+      </div>
+      <!-- Babak 2: ofis -->
+      <div id="s2" class="clip layer" style="z-index:2" data-start="3" data-duration="3.4" data-track-index="1" data-track-kind="graphics">
+        <div class="page" id="p2">
+          <div class="photo"><img id="img2" src="assets/ofis.jpg" alt="Ruang dalam ofis Karisma" style="object-position:50% 72%" /></div>
+          <div class="copy">
+            <span class="ln" id="b1" style="font-size:144px">Ofis kami depan</span>
+            <span class="ln" id="b2" style="font-size:158px">Balai Ketibaan</span>
+          </div>
+        </div>
+      </div>
+      <!-- Babak 3: pilihan kereta -->
+      <div id="s3" class="clip layer" style="z-index:3" data-start="5.8" data-duration="3.4" data-track-index="2" data-track-kind="graphics">
+        <div class="page" id="p3">
+          <div class="bar" style="bottom:0"></div>
+          <div class="copy">
+            <span class="ln" id="c0" style="font-size:132px">Pilih kereta anda</span>
+            <div class="row" id="c1"><span class="b">Jimat</span><span class="a">Axia, Bezza, Saga</span></div>
+            <div class="row" id="c2"><span class="b">Selesa</span><span class="a">Honda City, Vios</span></div>
+            <div class="row" id="c3"><span class="b">Keluarga</span><span class="a">MPV</span></div>
+          </div>
+        </div>
+      </div>
+      <!-- Babak 4: penutup -->
+      <div id="s4" class="clip layer" style="z-index:4" data-start="8.8" data-duration="4.7" data-track-index="3" data-track-kind="graphics">
+        <div class="page" id="p4">
+          <div class="bar" style="top:0"></div><div class="bar" style="bottom:0"></div>
+          <div class="copy">
+            <span class="ln" id="d1" style="font-size:230px">Karisma</span>
+            <span class="ln" id="d2" style="font-size:132px">Car Rental</span>
+            <span class="ln" id="d3" style="font-size:52px;margin-top:50px">WhatsApp</span>
+            <span class="ln" id="d4" style="font-size:150px">013-792 9025</span>
+            <span class="ln" id="d5" style="font-size:50px;margin-top:36px">Setiap hari, 7:30 pagi – 11:30 malam</span>
+            <span class="ln" id="d6" style="font-size:50px;text-transform:none">carrentalkelantan.com</span>
+          </div>
+        </div>
+      </div>
+      <audio id="wh1" class="clip" src="assets/whoosh.wav" data-start="0.15" data-duration="0.45" data-volume="0.7" data-track-index="11"></audio>
+      <audio id="wh2" class="clip" src="assets/whoosh.wav" data-start="0.55" data-duration="0.45" data-volume="0.7" data-track-index="10"></audio>
+      <audio id="wh3" class="clip" src="assets/whoosh.wav" data-start="3.0" data-duration="0.45" data-volume="0.7" data-track-index="11"></audio>
+      <audio id="wh4" class="clip" src="assets/whoosh.wav" data-start="3.55" data-duration="0.45" data-volume="0.7" data-track-index="10"></audio>
+      <audio id="wh5" class="clip" src="assets/whoosh.wav" data-start="3.95" data-duration="0.45" data-volume="0.7" data-track-index="11"></audio>
+      <audio id="wh6" class="clip" src="assets/whoosh.wav" data-start="5.8" data-duration="0.45" data-volume="0.7" data-track-index="10"></audio>
+      <audio id="wh7" class="clip" src="assets/whoosh.wav" data-start="6.25" data-duration="0.45" data-volume="0.7" data-track-index="11"></audio>
+      <audio id="wh8" class="clip" src="assets/whoosh.wav" data-start="6.65" data-duration="0.45" data-volume="0.7" data-track-index="10"></audio>
+      <audio id="wh9" class="clip" src="assets/whoosh.wav" data-start="7.05" data-duration="0.45" data-volume="0.7" data-track-index="11"></audio>
+      <audio id="wh10" class="clip" src="assets/whoosh.wav" data-start="8.8" data-duration="0.45" data-volume="0.7" data-track-index="10"></audio>
+      <audio id="wh11" class="clip" src="assets/whoosh.wav" data-start="9.3" data-duration="0.45" data-volume="0.7" data-track-index="11"></audio>
+      <audio id="wh12" class="clip" src="assets/whoosh.wav" data-start="9.9" data-duration="0.45" data-volume="0.7" data-track-index="10"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      // Perkataan terapung naik dari bawah: kabur -> tajam
+      const rise = (s, at) => tl.fromTo(s, { y: 90, opacity: 0, filter: "blur(10px)" },
+        { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.6, ease: "power3.out" }, at);
+      // Halaman baharu naik menutup halaman lama
+      const page = (s, at) => tl.fromTo(s, { y: 1920 }, { y: 0, duration: 0.55, ease: "power3.inOut" }, at);
+      tl.fromTo("#img1", { scale: 1 }, { scale: 1.08, duration: 3.6, ease: "none" }, 0);
+      rise("#a2", 0.2);
+      page("#p2", 3);
+      tl.fromTo("#img2", { scale: 1.08 }, { scale: 1, duration: 3.4, ease: "none" }, 3);
+      rise("#b1", 3.45); rise("#b2", 3.85);
+      page("#p3", 5.8);
+      rise("#c0", 6.15); rise("#c1", 6.5); rise("#c2", 6.85); rise("#c3", 7.2);
+      page("#p4", 8.8);
+      rise("#d1", 9.2); rise("#d2", 9.45); rise("#d3", 9.8); rise("#d4", 9.95); rise("#d5", 10.3); rise("#d6", 10.45);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
