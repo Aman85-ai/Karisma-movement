@@ -42,6 +42,9 @@ Pilihan: `garis` (lengkung serangan bercahaya), `letupan` (gelang di lokasi), `p
 ElevenLabs `eleven_v4`, suara "Shahrul - Energetic Social Media Creator" (`1uDSnuWUOvbosqTWAzfW`),
 arahan `[serious, confident news narration, brisk pace]`. Masa setiap perkataan datang daripada `creative_get_flow_run_status`.
 
+## Cover
+`node cover/buat.cjs` menghasilkan `hasil/cover-tiktok.png`. Semua yang penting berada dalam petak tengah 3:4 (y 240 hingga 1680) yang ditunjukkan pada grid profil; nama akaun dan kredit di luar petak itu.
+
 ## Kesan bunyi
 `python3 alat/bunyi.py <video penuh> <keluar.mp4> [tamat saat]`: semua bunyi dijana dengan numpy, masa dan aras dalam `ACARA`. Gambar dan suara asal tidak diubah.
 Diluluskan: whoosh zoom (babak 1 paling jelas, lain perlahan); garisan dan dentuman Iran; cap DITUTUP; harga minyak naik $72 ke $118 (detik makin tinggi + ding); dengung angkasa (0:20); sorakan (0:28); gemuruh Nepal (0:34); hujan Pakistan (0:38); meter Serian dan cap DARURAT (0:45); dentuman dan detik jam Ukraine (0:50); Havana (0:57); bunyi digital kad teknologi (1:04); 3-2-1, kaca pecah, bunga api (1:20).
