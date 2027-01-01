@@ -15,7 +15,7 @@ Untuk TikTok **@penulis_berita_semasa**. Tiada kaitan dengan Karisma: jangan gun
 | 2 FEB (siap) | Februari, Amerika dan Israel serang Iran. Khamenei terbunuh. Selat Hormuz ditutup, harga minyak melambung. (angka $118) |
 | 3 APR (siap) | April, empat manusia terbang mengelilingi Bulan. Kali pertama sejak 1972. |
 | 4 JUL (siap) | Julai, Sepanyol juara Piala Dunia. Argentina tewas 1-0. |
-| 5 OGOS | Ogos, glasier runtuh di Nepal. Lebih 5,000 terkorban. Di Pakistan, banjir ragut lebih 180 nyawa. |
+| 5 OGOS (siap) | Ogos, glasier runtuh di Nepal. Lebih 5,000 terkorban. Di Pakistan, banjir ragut lebih 180 nyawa. |
 | 6 SEP | September, jerebu. Bacaan di Serian melebihi 500. |
 | 7 DIS | Disember, perang Ukraine masih belum tamat. Senjata berhenti, tapi hanya 48 jam. |
 | 8 AS-Cuba (ringkas) | 28 Disember, Amerika serang Havana. 2027, berunding atau perang? |
@@ -52,3 +52,7 @@ arahan `[serious, confident news narration, brisk pace]`. Masa setiap perkataan 
 - Foto Julai: [Sepanyol menjulang piala](https://commons.wikimedia.org/wiki/File:Spain_World_Cup_winners_Argentina_v_Spain_19_July_2026-341.jpg) dan [Messi](https://commons.wikimedia.org/wiki/File:Lionel_Messi_Argentina_v_Spain_19_July_2026-305.jpg), Bryan Berlin / WikiPortraits, CC BY-SA 4.0 (kredit wajib, gambar dipotong). Letak juga kredit dalam kapsyen TikTok.
 - Fakta Julai: Sepanyol 1-0 Argentina selepas masa tambahan, 19 Julai 2026, gol Ferran Torres ([Wikipedia](https://en.wikipedia.org/wiki/2026_FIFA_World_Cup_final)).
 - Skor "1-0" ditulis "satu kosong" dalam teks suara supaya disebut dengan betul.
+- Imej Ogos: satelit [24 Ogos](https://commons.wikimedia.org/wiki/File:Nepal_glacier_collapse_and_flood_24_August_2026.jpg) (ESA, CC BY-SA 3.0 IGO) dan [26 Ogos](https://commons.wikimedia.org/wiki/File:Nepal_glacier_collapse_and_flood_(after)_(55504451912).jpg) (Landsat 9, diproses ESA, CC BY 4.0), dipotong. Warna imej ialah inframerah, bukan warna sebenar.
+- Fakta Nepal: 26 Ogos, Langtang Lirung; jumlah rasmi 5,366 sejak 3 Disember, termasuk 3,915 orang hilang yang diisytiharkan meninggal ([BBC](https://bbc.com/news/articles/crvg2xldnkk8o)). Laporan lama menyebut sekitar 1,500.
+- Fakta Pakistan: 199 kematian berkaitan monsun, 26 Jun hingga akhir September ([data laporan NDMA](https://figshare.com/articles/dataset/NDMA_Monsoon_2026_Daily_Situation_Reports_Pakistan_Tidy_Tables_of_Casualties_Damages_Relief_and_Rescue_97_Reports_26_June_30_September_2026_/35012830)). Suara sebut "lebih 180".
+- Tiada foto bebas lesen untuk banjir Pakistan 2026; jangan guna foto tahun lain seolah-olah foto 2026.

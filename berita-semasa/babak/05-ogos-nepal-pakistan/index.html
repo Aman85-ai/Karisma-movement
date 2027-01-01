@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Goodbye 2026 - Babak 5: Ogos, Nepal dan Pakistan</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root { --malam: #04070f; --putih: #ffffff; --emas: #ffc53d; --merah: #ff4b40; --malap: #8d9bb5; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--malam); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; color: var(--putih); font-family: "Montserrat", sans-serif; }
+      #glob { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 0; }
+      .lapis { position: absolute; inset: 0; }
+      .tebal { font-family: "Archivo Black", sans-serif; }
+
+
+      #hud { z-index: 4; }
+      #hud::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 520px; background: linear-gradient(rgba(4, 7, 15, .9) 0%, rgba(4, 7, 15, .82) 62%, rgba(4, 7, 15, 0) 100%); }
+      #hud-isi { position: absolute; top: 196px; left: 80px; right: 80px; }
+      #hud-baris { display: flex; align-items: baseline; gap: 22px; }
+      #hud-bulan { font-size: 118px; line-height: 1; color: var(--emas); letter-spacing: -2px; }
+      #hud-tahun { font-size: 52px; font-weight: 700; letter-spacing: 2px; }
+      #hud-garis { display: flex; gap: 10px; margin-top: 20px; }
+      #hud-garis i { display: block; flex: 1; height: 10px; border-radius: 5px; background: rgba(255, 255, 255, .2); overflow: hidden; }
+      #hud-garis b { display: block; width: 100%; height: 100%; background: var(--emas); transform-origin: 0 50%; }
+
+      .nama-negara { position: absolute; width: 700px; left: 190px; text-align: center; letter-spacing: 2px; text-shadow: 0 4px 18px rgba(0, 0, 0, .85); }
+      #label-n, #label-p { z-index: 3; }
+      #nama-nepal { top: 985px; font-size: 84px; }
+      #nama-pakistan { top: 705px; font-size: 76px; }
+
+      #satelit { z-index: 4; }
+      #satelit-kad { position: absolute; left: 70px; top: 400px; width: 940px; padding: 18px; background: #f6f3ec; box-shadow: 0 26px 60px rgba(0, 0, 0, .7); }
+      #imej { position: relative; height: 548px; overflow: hidden; }
+      #imej img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+      #selepas-lapis { position: absolute; inset: 0; }
+      #garis-sapu { position: absolute; top: 0; bottom: 0; left: -4px; width: 8px; background: #fff; }
+      .cap-masa { position: absolute; left: 0; top: 0; padding: 12px 20px; font-size: 32px; color: #fff; background: #14161d; }
+      #cap-sebelum { left: auto; right: 0; }
+      #cap-selepas { background: #b3201a; }
+      #kredit { z-index: 5; }
+      #kredit-teks { position: absolute; left: 40px; right: 40px; top: 1012px; text-align: center; font-size: 28px; line-height: 1.3; font-weight: 700; color: #dbe3f2; text-shadow: 0 2px 10px #000; }
+      #nota { z-index: 5; }
+      .nota-kad { position: absolute; left: 70px; right: 70px; padding: 14px 20px; text-align: center; background: rgba(4, 8, 18, .94); border-left: 8px solid var(--merah); font-size: 30px; line-height: 1.3; font-weight: 700; color: #dbe3f2; }
+      #nota-nepal { top: 1096px; }
+      #nota-pakistan { top: 1096px; border-color: #5aa9ff; }
+      #monsun { z-index: 5; }
+      #hujan { z-index: 2; }
+      #hujan i { position: absolute; top: -140px; display: block; width: 3px; background: linear-gradient(transparent, #a9d2ff); }
+
+      #akaun { z-index: 4; }
+      #akaun-nama { position: absolute; left: 0; right: 0; top: 1400px; text-align: center; font-size: 30px; font-weight: 700; letter-spacing: 1px; color: #c3cde0; }
+
+      #kapsyen { z-index: 6; }
+      .ayat { position: absolute; left: 70px; right: 70px; top: 1206px; text-align: center; font-size: 66px; line-height: 1.12; text-transform: uppercase; text-shadow: 0 4px 22px rgba(0, 0, 0, .95); opacity: 0; }
+      .ayat span { display: inline-block; margin: 0 .16em; color: var(--malap); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="9.4" data-width="1080" data-height="1920" data-fps="30">
+      <video id="glob" class="clip" src="assets/glob-malam-glob.mp4" muted playsinline data-start="0" data-duration="9.4" data-track-index="0"></video>
+      <audio id="suara" src="assets/suara.wav" data-start="0.2" data-duration="8.56" data-track-index="9"></audio>
+
+      <div id="hujan" class="clip lapis" data-start="5.3" data-duration="4.1" data-track-index="8" data-layout-ignore></div>
+
+      <div id="hud" class="clip lapis" data-start="0" data-duration="9.4" data-track-index="2">
+        <div id="hud-isi">
+          <div id="hud-baris"><div id="hud-bulan" class="tebal">OGO</div><div id="hud-tahun">2026</div></div>
+          <div id="hud-garis"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b id="hud-isi-8"></b></i><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+
+      <div id="label-n" class="clip lapis" data-start="1.05" data-duration="1.2" data-track-index="3"><div id="nama-nepal" class="nama-negara tebal">NEPAL</div></div>
+
+      <div id="satelit" class="clip lapis" data-start="1.95" data-duration="3.15" data-track-index="4">
+        <div id="satelit-kad">
+          <div id="imej" data-layout-allow-overflow>
+            <img id="imej-sebelum" src="assets/sebelum.jpg" alt="Imej satelit lembah Langtang, Nepal, 24 Ogos 2026" />
+            <div class="cap-masa tebal" id="cap-sebelum" data-layout-allow-overlap>24 OGOS: SEBELUM</div>
+            <div id="selepas-lapis">
+              <img id="imej-selepas" src="assets/selepas.jpg" alt="Imej satelit tempat yang sama, 26 Ogos 2026, selepas banjir" />
+              <div class="cap-masa tebal" id="cap-selepas" data-layout-allow-overlap>26 OGOS: SELEPAS</div>
+            </div>
+            <div id="garis-sapu"></div>
+          </div>
+        </div>
+      </div>
+      <div id="kredit" class="clip lapis" data-start="2.1" data-duration="2.85" data-track-index="5"><div id="kredit-teks">Imej satelit: ESA, CC BY-SA 3.0 IGO; Landsat 9 / ESA, CC BY 4.0</div></div>
+      <div id="nota" class="clip lapis" data-start="2.95" data-duration="2" data-track-index="6"><div id="nota-nepal" class="nota-kad">Jumlah rasmi 5,366, termasuk 3,915 yang hilang</div></div>
+
+      <div id="label-p" class="clip lapis" data-start="5.3" data-duration="4.1" data-track-index="3"><div id="nama-pakistan" class="nama-negara tebal">PAKISTAN</div></div>
+      <div id="monsun" class="clip lapis" data-start="6" data-duration="3.4" data-track-index="6"><div id="nota-pakistan" class="nota-kad">Hujan monsun dan banjir, Jun hingga September 2026</div></div>
+
+      <div id="akaun" class="clip lapis" data-start="0" data-duration="9.4" data-track-index="7"><div id="akaun-nama">@penulis_berita_semasa</div></div>
+
+      <div id="kapsyen" class="clip lapis tebal" data-start="0" data-duration="9.4" data-track-index="10" data-track-kind="captions">
+        <div class="ayat" id="a1" data-m="0.2" data-h="0.98"><span data-t="0.28" data-w="emas">Ogos,</span></div>
+        <div class="ayat" id="a2" data-m="1.0" data-h="2.88"><span data-t="1.06">Glasier</span><span data-t="1.5">runtuh</span><br /><span data-t="1.94">di</span><span data-t="2.06" data-w="emas">Nepal</span></div>
+        <div class="ayat" id="a3" data-m="2.9" data-h="4.95"><span data-t="2.98">Lebih</span><span data-t="3.3" data-w="merah">5,000</span><br /><span data-t="3.94">terkorban</span></div>
+        <div class="ayat" id="a4" data-m="4.97" data-h="6.72"><span data-t="5.06">Di</span><span data-t="5.3" data-w="emas">Pakistan,</span><br /><span data-t="6.06">banjir</span><span data-t="6.5">ragut</span></div>
+        <div class="ayat" id="a5" data-m="6.74" data-h="9.4"><span data-t="6.8">lebih</span><span data-t="7.06" data-w="merah">180</span><br /><span data-t="7.86">nyawa</span></div>
+      </div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const warna = { emas: "#ffc53d", merah: "#ff6a5f" };
+
+      const bulan = { v: 0 }, elBulan = document.getElementById("hud-bulan");
+      tl.fromTo(bulan, { v: 0 }, { v: 1, duration: 0.2, ease: "none", onUpdate: () => { elBulan.textContent = bulan.v > 0.6 ? "OGO" : "JUL"; } }, 0);
+      tl.fromTo("#hud-isi-8", { scaleX: 0 }, { scaleX: 1, duration: 9.1, ease: "none" }, 0.2);
+
+      tl.fromTo("#nama-nepal", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, 1.15);
+
+      // Satelit: sebelum, kemudian garis putih menyapu dan dedah keadaan selepas
+      tl.fromTo("#satelit-kad", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 2.0);
+      tl.fromTo("#kredit-teks", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 2.3);
+      tl.fromTo("#selepas-lapis", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.9, ease: "power2.inOut" }, 2.95);
+      tl.fromTo("#garis-sapu", { x: 0, opacity: 1 }, { x: 908, duration: 0.9, ease: "power2.inOut" }, 2.95);
+      tl.fromTo("#nota-nepal", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 2.97);
+      tl.to("#cap-sebelum", { opacity: 0, duration: 0.15 }, 3.24);
+      tl.to("#satelit-kad", { opacity: 0, duration: 0.25 }, 4.8);
+
+      tl.fromTo("#nama-pakistan", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 5.6);
+      tl.fromTo("#nota-pakistan", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 6.1);
+
+      // Hujan halus (rawak berbenih)
+      let benih = 2608; const rawak = () => (benih = (benih * 16807) % 2147483647) / 2147483647;
+      const langit = document.getElementById("hujan");
+      tl.fromTo(langit, { opacity: 0 }, { opacity: 0.5, duration: 0.7 }, 5.3);
+      for (let n = 0; n < 60; n++) {
+        const k = document.createElement("i"), lama = 0.7 + rawak() * 0.4, ulang = Math.ceil(4.2 / lama);
+        k.style.cssText = `left:${rawak() * 1080}px;height:${60 + rawak() * 70}px`;
+        langit.appendChild(k);
+        tl.fromTo(k, { y: 0 }, { y: 2080, duration: lama, ease: "none", repeat: ulang }, 5.3 + rawak() * 0.9);
+      }
+
+      // Kapsyen menyala ikut suara
+      document.querySelectorAll(".ayat").forEach((a) => {
+        const m = +a.dataset.m, h = +a.dataset.h;
+        tl.fromTo(a, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, m);
+        a.querySelectorAll("span").forEach((s) => {
+          tl.to(s, { color: warna[s.dataset.w] || "#ffffff", duration: 0.08 }, +s.dataset.t);
+          tl.fromTo(s, { scale: 1 }, { scale: 1.09, duration: 0.08, yoyo: true, repeat: 1, immediateRender: false }, +s.dataset.t);
+        });
+        if (h < 9.4) tl.set(a, { opacity: 0 }, h);
+      });
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
