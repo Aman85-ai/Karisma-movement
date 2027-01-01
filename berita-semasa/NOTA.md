@@ -3,7 +3,7 @@ Untuk TikTok **@penulis_berita_semasa**. Tiada kaitan dengan Karisma: jangan gun
 
 ## Keputusan yang diluluskan
 - Gaya "Glob 365 Hari": glob malam, negara timbul menyala (emas/merah), kaunter bulan JAN → DIS, kapsyen menyala ikut suara.
-- Suara lelaki Bahasa Melayu, rentak laju gaya berita. **Tiada muzik dan tiada kesan bunyi.**
+- Suara lelaki Bahasa Melayu, rentak laju gaya berita. **Tiada muzik.** Kesan bunyi kecil dibenarkan (keputusan pemilik, 1 Jan 2027), perlahan di bawah suara.
 - Gambar sebenar berlesen bebas dengan kredit. Tiada gambar AI bagi peristiwa sebenar, tiada tiruan kad agensi berita.
 - Fakta dicari sendiri dan disemak semula sebelum video akhir (Cuba, Iran dan Ukraine masih bergerak).
 
@@ -41,6 +41,11 @@ Pilihan: `garis` (lengkung serangan bercahaya), `letupan` (gelang di lokasi), `p
 ## Suara
 ElevenLabs `eleven_v4`, suara "Shahrul - Energetic Social Media Creator" (`1uDSnuWUOvbosqTWAzfW`),
 arahan `[serious, confident news narration, brisk pace]`. Masa setiap perkataan datang daripada `creative_get_flow_run_status`.
+
+## Kesan bunyi
+`python3 alat/bunyi.py <video penuh> <keluar.mp4> [tamat saat]`: semua bunyi dijana dengan numpy, masa dan aras dalam `ACARA`. Gambar dan suara asal tidak diubah.
+Diluluskan: whoosh zoom (babak 1 paling jelas, lain perlahan); garisan dan dentuman Iran; cap DITUTUP; harga minyak naik $72 ke $118 (detik makin tinggi + ding); dengung angkasa (0:20); sorakan (0:28); gemuruh Nepal (0:34); hujan Pakistan (0:38); meter Serian dan cap DARURAT (0:45); dentuman dan detik jam Ukraine (0:50); Havana (0:57); bunyi digital kad teknologi (1:04); 3-2-1, kaca pecah, bunga api (1:20).
+Tiada jeritan, siren atau letupan kuat; senyap pada ayat jumlah kematian dan soalan Malaysia.
 
 ## Sumber
 - Peta: Natural Earth (domain awam), world-atlas, lampu malam NASA.
