@@ -19,7 +19,8 @@ Suara yang tiada (`suara/<babak>.mp3`) dibiarkan senyap dengan masa anggaran. Le
 | 6 Kanada | Tarif kereta 25% ke 35%, diumumkan 31 Dis, belum berkuat kuasa | Al Jazeera, 1 Jan 2027 |
 | 5 Laut Merah | 26 periuk api: dakwaan pakatan Saudi, tidak disahkan bebas | The Media Line, 1 Jan 2027 |
 | 4 Ukraine | Gencatan 48 jam, 30 Dis 23:01 hingga 1 Jan 23:01 waktu Kyiv, saling menuduh | RFE/RL, CBS/AP dan AFP/FMT, 1 Jan 2027 |
-| 3 Kashmir | 47 maut (Gund Gul Sheikh) + 13 (Abdulahan) | PTI/ThePrint dan National Herald, 1 Jan 2027 |
+| 3 Kashmir | 72 maut di lima kampung, 10 hilang (polis, lewat 1 Jan). Skrip asal "dua kampung, 60 maut" dikemas kini dengan persetujuan pengguna | Deccan Chronicle; PTI/Rediff, 1 Jan 2027 |
+| 1 Iran | Petikan Trump diucap Khamis 31 Dis (BBC). Euronews menulis Rabu | BBC, Newsweek |
 | 3 Kashmir | 195 orang dipindahkan IAF setakat 30 Dis, dan lagi pada 1 Jan | The Tribune/PTI; National Herald |
 | 2 Cuba | Serangan limbungan tentera Havana 28 Dis, pertama sejak 1961 | Al Jazeera dan AFP/CP24, 1 Jan 2027 |
 | 1 Iran | Letupan dilaporkan; AS dan Iran menafikan; petikan Trump dan Araghchi; sidang serantau | Euronews dan Irish Times/Bloomberg, 1 Jan 2027 |
