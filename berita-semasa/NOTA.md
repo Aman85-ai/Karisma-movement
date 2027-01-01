@@ -13,7 +13,7 @@ Untuk TikTok **@penulis_berita_semasa**. Tiada kaitan dengan Karisma: jangan gun
 | 1 Pembukaan (siap) | 2026. Tahun dunia tak sempat tarik nafas. |
 | 1 JAN (siap) | Baru tiga hari tahun baru, tentera Amerika tangkap Presiden Venezuela, Maduro. |
 | 2 FEB (siap) | Februari, Amerika dan Israel serang Iran. Khamenei terbunuh. Selat Hormuz ditutup, harga minyak melambung. (angka $118) |
-| 3 APR | April, empat manusia terbang mengelilingi Bulan. Kali pertama sejak 1972. |
+| 3 APR (siap) | April, empat manusia terbang mengelilingi Bulan. Kali pertama sejak 1972. |
 | 4 JUL | Julai, Sepanyol juara Piala Dunia. Argentina tewas 1-0. |
 | 5 OGOS | Ogos, glasier runtuh di Nepal. Lebih 5,000 terkorban. Di Pakistan, banjir ragut lebih 180 nyawa. |
 | 6 SEP | September, jerebu. Bacaan di Serian melebihi 500. |
@@ -32,6 +32,8 @@ Untuk TikTok **@penulis_berita_semasa**. Tiada kaitan dengan Karisma: jangan gun
 `glob.json`: `kamera` (t, lon, lat, r = jejari piksel, cy = pusat menegak), `negara` (kod ISO angka, warna, kunci terang), `pin`.
 Pilihan: `garis` (lengkung serangan bercahaya), `letupan` (gelang di lokasi), `palang` (garisan sekatan). Contoh: `babak/02-februari-iran/glob.json`.
 
+`bulan` (jalankan `bash alat/sedia-bulan.sh` dahulu): Bulan 3D dengan laluan angka lapan. `di` dan `r` dalam unit jejari Bumi, `orion` = [masa, bahagian laluan]. Kamera `fx`/`fy` mengalih fokus keluar dari Bumi. Contoh: `babak/03-april-bulan/glob.json`.
+
 ## Suara
 ElevenLabs `eleven_v4`, suara "Shahrul - Energetic Social Media Creator" (`1uDSnuWUOvbosqTWAzfW`),
 arahan `[serious, confident news narration, brisk pace]`. Masa setiap perkataan datang daripada `creative_get_flow_run_status`.
@@ -43,3 +45,7 @@ arahan `[serious, confident news narration, brisk pace]`. Masa setiap perkataan 
 - Gambar Khamenei: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ali_Khamenei_2025_(3x4_cropped).jpg), Khamenei.ir, CC BY 4.0 (kredit wajib), Jun 2025.
 - Fakta Februari: serangan dan kematian Khamenei 28 Feb 2026 ([NPR](https://www.npr.org/2026/02/28/nx-s1-5730158/israel-iran-strikes-trump)).
 - Brent: $72.48 pada 27 Feb ([PFL](https://pflpetroleum.com/reports/petroleum-daily-report-2-27-2026/)), sekitar $118 akhir Mac ([Wikipedia](https://en.wikipedia.org/wiki/2026_Iran_war_fuel_crisis)). Jangan tulis "paras tertinggi": harga spot dilaporkan lebih tinggi pada April.
+- Peta Bulan: [NASA SVS, CGI Moon Kit](https://svs.gsfc.nasa.gov/4720), domain awam.
+- Foto kru: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Artemis_2_Crew_Portrait.jpg), NASA, domain awam.
+- Foto Earthset: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Earthset_(art002e009288).jpg), NASA, domain awam, 6 Apr 2026.
+- Fakta April: Artemis II, 1 hingga 11 April 2026, penerbangan berkru pertama melepasi orbit rendah Bumi sejak Apollo 17 pada 1972 ([Wikipedia](https://en.wikipedia.org/wiki/Artemis_II)).

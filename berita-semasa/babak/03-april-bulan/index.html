@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Goodbye 2026 - Babak 3: April, mengelilingi Bulan</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root { --malam: #04070f; --putih: #ffffff; --emas: #ffc53d; --merah: #ff4b40; --malap: #8d9bb5; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--malam); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; color: var(--putih); font-family: "Montserrat", sans-serif; }
+      #glob { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 0; }
+      .lapis { position: absolute; inset: 0; }
+      .tebal { font-family: "Archivo Black", sans-serif; }
+
+
+      #hud { z-index: 4; }
+      #hud::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 520px; background: linear-gradient(rgba(4, 7, 15, .9) 0%, rgba(4, 7, 15, .82) 62%, rgba(4, 7, 15, 0) 100%); }
+      #hud-isi { position: absolute; top: 196px; left: 80px; right: 80px; }
+      #hud-baris { display: flex; align-items: baseline; gap: 22px; }
+      #hud-bulan { font-size: 118px; line-height: 1; color: var(--emas); letter-spacing: -2px; }
+      #hud-tahun { font-size: 52px; font-weight: 700; letter-spacing: 2px; }
+      #hud-garis { display: flex; gap: 10px; margin-top: 20px; }
+      #hud-garis i { display: block; flex: 1; height: 10px; border-radius: 5px; background: rgba(255, 255, 255, .2); overflow: hidden; }
+      #hud-garis b { display: block; width: 100%; height: 100%; background: var(--emas); transform-origin: 0 50%; }
+
+      .pin-nama { position: absolute; padding: 9px 20px; border-radius: 10px; background: #fff; color: #10131c; font-size: 32px; font-weight: 700; letter-spacing: 2px; white-space: nowrap; }
+      #misi { z-index: 5; }
+      #nota-skala { position: absolute; right: 80px; top: 376px; font-size: 28px; font-weight: 700; color: #dbe3f2; }
+
+      #foto { z-index: 5; }
+      #foto-bingkai { position: absolute; left: 72px; top: 762px; width: 436px; padding: 16px 16px 14px; background: #f6f3ec; color: #14161d; box-shadow: 0 26px 60px rgba(0, 0, 0, .7); }
+      #foto-bingkai img { display: block; width: 404px; height: 300px; object-fit: cover; object-position: 50% 0; }
+      #foto-nama { margin-top: 14px; font-size: 32px; line-height: 1.1; text-align: center; }
+      #foto-kredit { margin-top: 6px; font-size: 21px; font-weight: 700; text-align: center; color: #4a4f5c; }
+
+      #earthset { z-index: 2; }
+      #earthset img { position: absolute; left: -68px; top: 0; width: 1215px; height: 1920px; }
+      #earthset::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(0, 0, 0, 0) 56%, rgba(4, 6, 12, .5) 65%, rgba(4, 6, 12, .62) 100%); }
+      #tahun { z-index: 4; }
+      #tahun-baris { position: absolute; left: 80px; right: 80px; top: 420px; display: flex; justify-content: space-between; text-align: center; }
+      #tahun-baris .tebal { font-size: 128px; line-height: 1; letter-spacing: -3px; }
+      #tahun-baris .kecil { margin-top: 8px; font-size: 32px; font-weight: 700; letter-spacing: 2px; color: #c3cde0; }
+      #t-2026 .tebal { color: var(--emas); }
+      #jarak { position: absolute; left: 440px; top: 418px; width: 200px; text-align: center; }
+      #jarak .tebal { font-size: 62px; line-height: 1; }
+      #jarak .kecil { font-size: 30px; font-weight: 700; letter-spacing: 2px; }
+      #jarak-garis { position: absolute; left: 0; top: 112px; width: 200px; height: 9px; border-radius: 5px; background: var(--emas); transform-origin: 0 50%; }
+      #kredit { position: absolute; left: 80px; right: 80px; top: 668px; text-align: center; font-size: 28px; font-weight: 700; color: #c3cde0; }
+
+      #akaun { z-index: 4; }
+      #akaun-nama { position: absolute; left: 0; right: 0; top: 1400px; text-align: center; font-size: 30px; font-weight: 700; letter-spacing: 1px; color: #c3cde0; }
+
+      #kapsyen { z-index: 6; }
+      .ayat { position: absolute; left: 70px; right: 70px; top: 1206px; text-align: center; font-size: 66px; line-height: 1.12; text-transform: uppercase; text-shadow: 0 4px 22px rgba(0, 0, 0, .95); opacity: 0; }
+      .ayat span { display: inline-block; margin: 0 .16em; color: var(--malap); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="7.6" data-width="1080" data-height="1920" data-fps="30">
+      <video id="glob" class="clip" src="assets/glob-malam-glob.mp4" muted playsinline data-start="0" data-duration="4.1" data-track-index="0"></video>
+      <audio id="suara" src="assets/suara.wav" data-start="0.2" data-duration="6.64" data-track-index="9"></audio>
+
+      <div id="earthset" class="clip lapis" data-start="3.66" data-duration="3.94" data-track-index="1"><img id="foto-earthset" src="assets/earthset.jpg" alt="Bumi terbenam di balik Bulan, diambil kru Artemis II" /></div>
+
+      <div id="hud" class="clip lapis" data-start="0" data-duration="7.6" data-track-index="2">
+        <div id="hud-isi">
+          <div id="hud-baris"><div id="hud-bulan" class="tebal">APR</div><div id="hud-tahun">2026</div></div>
+          <div id="hud-garis"><i><b></b></i><i><b></b></i><i><b id="hud-isi-3"></b></i><i><b id="hud-isi-4"></b></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+
+      <div id="misi" class="clip lapis" data-start="1.3" data-duration="2.1" data-track-index="3">
+        <div class="pin-nama" id="nama-misi" style="left:752px;top:556px">ARTEMIS II</div>
+        <div id="nota-skala">Ilustrasi, tidak ikut skala</div>
+      </div>
+
+      <div id="foto" class="clip lapis" data-start="0.95" data-duration="2.6" data-track-index="5">
+        <div id="foto-bingkai" data-layout-allow-overlap>
+          <img id="foto-kru" src="assets/kru.jpg" alt="Empat angkasawan Artemis II: Christina Koch, Victor Glover, Reid Wiseman, Jeremy Hansen" />
+          <div id="foto-nama" class="tebal">KRU ARTEMIS II</div>
+          <div id="foto-kredit" data-layout-ignore>Foto rasmi: NASA</div>
+        </div>
+      </div>
+
+      <div id="tahun" class="clip lapis" data-start="4.6" data-duration="3" data-track-index="4">
+        <div id="tahun-baris">
+          <div id="t-1972"><div class="tebal">1972</div><div class="kecil">APOLLO 17</div></div>
+          <div id="t-2026"><div class="tebal">2026</div><div class="kecil">ARTEMIS II</div></div>
+        </div>
+        <div id="jarak"><div class="tebal" id="jarak-nombor">54</div><div class="kecil">TAHUN</div><div id="jarak-garis"></div></div>
+        <div id="kredit">Foto sebenar dari kapsul, 6 April 2026 (NASA)</div>
+      </div>
+
+      <div id="akaun" class="clip lapis" data-start="0" data-duration="7.6" data-track-index="6"><div id="akaun-nama">@penulis_berita_semasa</div></div>
+
+      <div id="kapsyen" class="clip lapis tebal" data-start="0" data-duration="7.6" data-track-index="7" data-track-kind="captions">
+        <div class="ayat" id="a1" data-m="0.18" data-h="0.9"><span data-t="0.25" data-w="emas">April,</span></div>
+        <div class="ayat" id="a2" data-m="0.92" data-h="2.14"><span data-t="0.98" data-w="emas">empat</span><span data-t="1.38" data-w="emas">manusia</span><br /><span data-t="1.8">terbang</span></div>
+        <div class="ayat" id="a3" data-m="2.16" data-h="3.5"><span data-t="2.2">mengelilingi</span><br /><span data-t="2.84" data-w="emas">Bulan</span></div>
+        <div class="ayat" id="a4" data-m="3.52" data-h="7.6"><span data-t="3.58">Kali</span><span data-t="3.96">pertama</span><br /><span data-t="4.42">sejak</span><span data-t="4.74" data-w="emas">1972</span></div>
+      </div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const warna = { emas: "#ffc53d", merah: "#ff6a5f" };
+
+      // Kaunter bulan melangkau MAC ke APR
+      const bulan = { v: 0 }, elBulan = document.getElementById("hud-bulan");
+      tl.fromTo(bulan, { v: 0 }, { v: 1, duration: 0.3, ease: "none", onUpdate: () => { elBulan.textContent = bulan.v < 0.95 ? "MAC" : "APR"; } }, 0);
+      tl.fromTo("#hud-isi-3", { scaleX: 0 }, { scaleX: 1, duration: 0.28, ease: "none" }, 0);
+      tl.fromTo("#hud-bulan", { y: 12 }, { y: 0, duration: 0.25, ease: "back.out(2)" }, 0.28);
+      tl.fromTo("#hud-isi-4", { scaleX: 0 }, { scaleX: 1, duration: 7.1, ease: "none" }, 0.3);
+
+      // Kru dan misi
+      tl.fromTo("#foto-bingkai", { opacity: 0, y: 420, rotation: -16 }, { opacity: 1, y: 0, rotation: -4, duration: 0.45, ease: "back.out(1.25)" }, 1.0);
+      tl.to("#foto-bingkai", { rotation: -2.8, scale: 1.02, duration: 1.75, ease: "none" }, 1.45);
+      tl.to("#foto-bingkai", { x: -620, rotation: -16, duration: 0.3, ease: "power3.in" }, 3.2);
+      tl.fromTo("#nama-misi", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, 1.85);
+      tl.fromTo("#nota-skala", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 1.4);
+      tl.to("#misi", { opacity: 0, duration: 0.14 }, 3.14);
+
+      // Foto sebenar dari kapsul
+      tl.fromTo("#earthset", { opacity: 0 }, { opacity: 1, duration: 0.32, ease: "power2.inOut" }, 3.68);
+      tl.fromTo("#foto-earthset", { scale: 1.14, transformOrigin: "50% 62%" }, { scale: 1, duration: 3.9, ease: "power2.out" }, 3.68);
+
+      // 1972 ke 2026
+      tl.fromTo("#t-1972", { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.28, ease: "power4.in" }, 4.66);
+      tl.fromTo("#jarak-garis", { scaleX: 0 }, { scaleX: 1, duration: 0.7, ease: "power2.inOut" }, 4.95);
+      const jarak = { v: 0 }, elJarak = document.getElementById("jarak-nombor");
+      tl.fromTo("#jarak .tebal, #jarak .kecil", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 4.95);
+      tl.fromTo(jarak, { v: 0 }, { v: 54, duration: 0.7, ease: "power2.inOut", onUpdate: () => { elJarak.textContent = Math.round(jarak.v); } }, 4.95);
+      tl.fromTo("#t-2026", { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 5.4);
+      tl.fromTo("#kredit", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 4.7);
+
+      // Kapsyen menyala ikut suara
+      document.querySelectorAll(".ayat").forEach((a) => {
+        const m = +a.dataset.m, h = +a.dataset.h;
+        tl.fromTo(a, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, m);
+        a.querySelectorAll("span").forEach((s) => {
+          tl.to(s, { color: warna[s.dataset.w] || "#ffffff", duration: 0.08 }, +s.dataset.t);
+          tl.fromTo(s, { scale: 1 }, { scale: 1.09, duration: 0.08, yoyo: true, repeat: 1, immediateRender: false }, +s.dataset.t);
+        });
+        if (h < 7.6) tl.set(a, { opacity: 0 }, h);
+      });
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

@@ -69,6 +69,7 @@ def init(cfg):
                 if t is not m: np.maximum(m, t, out=m)
     G['land'] = m
     G['night'] = cv2.imread(f'{D}/earth-night.jpg')
+    if 'bulan' in cfg: G['bulan'] = cv2.imread(f'{D}/bulan-lroc-4k.jpg')
     c, arcs = topo(f'{D}/countries-10m.json', 'countries')
     G['neg'] = {n['id']: [[xyz(r) for r in p] for p in c[n['id']]] for n in cfg['negara']}
     c5, arcs5 = topo(f'{D}/countries-50m.json', 'countries')
@@ -78,8 +79,11 @@ def init(cfg):
 
 def kamera(t):
     k = G['cfg']['kamera']
-    f = lambda n: kunci([[c['t'], c[n]] for c in k if n in c], t)
-    return f('lon'), f('lat'), float(np.exp(kunci([[c['t'], np.log(c['r'])] for c in k if 'r' in c], t))), f('cy')
+    f = lambda n: kunci([[c['t'], c[n]] for c in k if n in c], t)  # setiap medan boleh ada kunci masa sendiri
+    R = float(np.exp(kunci([[c['t'], np.log(c['r'])] for c in k if 'r' in c], t)))
+    # fx, fy: titik fokus dalam unit jejari Bumi (0,0 = pusat Bumi), untuk babak yang keluar dari Bumi
+    fx, fy = (f('fx'), f('fy')) if any('fx' in c for c in k) else (0, 0)
+    return f('lon'), f('lat'), R, f('cy') - fy * R, W / 2 - fx * R
 
 def lapisan(out, t, proj, R):
     """Animasi atas glob: garis (lengkung serangan), letupan (gelang), palang (garisan sekatan)."""
@@ -118,8 +122,44 @@ def lapisan(out, t, proj, R):
         tambah(m, bgr(b.get('warna', '#FF2D20')), 9)
     return out
 
+def laluan(B, n=500):
+    """Laluan lapan (free return) dalam unit jejari Bumi: keluar dari Bumi, pusing belakang Bulan, balik."""
+    d = np.array(B['di'], float); L = np.hypot(*d); e = d / L; s = np.array([-e[1], e[0]]); m = B['r'] * 1.55
+    k = np.array([[-.2, 1.25], [.5, 1.3], [L * .5, .28], [L - m * .6, -m * .95], [L + m * .45, -m * .95], [L + m * 1.02, 0],
+                  [L + m * .45, m * .95], [L - m * .6, m * .95], [L * .5, -.28], [.5, -1.3], [-.2, -1.25]])
+    P = np.vstack([2 * k[0] - k[1], k, 2 * k[-1] - k[-2]]); out = []
+    for i in range(1, len(P) - 2):
+        u = np.linspace(0, 1, 60, endpoint=False)[:, None]; a, b, c, f = P[i - 1:i + 3]
+        out.append(.5 * (2 * b + (c - a) * u + (2 * a - 5 * b + 4 * c - f) * u ** 2 + (3 * b - a - 3 * c + f) * u ** 3))
+    q = np.vstack(out); j = np.r_[0, np.cumsum(np.hypot(*np.diff(q, axis=0).T))]; w = np.linspace(0, j[-1], n)
+    q = np.stack([np.interp(w, j, q[:, i]) for i in (0, 1)], 1)
+    return q[:, :1] * e + q[:, 1:] * s
+
+def bulan(out, t, cx, cy, R):
+    B = G['cfg']['bulan']; bx, by, r = cx + B['di'][0] * R, cy + B['di'][1] * R, B['r'] * R
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); X, Y = (xx - bx) / r, (by - yy) / r; r2 = X * X + Y * Y
+    if r2.min() < 1.2:
+        Z = np.sqrt(np.clip(1 - r2, 0, 1)); P = np.stack([X, Y, Z], -1) @ rot(B['lon'] + B.get('pusing', 4) * t, 4).astype(np.float32)
+        la = np.degrees(np.arcsin(np.clip(P[..., 1], -1, 1))); lo = np.degrees(np.arctan2(P[..., 0], P[..., 2])); h, w = G['bulan'].shape[:2]
+        c = cv2.remap(G['bulan'], ((lo + 180) / 360 * w - .5).astype(np.float32), ((90 - la) / 180 * h - .5).astype(np.float32), cv2.INTER_AREA if r < 400 else cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE).astype(np.float32) / 255
+        L = np.clip((X * -.55 + Y * .5 + Z * .67) * 1.25, 0, 1)[..., None] ** .8
+        c = np.clip((c - .42) * 1.75 + .42, 0, 1.2) * (.05 + 1.0 * L) * np.array([1.0, .99, .97], np.float32)
+        ins = np.clip((1 - np.sqrt(r2)) * r + .5, 0, 1)[..., None]; hal = np.exp(-np.clip(np.sqrt(r2) - 1, 0, 9) * 7)[..., None] * (1 - ins) * .2
+        out = out * (1 - ins) + c * ins + hal * np.array([1, .9, .8], np.float32)
+    o = B['orion']; u = float(kunci(o, t, False))
+    if u > 0:
+        q = laluan(B); q = q * R + [cx, cy]; n = max(2, int(u * len(q)))
+        pudar = float(np.clip(1 - (R - 260) / 300, 0, 1)); hx = np.array([61, 197, 255], np.float32) / 255
+        tl = np.zeros((H, W), np.uint8); cv2.polylines(tl, [np.int32(q * 16)], False, 60, 3, cv2.LINE_AA, 4)
+        m = np.zeros((H, W), np.uint8); cv2.polylines(m, [np.int32(q[:n] * 16)], False, 255, 7, cv2.LINE_AA, 4)
+        cv2.circle(m, tuple(int(v * 16) for v in q[n - 1]), 13 * 16, 255, -1, cv2.LINE_AA, 4)
+        m = np.maximum(m, tl).astype(np.float32) / 255 * pudar
+        g = cv2.resize(cv2.GaussianBlur(cv2.resize(m, (W // 2, H // 2)), (0, 0), 8), (W, H))
+        out = out * (1 - m[..., None]) + m[..., None] * (hx * .6 + .4) + g[..., None] * hx * 1.1
+    return out
+
 def bingkai(t):
-    lon, lat, R, cy = kamera(t); cx = W / 2; M = rot(lon, lat)
+    lon, lat, R, cy, cx = kamera(t); M = rot(lon, lat)
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
     X, Y = (xx - cx) / R, (cy - yy) / R; r2 = X * X + Y * Y
     Z = np.sqrt(np.clip(1 - r2, 0, 1)); inside = np.clip((1 - np.sqrt(r2)) * R + .5, 0, 1)
@@ -191,6 +231,7 @@ def bingkai(t):
     bg += atm[..., None] * biru
     ins = inside[..., None]
     out = bg * (1 - ins) + (col + rim * biru) * ins + glow * (1 - .8 * muka_m)
+    if 'bulan' in G['cfg']: out = bulan(out, t, cx, cy, R)
     out = lapisan(out, t, proj, R)
     # gelapkan atas dan bawah untuk tulisan
     v = np.ones(H, np.float32); y = np.arange(H)
