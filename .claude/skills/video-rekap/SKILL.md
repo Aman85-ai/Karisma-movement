@@ -143,3 +143,12 @@ Pengajaran teknikal (ditemui semasa membina):
 - Bunyi yang diukur pada puncak kedengaran terlalu perlahan di telefon: ukur RMS dalam jalur 200 Hz ke atas.
 - Retakan pada angka 0 membuatnya seperti "Q": retak melintang merentas semua nombor.
 - Emoji: jangan namakan font emoji dalam CSS, `check` akan gagal.
+
+## 9. Gaya kedua: Atlas Kertas (diluluskan, video "7 Berita, 1 Soalan")
+
+Guna bila pengguna mahu rupa lain daripada glob malam, atau format kiraan nombor. Contoh lengkap: `berita-semasa/7-berita-2027/` (baca `NOTA.md` untuk langkah bina).
+- `alat/atlas.py`: peta rata potongan kertas (laut teal, daratan krim, negara berita terangkat). `--julat a,b` merender semula sebahagian sahaja; mula pada gandaan 0.5 saat supaya boleh dicantum dengan `-c copy`.
+- `bina.py`: satu fail untuk skrip, kamera, kad, kapsyen dan bunyi, semuanya ikut masa perkataan dalam `suara/kata.json`.
+- Suara: Amirul (`SMnPnL68Hg9KG4Np8hWY`), `eleven_v4`.
+- Render panjang mesti dijalankan sebagai tugas latar. `nohup ... &` dalam arahan biasa akan membatalkan render apabila arahan itu tamat.
+- Semak berita sekali lagi sejurus sebelum render final: angka Kashmir berubah daripada 60 kepada 72 dalam beberapa jam.
