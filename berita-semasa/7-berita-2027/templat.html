@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>7 Berita, 1 Soalan</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root { --krim: #f6ecd6; --nila: #1d2b40; --bata: #b93f1c; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #256a73; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; color: var(--nila); font-family: "Oswald", sans-serif; }
+      #peta { position: absolute; inset: 0; width: 1080px; height: 1920px; z-index: 0; }
+      .lapis { position: absolute; inset: 0; z-index: 4; }
+      .kep { position: absolute; left: 80px; top: 180px; width: 900px; height: 260px; }
+      .nombor { position: absolute; left: 0; top: 0; width: 180px; height: 180px; background: var(--bata); color: #fff; font-size: 150px; line-height: 176px; font-weight: 700; text-align: center; box-shadow: 0 14px 26px rgba(10, 25, 35, .45); z-index: 2; }
+      .jalur { position: absolute; left: 180px; top: 18px; height: 144px; padding: 10px 40px 0 34px; background: var(--krim); box-shadow: 0 14px 26px rgba(10, 25, 35, .4); white-space: nowrap; }
+      .jalur b { display: block; font-size: 72px; line-height: 80px; font-weight: 700; letter-spacing: 1px; }
+      .jalur span { display: block; font-family: "IBM Plex Mono", monospace; font-size: 30px; line-height: 38px; font-weight: 700; color: var(--bata); }
+      .bar { position: absolute; left: 0; top: 204px; display: flex; }
+      .bar i { width: 52px; height: 52px; margin-right: 12px; border-radius: 50%; background: var(--krim); font-style: normal; font-size: 30px; line-height: 50px; font-weight: 700; text-align: center; box-shadow: 0 5px 10px rgba(10, 25, 35, .35); }
+      .bar .kini { background: var(--bata); color: #fff; }
+      .bar .lepas { background: var(--nila); color: var(--krim); }
+      .besar { position: absolute; left: 0; right: 0; top: 560px; text-align: center; font-size: 420px; line-height: 460px; font-weight: 700; color: var(--krim); text-shadow: 0 18px 0 rgba(29, 43, 64, .55), 0 26px 40px rgba(10, 25, 35, .5); }
+      .tajuk { position: absolute; left: 90px; top: 250px; width: 900px; height: 420px; }
+      #tj7 { position: absolute; left: 0; top: 0; width: 300px; height: 340px; background: var(--bata); color: #fff; font-size: 290px; line-height: 330px; font-weight: 700; text-align: center; box-shadow: 0 18px 34px rgba(10, 25, 35, .5); z-index: 2; }
+      #tjb, #tjs { position: absolute; left: 300px; padding: 0 44px; background: var(--krim); font-weight: 700; white-space: nowrap; box-shadow: 0 14px 28px rgba(10, 25, 35, .42); }
+      #tjb { top: 24px; font-size: 140px; line-height: 168px; }
+      #tjs { top: 208px; font-size: 76px; line-height: 108px; background: var(--nila); color: var(--krim); }
+      .kad { position: absolute; background: var(--krim); box-shadow: 0 18px 36px rgba(10, 25, 35, .5); }
+      .kad small { display: block; font-family: "IBM Plex Mono", monospace; font-size: 30px; line-height: 40px; font-weight: 700; color: #6a5632; }
+      .kad strong { display: block; font-size: 84px; line-height: 104px; font-weight: 700; white-space: nowrap; }
+      .kad em { display: block; font-style: normal; font-size: 40px; line-height: 52px; font-weight: 700; color: var(--bata); }
+      .gelap { background: var(--nila); color: var(--krim); }
+      .gelap small { color: #d9c9a6; }
+      .gelap em { color: #f3b451; }
+      .teks { position: absolute; left: 290px; top: 42px; white-space: nowrap; }
+      .muka { position: absolute; left: 42px; top: 36px; width: 190px; height: 228px; }
+      .kereta { position: absolute; left: 40px; top: 46px; width: 360px; }
+      .angka { position: absolute; left: 430px; top: 18px; font-size: 160px; line-height: 220px; font-weight: 700; color: var(--bata); font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .gelap .angka { color: #ff9a6b; font-size: 130px; line-height: 160px; width: 230px; text-align: center; }
+      .nota { position: absolute; left: 0; right: 0; bottom: 0; height: 74px; background: var(--nila); color: var(--krim); font-family: "IBM Plex Mono", monospace; font-size: 34px; line-height: 74px; font-weight: 700; text-align: center; }
+      .tengah { text-align: center; padding-top: 30px; }
+      .tengah .maut { font-size: 128px; line-height: 150px; }
+      .kecil { height: 128px; padding: 8px 26px; }
+      .kecil strong { font-size: 50px; line-height: 60px; }
+      .kecil em { font-size: 36px; line-height: 46px; color: var(--nila); font-weight: 400; }
+      .petik { padding: 34px 50px; }
+      .petik p { font-size: 74px; line-height: 92px; font-weight: 700; }
+      .petik small { margin-top: 18px; }
+      .petik mark { color: inherit; background: linear-gradient(#f0a98c, #f0a98c) no-repeat 0 50%; background-size: 0% 100%; }
+      .baris3 { padding: 26px 44px; }
+      .baris3 strong { font-size: 66px; line-height: 92px; transform-origin: 0 50%; }
+      .baris3 em { transform-origin: 0 50%; margin-top: 8px; }
+      .cap { position: absolute; z-index: 5; }
+      .cap div { transform: rotate(-7deg); padding: 6px 34px; border: 10px solid var(--bata); background: var(--krim); color: var(--bata); font-size: 86px; line-height: 110px; font-weight: 700; letter-spacing: 2px; white-space: nowrap; box-shadow: 0 12px 24px rgba(10, 25, 35, .35); }
+      #ukc div { transform: rotate(-3deg); padding: 0 26px; border-width: 8px; font-size: 64px; line-height: 92px; }
+      .jam { position: absolute; left: 400px; top: 890px; width: 280px; height: 280px; text-align: center; }
+      .jam svg { position: absolute; inset: 0; width: 280px; height: 280px; }
+      .jam b { position: absolute; left: 0; right: 0; top: 54px; font-size: 120px; line-height: 124px; font-weight: 700; }
+      .jam span { position: absolute; left: 0; right: 0; top: 180px; font-size: 38px; line-height: 42px; font-weight: 700; color: var(--bata); }
+      #sejukt { position: absolute; inset: 0; opacity: 0; background: rgba(150, 178, 200, .42); }
+      #sejuk { z-index: 1; } #salji { z-index: 2; }
+      #saljit { position: absolute; inset: 0; opacity: 0; }
+      #saljit i { position: absolute; border-radius: 50%; background: #fff; }
+      #hel { position: absolute; left: 40px; top: 50px; width: 310px; }
+      .letak { position: absolute; width: 0; height: 0; display: flex; justify-content: center; }
+      .label { flex: none; height: 54px; padding: 0 20px; background: var(--nila); color: var(--krim); font-size: 36px; line-height: 52px; font-weight: 700; white-space: nowrap; box-shadow: 0 8px 16px rgba(10, 25, 35, .4); }
+      .soal { color: #f3b451; margin-left: 10px; }
+      .titik { position: absolute; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%; background: var(--bata); border: 6px solid var(--krim); }
+      .senarai { position: absolute; left: 130px; top: 230px; width: 820px; }
+      .pilih { display: flex; height: 112px; margin-bottom: 16px; background: var(--krim); box-shadow: 0 12px 24px rgba(10, 25, 35, .42); }
+      .pilih b { width: 120px; background: var(--bata); color: #fff; font-size: 84px; line-height: 108px; text-align: center; }
+      .pilih span { padding-left: 36px; font-size: 60px; line-height: 110px; font-weight: 700; }
+      #akaun { z-index: 4; }
+      #akaun-nama { position: absolute; left: 290px; width: 500px; top: 1444px; height: 50px; text-align: center; font-size: 30px; line-height: 48px; font-weight: 700; letter-spacing: 1px; background: var(--nila); color: var(--krim); }
+      #kapsyen { z-index: 6; }
+      .ayat { position: absolute; left: 60px; right: 60px; top: 1226px; opacity: 0; display: flex; flex-direction: column; align-items: center; }
+      .brs { background: #fffaf0; padding: 0 18px; margin-bottom: 4px; font-size: 76px; line-height: 98px; font-weight: 700; text-transform: uppercase; white-space: nowrap; box-shadow: 0 10px 20px rgba(10, 25, 35, .35); }
+      .brs span { display: inline-block; margin: 0 .13em; color: #85775a; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="@@TAMAT@@" data-width="1080" data-height="1920" data-fps="30">
+      <video id="peta" class="clip" src="assets/peta-glob.mp4" muted playsinline data-start="0" data-duration="@@TAMAT@@" data-track-index="0"></video>
+@@AUDIO@@
+@@ISI@@
+      <div id="akaun" class="clip lapis" data-start="0" data-duration="@@TAMAT@@" data-track-index="9"><div id="akaun-nama">@penulis_berita_semasa</div></div>
+      <div id="kapsyen" class="clip lapis" data-start="0" data-duration="@@TAMAT@@" data-track-index="10" data-track-kind="captions">
+@@KAPSYEN@@      </div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+@@JS@@
+      // Kapsyen menyala ikut suara
+      document.querySelectorAll(".ayat").forEach((a) => {
+        const m = +a.dataset.m, h = +a.dataset.h;
+        tl.fromTo(a, { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out" }, m);
+        a.querySelectorAll("span").forEach((s) => tl.to(s, { color: s.dataset.w ? "#b93f1c" : "#1d2b40", duration: 0.06 }, +s.dataset.t));
+        if (h < @@TAMAT@@) tl.set(a, { opacity: 0 }, h);
+      });
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

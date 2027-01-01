@@ -1,0 +1,8 @@
+data/
+node_modules/
+renders/
+snapshots/
+.hyperframes/
+*-glob.mp4
+video/assets/
+__pycache__/
