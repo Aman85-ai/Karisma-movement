@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" /><meta name="viewport" content="width=1080, height=1920" /><title>7 Berita, 1 Soalan</title>
+    <script src="assets/js/gsap.min.js"></script><script src="assets/js/peta.js"></script><script src="assets/js/atlas.js"></script>
+    <style>
+      @font-face { font-family: "Archivo Black"; src: url(assets/fonts/ab.woff2); }
+      @font-face { font-family: "Montserrat"; font-weight: 700; src: url(assets/fonts/mo.woff2); }
+      :root { --biru: #16324f; --merah: #b5482f; --krim: #fbf4e2; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #5fa5a6; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; color: var(--biru); font-family: "Montserrat", sans-serif; font-weight: 700; }
+      .lapis { position: absolute; inset: 0; }
+      .tebal { font-family: "Archivo Black", sans-serif; font-weight: 400; }
+      #kertas { position: absolute; width: 1px; height: 1px; opacity: .01; }
+      #peta { overflow: hidden; } #atlas { position: absolute; }
+      #cahaya { background: linear-gradient(rgba(251,244,226,.72) 0, rgba(251,244,226,.42) 17%, rgba(251,244,226,0) 36%, rgba(22,50,79,0) 70%, rgba(22,50,79,.24) 100%); }
+      .salju { position: absolute; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px rgba(84,124,146,.55), 2px 4px 5px rgba(30,40,50,.3); opacity: 0; }
+      #pins { overflow: hidden; } .pin { position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: 0; }
+      .tegak { position: absolute; bottom: 0; left: 0; transform-origin: 50% 100%; width: max-content; }
+      .tegak svg { display: block; filter: drop-shadow(5px 12px 7px rgba(30,24,18,.38)); }
+      .lbl b { display: block; font-size: 32px; letter-spacing: 1px; white-space: nowrap; padding: 5px 15px; background: var(--krim); color: var(--biru); box-shadow: 3px 7px 9px rgba(30,24,18,.3); }
+      .lbl.putih b { background: var(--biru); color: #fff; }
+      .bulat { width: 84px; height: 84px; border-radius: 50%; background: var(--biru); color: #fff; border: 7px solid var(--krim); font-size: 42px; line-height: 70px; text-align: center; box-shadow: 4px 10px 12px rgba(30,24,18,.4); }
+      .bulat.my { width: 124px; height: 124px; line-height: 110px; background: var(--merah); }
+      .cop { position: absolute; left: -26px; bottom: 40px; padding: 6px 14px; border: 6px solid #a23a23; color: #a23a23; font-size: 30px; background: #fbf4e2; white-space: nowrap; }
+      #tajuk { position: absolute; left: 90px; right: 90px; top: 210px; padding: 34px 20px 30px; text-align: center; background: var(--krim); box-shadow: 0 7px 0 #d9c9a8, 0 26px 34px rgba(30,24,18,.35); }
+      #tj1 { font-size: 150px; line-height: 1; letter-spacing: -3px; color: var(--merah); } #tj2 { font-size: 132px; line-height: 1.05; letter-spacing: -2px; } #tj3 { margin-top: 14px; font-size: 38px; letter-spacing: 6px; }
+      .hud-isi { position: absolute; left: 72px; top: 178px; width: 936px; height: 220px; }
+      .no { position: absolute; left: 0; top: 0; width: 142px; height: 142px; line-height: 138px; text-align: center; font-size: 104px; background: var(--merah); color: #fff; box-shadow: 0 6px 0 #7e2f21, 4px 16px 18px rgba(30,24,18,.35); }
+      #no-my { font-size: 68px; }
+      .nm { position: absolute; left: 172px; top: 8px; } .nama { font-size: 64px; line-height: 1.1; letter-spacing: -1px; white-space: nowrap; } .tarikh { margin-top: 8px; font-size: 34px; letter-spacing: 2px; }
+      .bar { position: absolute; left: 0; top: 168px; width: 936px; display: flex; gap: 10px; }
+      .bar i { flex: 1; height: 42px; line-height: 42px; text-align: center; font-style: normal; font-size: 28px; }
+      .bar .belum { background: #fbf4e2; color: #4c6076; } .bar .sudah { background: var(--biru); color: #fff; } .bar .kini { background: var(--merah); color: #fff; }
+      .kad { position: absolute; left: 72px; width: 936px; top: 420px; padding: 20px 26px 16px; text-align: center; background: var(--krim); box-shadow: 0 6px 0 #d9c9a8, 0 22px 28px rgba(30,24,18,.33); }
+      .isi { font-size: 82px; line-height: 1.04; letter-spacing: -2px; white-space: nowrap; } .isi em { font-style: normal; color: var(--merah); }
+      #isi-uk { font-size: 54px; line-height: 1.14; letter-spacing: -1px; } #isi-ca { font-size: 120px; line-height: 1; } #isi-lm { font-size: 92px; }
+      .pan { display: inline-block; font-style: normal; margin: 0 26px; font-size: 84px; }
+      #isi-ca b, #isi-lm b { font-weight: 400; display: inline-block; min-width: 1.5em; }
+      .label { display: inline-block; margin-top: 12px; padding: 7px 20px; font-size: 32px; letter-spacing: 1px; background: var(--biru); color: #fff; white-space: nowrap; }
+      .sumber { margin-top: 9px; font-size: 28px; color: #4c5d6e; }
+      #tanya { position: absolute; left: 90px; right: 90px; top: 190px; padding: 24px; text-align: center; background: var(--krim); box-shadow: 0 7px 0 #d9c9a8, 0 26px 34px rgba(30,24,18,.35); }
+      #tanya1 { font-size: 76px; line-height: 1.1; } #tanya2 { font-size: 150px; line-height: 1; color: var(--merah); }
+      #grid { position: absolute; left: 90px; right: 90px; top: 520px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; }
+      .pil { width: 442px; height: 118px; display: flex; align-items: center; gap: 18px; padding-right: 10px; background: var(--krim); box-shadow: 0 5px 0 #d9c9a8, 0 14px 18px rgba(30,24,18,.3); }
+      .pil b { width: 104px; height: 118px; line-height: 116px; text-align: center; font-size: 66px; font-weight: 400; background: var(--merah); color: #fff; } .pil span { font-size: 36px; white-space: nowrap; }
+      #akaun-nama { position: absolute; left: 290px; width: 500px; top: 1322px; text-align: center; font-size: 30px; line-height: 44px; color: #fff; background: var(--biru); }
+      .ayat { position: absolute; left: 60px; right: 60px; top: 1110px; height: 196px; display: flex; align-items: center; justify-content: center; opacity: 0; }
+      .ayat p { padding: 14px 20px 16px; text-align: center; font-size: 60px; line-height: 1.16; letter-spacing: -1px; text-transform: uppercase; background: var(--krim); box-shadow: 0 5px 0 #d9c9a8, 0 16px 22px rgba(30,24,18,.35); }
+      .ayat span { display: inline-block; margin: 0 .14em; color: #6b7988; white-space: nowrap; }
+      #p-my { --s: 1; } #p-my .tegak { zoom: var(--s); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="92.6" data-width="1080" data-height="1920" data-fps="30">
+      <img id="kertas" src="assets/kertas.png" alt="" />
+      <div id="peta" class="lapis" data-layout-allow-overflow><canvas id="atlas" data-layout-allow-overflow></canvas></div>
+      <div id="cahaya" class="lapis"></div>
+      <div id="salji" class="lapis"></div>
+      <div id="pins" class="lapis" data-layout-allow-overlap data-layout-allow-overflow>
+      <div id="p-uk" class="pin " data-di="[2.9, 51.5]" data-m="9.75" data-h="17.15" ><div class="tegak" id="p-uk-t"><svg width="230" height="270" viewBox="0 0 230 270"><rect x="20" y="70" width="190" height="190" rx="8" fill="#fbf4e2"/><rect x="20" y="70" width="190" height="62" fill="#b5482f"/><rect x="38" y="22" width="26" height="60" fill="#fff" stroke="#d9c9a8" stroke-width="2"/><rect x="38" y="22" width="26" height="20" fill="#d99a4e"/><rect x="70" y="34" width="26" height="60" fill="#fff" stroke="#d9c9a8" stroke-width="2"/><rect x="70" y="34" width="26" height="20" fill="#d99a4e"/><rect x="102" y="22" width="26" height="60" fill="#fff" stroke="#d9c9a8" stroke-width="2"/><rect x="102" y="22" width="26" height="20" fill="#d99a4e"/><rect x="134" y="34" width="26" height="60" fill="#fff" stroke="#d9c9a8" stroke-width="2"/><rect x="134" y="34" width="26" height="20" fill="#d99a4e"/><rect x="166" y="22" width="26" height="60" fill="#fff" stroke="#d9c9a8" stroke-width="2"/><rect x="166" y="22" width="26" height="20" fill="#d99a4e"/><rect x="20" y="82" width="190" height="50" fill="#b5482f"/><text x="115" y="218" text-anchor="middle" font-family="Archivo Black" font-size="58" fill="#16324f">2009</text><text x="115" y="168" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="28" fill="#16324f">LAHIR</text></svg></div></div>
+      <div id="p-uk2" class="pin " data-di="[5.9, 53.6]" data-m="14.39" data-h="17.15" ><div class="tegak" id="p-uk2-t"><svg width="150" height="150" viewBox="0 0 150 150"><circle cx="75" cy="75" r="58" fill="none" stroke="#fbf4e2" stroke-width="30"/><path d="M36 36L114 114" stroke="#fbf4e2" stroke-width="30"/><circle cx="75" cy="75" r="58" fill="none" stroke="#b5482f" stroke-width="18"/><path d="M36 36L114 114" stroke="#b5482f" stroke-width="18"/></svg></div></div>
+      <div id="p-ca" class="pin " data-di="[-97.5, 53.5]" data-m="18.05" data-h="25.05" data-ke="[-96.5,40]" data-g="[19.1,2.6]"><div class="tegak" id="p-ca-t"><svg width="210" height="120" viewBox="0 0 210 120"><path d="M12 84V62q0-10 12-13l34-6 26-28q6-6 15-6h48q9 0 14 7l20 28 14 4q9 3 9 12v24z" fill="#16324f" stroke="#fbf4e2" stroke-width="7" stroke-linejoin="round"/><path d="M76 42l20-20h20v20zM124 42V22h22l14 20z" fill="#a9d6d2"/><circle cx="56" cy="86" r="20" fill="#fbf4e2"/><circle cx="56" cy="86" r="13" fill="#2b2b2b"/><circle cx="156" cy="86" r="20" fill="#fbf4e2"/><circle cx="156" cy="86" r="13" fill="#2b2b2b"/></svg></div></div>
+      <div id="l-ca" class="pin lbl" data-di="[-116, 54.5]" data-m="17.75" data-h="25.05" ><div class="tegak" id="l-ca-t"><b>KANADA</b></div></div>
+      <div id="l-us" class="pin lbl" data-di="[-119, 38.8]" data-m="17.45" data-h="25.05" ><div class="tegak" id="l-us-t"><b>AMERIKA SYARIKAT</b></div></div>
+      <div id="p-lm" class="pin " data-di="[45.6, 12.0]" data-m="26.35" data-h="33.55" data-ke="[36.3,24.6]" data-g="[30.0,3.3]"><div class="tegak" id="p-lm-t"><svg width="220" height="140" viewBox="0 0 220 140"><path d="M10 84h200l-24 44H36z" fill="#b5482f" stroke="#fbf4e2" stroke-width="7" stroke-linejoin="round"/><path d="M40 54h34v28H40zM78 54h34v28H78zM78 24h34v28H78z" fill="#d99a4e" stroke="#fbf4e2" stroke-width="4"/><path d="M132 22h42v60h-42z" fill="#fbf4e2" stroke="#d9c9a8" stroke-width="3"/><path d="M140 32h26v12h-26z" fill="#16324f"/></svg></div></div>
+      <div id="l-lm" class="pin lbl putih" data-di="[46, 22.3]" data-m="26.65" data-h="33.55" ><div class="tegak" id="l-lm-t"><b>ARAB SAUDI</b></div></div>
+      <div id="p-ua" class="pin " data-di="[21.5, 49.3]" data-m="35.25" data-h="42.45" ><div class="tegak" id="p-ua-t"><svg width="210" height="210" viewBox="0 0 210 210"><circle cx="105" cy="105" r="98" fill="#fbf4e2"/><circle cx="105" cy="105" r="84" fill="#fff" stroke="#16324f" stroke-width="12"/><path d="M105 32V44" stroke="#16324f" stroke-width="7" transform="rotate(0 105 105)"/><path d="M105 32V44" stroke="#16324f" stroke-width="7" transform="rotate(30 105 105)"/><path d="M105 32V44" stroke="#16324f" stroke-width="7" transform="rotate(60 105 105)"/><path d="M105 32V44" stroke="#16324f" stroke-width="7" transform="rotate(90 105 105)"/><path d="M105 32V44" stroke="#16324f" stroke-width="7" transform="rotate(120 105 105)"/><path d="M105 32V44" stroke="#16324f" stroke-width="7" transform="rotate(150 105 105)"/><path d="M105 32V44" stroke="#16324f" stroke-width="7" transform="rotate(180 105 105)"/><path d="M105 32V44" stroke="#16324f" stroke-width="7" transform="rotate(210 105 105)"/><path d="M105 32V44" stroke="#16324f" stroke-width="7" transform="rotate(240 105 105)"/><path d="M105 32V44" stroke="#16324f" stroke-width="7" transform="rotate(270 105 105)"/><path d="M105 32V44" stroke="#16324f" stroke-width="7" transform="rotate(300 105 105)"/><path d="M105 32V44" stroke="#16324f" stroke-width="7" transform="rotate(330 105 105)"/><path id="jarum" d="M105 110V48" stroke="#b5482f" stroke-width="10" stroke-linecap="round"/><path d="M105 108L140 124" stroke="#16324f" stroke-width="11" stroke-linecap="round"/><circle cx="105" cy="105" r="10" fill="#16324f"/></svg></div></div>
+      <div id="p-b1" class="pin " data-di="[30.2, 50.2]" data-m="39.85" data-h="42.45" ><div class="tegak" id="p-b1-t"><svg width="150" height="140" viewBox="0 0 150 140"><path d="M20 10h110q12 0 12 12v62q0 12-12 12H66l-24 34 0-34H20q-12 0-12-12V22q0-12 12-12z" fill="#16324f" stroke="#fbf4e2" stroke-width="7" stroke-linejoin="round"/><path d="M44 42h62M44 64h40" stroke="#fbf4e2" stroke-width="9" stroke-linecap="round"/></svg></div></div>
+      <div id="p-b2" class="pin " data-di="[43.4, 51.2]" data-m="40.15" data-h="42.45" ><div class="tegak" id="p-b2-t"><svg width="150" height="140" viewBox="0 0 150 140"><path d="M20 10h110q12 0 12 12v62q0 12-12 12H100l24 34-30-34H20q-12 0-12-12V22q0-12 12-12z" fill="#16324f" stroke="#fbf4e2" stroke-width="7" stroke-linejoin="round"/><path d="M44 42h62M44 64h40" stroke="#fbf4e2" stroke-width="9" stroke-linecap="round"/></svg></div></div>
+      <div id="l-ua" class="pin lbl putih" data-di="[31.2, 48.0]" data-m="34.05" data-h="42.45" ><div class="tegak" id="l-ua-t"><b>UKRAINE</b></div></div>
+      <div id="l-ru" class="pin lbl putih" data-di="[46.6, 49.6]" data-m="33.85" data-h="42.45" ><div class="tegak" id="l-ru-t"><b>RUSIA</b></div></div>
+      <div id="p-ka" class="pin " data-di="[74.9, 34.9]" data-m="43.55" data-h="52.15" ><div class="tegak" id="p-ka-t"><svg width="420" height="240" viewBox="0 0 420 240"><path d="M10 230L120 70l60 84 70-128 160 204z" fill="#8fa9b5" stroke="#fbf4e2" stroke-width="8" stroke-linejoin="round"/><path d="M120 70l-38 56 24-8 16 18 18-20 14 2zM250 26l-46 84 26-10 20 22 22-26 26 14z" fill="#fff"/><path d="M200 230l50-204 160 204z" fill="#16324f" opacity=".14"/></svg></div></div>
+      <div id="l-ka" class="pin lbl" data-di="[74.9, 33.35]" data-m="43.15" data-h="52.15" ><div class="tegak" id="l-ka-t"><b>LEMBAH GUREZ</b></div></div>
+      <div id="p-cu" class="pin " data-di="[-82.35, 23.1]" data-m="54.45" data-h="63.05" ><div class="tegak" id="p-cu-t"><svg width="120" height="150" viewBox="0 0 120 150"><path d="M60 4C28 4 6 28 6 58c0 36 54 88 54 88s54-52 54-88C114 28 92 4 60 4z" fill="#16324f" stroke="#fbf4e2" stroke-width="7"/><path d="M60 42v56M42 54h36M32 76q4 24 28 24t28-24" stroke="#fbf4e2" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="60" cy="34" r="8" fill="none" stroke="#fbf4e2" stroke-width="6"/></svg></div></div>
+      <div id="l-cu" class="pin lbl" data-di="[-85.4, 23.6]" data-m="54.79" data-h="63.05" ><div class="tegak" id="l-cu-t"><b>HAVANA</b></div></div>
+      <div id="p-gm" class="pin " data-di="[-78.9, 19.2]" data-m="60.65" data-h="63.05" ><div class="tegak" id="p-gm-t"><svg width="440" height="110" viewBox="0 0 440 110"><rect x="4" y="4" width="432" height="102" rx="12" fill="#fbf4e2"/><path d="M50 40H390" stroke="#d9c9a8" stroke-width="10" stroke-linecap="round"/><path id="gm" d="M50 40H390" stroke="#b5482f" stroke-width="10" stroke-linecap="round" stroke-dasharray="340" stroke-dashoffset="340"/><circle cx="50" cy="40" r="14" fill="#16324f"/><circle cx="390" cy="40" r="14" fill="#b5482f"/><text x="18" y="90" font-family="Archivo Black" font-size="32" fill="#16324f">1961</text><text x="340" y="90" font-family="Archivo Black" font-size="32" fill="#b5482f">2026</text></svg></div></div>
+      <div id="p-ir" class="pin " data-di="[55.2, 28.9]" data-m="64.05" data-h="70.55" ><div class="tegak" id="p-ir-t"><svg width="170" height="190" viewBox="0 0 170 190"><path d="M14 10h142v140H100l-16 34-14-34H14z" fill="#fbf4e2" stroke="#d9c9a8" stroke-width="3"/><text x="85" y="122" text-anchor="middle" font-family="Archivo Black" font-size="120" fill="#b5482f">?</text></svg></div></div>
+      <div id="l-ir" class="pin lbl putih" data-di="[60.3, 32.6]" data-m="64.75" data-h="70.55" ><div class="tegak" id="l-ir-t"><b>IRAN</b></div></div>
+      <div id="p-my" class="pin " data-di="[108.4, 3.2]" data-m="71.75" data-h="84.65" ><div class="tegak" id="p-my-t"><svg width="260" height="310" viewBox="0 0 260 310"><path d="M10 10h190l50 50v240H10z" fill="#fbf4e2" stroke="#d9c9a8" stroke-width="3"/><path d="M200 10v50h50z" fill="#d9c9a8"/><text x="34" y="88" font-family="Montserrat" font-weight="700" font-size="38" fill="#16324f">AKTA</text><text x="32" y="158" font-family="Archivo Black" font-size="66" fill="#16324f">889</text><path d="M34 190H226M34 218H226M34 246H150" stroke="#a9b4bd" stroke-width="9" stroke-linecap="round"/></svg><div class="cop tebal" id="cop">BERKUAT KUASA</div></div></div>
+      <div id="n0" class="pin " data-di="[-3, 54]" data-m="0.5" data-h="7.65" ><div class="tegak" id="n0-t"><div class="bulat tebal">7</div></div></div>
+      <div id="n1" class="pin " data-di="[-100, 56]" data-m="0.61" data-h="7.65" ><div class="tegak" id="n1-t"><div class="bulat tebal">6</div></div></div>
+      <div id="n2" class="pin " data-di="[38, 20]" data-m="0.72" data-h="7.65" ><div class="tegak" id="n2-t"><div class="bulat tebal">5</div></div></div>
+      <div id="n3" class="pin " data-di="[33, 49]" data-m="0.83" data-h="7.65" ><div class="tegak" id="n3-t"><div class="bulat tebal">4</div></div></div>
+      <div id="n4" class="pin " data-di="[75, 34.5]" data-m="0.94" data-h="7.65" ><div class="tegak" id="n4-t"><div class="bulat tebal">3</div></div></div>
+      <div id="n5" class="pin " data-di="[-79, 22]" data-m="1.05" data-h="7.65" ><div class="tegak" id="n5-t"><div class="bulat tebal">2</div></div></div>
+      <div id="n6" class="pin " data-di="[54, 31]" data-m="1.16" data-h="7.65" ><div class="tegak" id="n6-t"><div class="bulat tebal">1</div></div></div>
+      <div id="n-my" class="pin " data-di="[109, 4]" data-m="5.45" data-h="7.75" ><div class="tegak" id="n-my-t"><div class="bulat my tebal">MY</div></div></div>
+      </div>
+      <audio id="suara" src="assets/suara.wav" data-start="0.15" data-duration="90.8" data-track-index="9"></audio>
+      <div id="buka" class="clip lapis" data-start="0" data-duration="7.89" data-track-index="3">
+        <div id="tajuk"><div id="tj1" class="tebal">7 BERITA</div><div id="tj2" class="tebal">1 SOALAN</div><div id="tj3">AWAL TAHUN 2027</div></div></div>
+      <div id="hud-uk" class="clip lapis hud" data-start="7.89" data-duration="9.36" data-track-index="3"><div class="hud-isi" id="hi-uk">
+        <div class="no tebal" id="no-uk">7</div><div class="nm"><div class="nama tebal" id="nama-uk">UNITED KINGDOM</div><div class="tarikh" id="tar-uk">1 JANUARI 2027</div></div>
+        <div class="bar" id="bar-uk"><i class="kini" id="bar-uk-7">7</i><i class="belum" id="bar-uk-6">6</i><i class="belum" id="bar-uk-5">5</i><i class="belum" id="bar-uk-4">4</i><i class="belum" id="bar-uk-3">3</i><i class="belum" id="bar-uk-2">2</i><i class="belum" id="bar-uk-1">1</i></div></div></div>
+      <div id="hud-ca" class="clip lapis hud" data-start="17.25" data-duration="8.0" data-track-index="3"><div class="hud-isi" id="hi-ca">
+        <div class="no tebal" id="no-ca">6</div><div class="nm"><div class="nama tebal" id="nama-ca">KANADA</div><div class="tarikh" id="tar-ca">31 DISEMBER 2026</div></div>
+        <div class="bar" id="bar-ca"><i class="sudah" id="bar-ca-7">7</i><i class="kini" id="bar-ca-6">6</i><i class="belum" id="bar-ca-5">5</i><i class="belum" id="bar-ca-4">4</i><i class="belum" id="bar-ca-3">3</i><i class="belum" id="bar-ca-2">2</i><i class="belum" id="bar-ca-1">1</i></div></div></div>
+      <div id="hud-lm" class="clip lapis hud" data-start="25.25" data-duration="8.48" data-track-index="3"><div class="hud-isi" id="hi-lm">
+        <div class="no tebal" id="no-lm">5</div><div class="nm"><div class="nama tebal" id="nama-lm">LAUT MERAH</div><div class="tarikh" id="tar-lm">31 DISEMBER 2026</div></div>
+        <div class="bar" id="bar-lm"><i class="sudah" id="bar-lm-7">7</i><i class="sudah" id="bar-lm-6">6</i><i class="kini" id="bar-lm-5">5</i><i class="belum" id="bar-lm-4">4</i><i class="belum" id="bar-lm-3">3</i><i class="belum" id="bar-lm-2">2</i><i class="belum" id="bar-lm-1">1</i></div></div></div>
+      <div id="hud-ua" class="clip lapis hud" data-start="33.73" data-duration="8.96" data-track-index="3"><div class="hud-isi" id="hi-ua">
+        <div class="no tebal" id="no-ua">4</div><div class="nm"><div class="nama tebal" id="nama-ua">UKRAINE - RUSIA</div><div class="tarikh" id="tar-ua">1 JANUARI 2027</div></div>
+        <div class="bar" id="bar-ua"><i class="sudah" id="bar-ua-7">7</i><i class="sudah" id="bar-ua-6">6</i><i class="sudah" id="bar-ua-5">5</i><i class="kini" id="bar-ua-4">4</i><i class="belum" id="bar-ua-3">3</i><i class="belum" id="bar-ua-2">2</i><i class="belum" id="bar-ua-1">1</i></div></div></div>
+      <div id="hud-ka" class="clip lapis hud" data-start="42.69" data-duration="9.67" data-track-index="3"><div class="hud-isi" id="hi-ka">
+        <div class="no tebal" id="no-ka">3</div><div class="nm"><div class="nama tebal" id="nama-ka">KASHMIR</div><div class="tarikh" id="tar-ka">SETAKAT 1 JANUARI 2027</div></div>
+        <div class="bar" id="bar-ka"><i class="sudah" id="bar-ka-7">7</i><i class="sudah" id="bar-ka-6">6</i><i class="sudah" id="bar-ka-5">5</i><i class="sudah" id="bar-ka-4">4</i><i class="kini" id="bar-ka-3">3</i><i class="belum" id="bar-ka-2">2</i><i class="belum" id="bar-ka-1">1</i></div></div></div>
+      <div id="hud-cu" class="clip lapis hud" data-start="52.36" data-duration="10.89" data-track-index="3"><div class="hud-isi" id="hi-cu">
+        <div class="no tebal" id="no-cu">2</div><div class="nm"><div class="nama tebal" id="nama-cu">CUBA</div><div class="tarikh" id="tar-cu">28 DISEMBER 2026</div></div>
+        <div class="bar" id="bar-cu"><i class="sudah" id="bar-cu-7">7</i><i class="sudah" id="bar-cu-6">6</i><i class="sudah" id="bar-cu-5">5</i><i class="sudah" id="bar-cu-4">4</i><i class="sudah" id="bar-cu-3">3</i><i class="kini" id="bar-cu-2">2</i><i class="belum" id="bar-cu-1">1</i></div></div></div>
+      <div id="hud-ir" class="clip lapis hud" data-start="63.25" data-duration="7.52" data-track-index="3"><div class="hud-isi" id="hi-ir">
+        <div class="no tebal" id="no-ir">1</div><div class="nm"><div class="nama tebal" id="nama-ir">IRAN</div><div class="tarikh" id="tar-ir">1 JANUARI 2027</div></div>
+        <div class="bar" id="bar-ir"><i class="sudah" id="bar-ir-7">7</i><i class="sudah" id="bar-ir-6">6</i><i class="sudah" id="bar-ir-5">5</i><i class="sudah" id="bar-ir-4">4</i><i class="sudah" id="bar-ir-3">3</i><i class="sudah" id="bar-ir-2">2</i><i class="kini" id="bar-ir-1">1</i></div></div></div>
+      <div id="hud-my" class="clip lapis hud" data-start="70.77" data-duration="14.14" data-track-index="3"><div class="hud-isi" id="hi-my">
+        <div class="no tebal" id="no-my">MY</div><div class="nm"><div class="nama tebal" id="nama-my">MALAYSIA</div><div class="tarikh" id="tar-my">1 JANUARI 2027</div></div>
+        <div class="bar" id="bar-my"><i class="sudah" id="bar-my-7">7</i><i class="sudah" id="bar-my-6">6</i><i class="sudah" id="bar-my-5">5</i><i class="sudah" id="bar-my-4">4</i><i class="sudah" id="bar-my-3">3</i><i class="sudah" id="bar-my-2">2</i><i class="sudah" id="bar-my-1">1</i></div></div></div>
+      <div id="kad-uk" class="clip lapis kadl" data-start="11.87" data-duration="5.38" data-track-index="4"><div class="kad" id="ki-uk">
+        <div class="isi tebal" id="isi-uk"><div>LAHIR 2009 KE ATAS:</div><div><em>TIDAK BOLEH DIJUAL ROKOK</em></div></div><div class="label" id="lab-uk">LARANGAN KEKAL</div><div class="sumber" id="sum-uk">Sumber: SCMP/AFP, NHS</div></div></div>
+      <div id="kad-ca" class="clip lapis kadl" data-start="18.59" data-duration="6.66" data-track-index="4"><div class="kad" id="ki-ca">
+        <div class="isi tebal" id="isi-ca"><div><b id="tarif">25%</b><i class="pan" id="pan">➜</i><em id="tarif2">25%</em></div></div><div class="label" id="lab-ca">TARIKH KUAT KUASA BELUM DIUMUMKAN</div><div class="sumber" id="sum-ca">Sumber: The Irish Times</div></div></div>
+      <div id="kad-lm" class="clip lapis kadl" data-start="28.27" data-duration="5.46" data-track-index="4"><div class="kad" id="ki-lm">
+        <div class="isi tebal" id="isi-lm"><div><b id="periuk">26</b> <em>DIALIHKAN</em></div></div><div class="label" id="lab-lm">DAKWAAN GABUNGAN · BELUM DISAHKAN</div><div class="sumber" id="sum-lm">Sumber: The Defense Post</div></div></div>
+      <div id="kad-ua" class="clip lapis kadl" data-start="35.31" data-duration="7.38" data-track-index="4"><div class="kad" id="ki-ua">
+        <div class="isi tebal" id="isi-ua"><div>GENCATAN <em>48 JAM</em></div></div><div class="label" id="lab-ua">DUA-DUA PIHAK SALING MENUDUH</div><div class="sumber" id="sum-ua">Sumber: CBS News</div></div></div>
+      <div id="kad-ka" class="clip lapis kadl" data-start="45.79" data-duration="6.57" data-track-index="4"><div class="kad" id="ki-ka">
+        <div class="isi tebal" id="isi-ka"><div>72 TERKORBAN</div></div><div class="label" id="lab-ka">10 MASIH HILANG</div><div class="sumber" id="sum-ka">Sumber: France 24/AFP</div></div></div>
+      <div id="kad-cu" class="clip lapis kadl" data-start="57.44" data-duration="5.81" data-track-index="4"><div class="kad" id="ki-cu">
+        <div class="isi tebal" id="isi-cu"><div>PALING LANGSUNG</div><div><em>SEJAK 1961</em></div></div><div class="label" id="lab-cu">DILAPORKAN</div><div class="sumber" id="sum-cu">Sumber: Al Jazeera</div></div></div>
+      <div id="kad-ir" class="clip lapis kadl" data-start="63.67" data-duration="7.1" data-track-index="4"><div class="kad" id="ki-ir">
+        <div class="isi tebal" id="isi-ir"><div>PUNCA</div><div><em>BELUM DISAHKAN</em></div></div><div class="label" id="lab-ir">LAPORAN AWAL</div><div class="sumber" id="sum-ir">Sumber: NV, Times of Israel</div></div></div>
+      <div id="kad-my" class="clip lapis kadl" data-start="79.39" data-duration="5.52" data-track-index="4"><div class="kad" id="ki-my">
+        <div class="isi tebal" id="isi-my"><div>DENDA HINGGA</div><div><em>RM500,000</em></div></div><div class="label" id="lab-my">PENJARA HINGGA 7 TAHUN</div><div class="sumber" id="sum-my">Sumber: Bernama/MKN, SAYS</div></div></div>
+      <div id="tutup" class="clip lapis" data-start="84.91" data-duration="7.69" data-track-index="3">
+        <div id="tanya" class="tebal"><div id="tanya1">PILIHAN ANDA:</div><div id="tanya2">1-7?</div></div>
+        <div id="grid"><div class="pil" id="pil7"><b class="tebal">7</b><span>UK: rokok</span></div><div class="pil" id="pil6"><b class="tebal">6</b><span>Kanada: tarif</span></div><div class="pil" id="pil5"><b class="tebal">5</b><span>Laut Merah</span></div><div class="pil" id="pil4"><b class="tebal">4</b><span>Ukraine–Rusia</span></div><div class="pil" id="pil3"><b class="tebal">3</b><span>Kashmir</span></div><div class="pil" id="pil2"><b class="tebal">2</b><span>Cuba</span></div><div class="pil" id="pil1"><b class="tebal">1</b><span>Iran</span></div></div></div>
+      <div id="akaun" class="clip lapis" data-start="0" data-duration="92.6" data-track-index="7"><div id="akaun-nama">@penulis_berita_semasa</div></div>
+      <div id="kapsyen" class="clip lapis tebal" data-start="0" data-duration="92.6" data-track-index="10" data-track-kind="captions">
+        <div class="ayat" id="k1" data-m="0.3" data-h="1.59"><p><span data-t="0.3">Tujuh</span><span data-t="0.55">perkembangan</span><br /><span data-t="1.11">penting</span></p></div>
+        <div class="ayat" id="k2" data-m="1.59" data-h="4.31"><p><span data-t="1.59">sedang</span><span data-t="1.91">diperkatakan</span><br /><span data-t="2.63">dunia</span><span data-t="3.11">awal</span><span data-t="3.35">tahun</span><span data-t="3.67">ini</span></p></div>
+        <div class="ayat" id="k3" data-m="4.31" data-h="6.55"><p><span data-t="4.31">Dan</span><span data-t="4.43">di</span><span data-t="4.55">hujungnya,</span><br /><span data-t="5.43">satu</span><span data-t="5.83">yang</span><span data-t="6.11">paling</span></p></div>
+        <div class="ayat" id="k4" data-m="6.55" data-h="7.99"><p><span data-t="6.55">dekat</span><span data-t="6.95">dengan</span><span data-t="7.15">kita</span></p></div>
+        <div class="ayat" id="k5" data-m="7.99" data-h="10.27"><p><span data-t="7.99">Di</span><span data-t="8.15">UK,</span><br /><span data-t="8.87">mulai</span><span data-t="9.19">1</span><span data-t="9.51">Januari</span></p></div>
+        <div class="ayat" id="k6" data-m="10.27" data-h="11.99"><p><span data-t="10.27">menjual</span><span data-t="10.71">rokok</span><br /><span data-t="11.03">kepada</span><span data-t="11.39">sesiapa</span><span data-t="11.83">yang</span></p></div>
+        <div class="ayat" id="k7" data-m="11.99" data-h="14.39"><p><span data-t="11.99">lahir</span><span data-t="12.39">pada</span><span data-t="12.63">2009</span><br /><span data-t="13.67">atau</span><span data-t="13.91">selepas</span></p></div>
+        <div class="ayat" id="k8" data-m="14.39" data-h="15.63"><p><span data-t="14.39">menjadi</span><span data-t="14.79" class=m>kesalahan</span></p></div>
+        <div class="ayat" id="k9" data-m="15.63" data-h="17.35"><p><span data-t="15.63">Larangan</span><span data-t="16.11">ini</span><span data-t="16.39" class=m>kekal</span></p></div>
+        <div class="ayat" id="k10" data-m="17.35" data-h="18.95"><p><span data-t="17.35">Amerika</span><span data-t="17.71">Syarikat</span><br /><span data-t="18.15">menaikkan</span><span data-t="18.71">tarif</span></p></div>
+        <div class="ayat" id="k11" data-m="18.95" data-h="20.87"><p><span data-t="18.95">kereta</span><span data-t="19.27">Kanada</span><br /><span data-t="19.75">daripada</span><span data-t="20.19">25%</span></p></div>
+        <div class="ayat" id="k12" data-m="20.87" data-h="22.87"><p><span data-t="20.87">kepada</span><br /><span data-t="21.35">35</span><span data-t="21.99" class=m>peratus</span></p></div>
+        <div class="ayat" id="k13" data-m="22.87" data-h="25.35"><p><span data-t="22.87">Tarikh</span><span data-t="23.07">kuat</span><span data-t="23.27">kuasanya</span><br /><span data-t="24.03" class=m>belum</span><span data-t="24.23" class=m>diumumkan</span></p></div>
+        <div class="ayat" id="k14" data-m="25.35" data-h="27.15"><p><span data-t="25.35">Di</span><span data-t="25.47">Laut</span><span data-t="25.79">Merah,</span><br /><span data-t="26.28">gabungan</span><span data-t="26.68">diketuai</span></p></div>
+        <div class="ayat" id="k15" data-m="27.15" data-h="29.99"><p><span data-t="27.15">Arab</span><span data-t="27.43">Saudi</span><span data-t="27.75">berkata</span><br /><span data-t="28.39" class=m>26</span><span data-t="29.11">periuk</span><span data-t="29.47">api</span><span data-t="29.63">laut</span></p></div>
+        <div class="ayat" id="k16" data-m="29.99" data-h="31.19"><p><span data-t="29.99">telah</span><span data-t="30.23">dialihkan</span></p></div>
+        <div class="ayat" id="k17" data-m="31.19" data-h="33.83"><p><span data-t="31.19">Angka</span><span data-t="31.43">ini</span><span data-t="31.79" class=m>belum</span><br /><span data-t="31.99" class=m>disahkan</span><span data-t="32.63">secara</span><span data-t="32.91">bebas</span></p></div>
+        <div class="ayat" id="k18" data-m="33.83" data-h="35.43"><p><span data-t="33.83">Rusia</span><span data-t="34.23">dan</span><span data-t="34.39">Ukraine</span><br /><span data-t="34.91">bersetuju</span></p></div>
+        <div class="ayat" id="k19" data-m="35.43" data-h="37.51"><p><span data-t="35.43">gencatan</span><span data-t="35.91">senjata</span><br /><span data-t="36.43" class=m>48</span><span data-t="37.19" class=m>jam</span></p></div>
+        <div class="ayat" id="k20" data-m="37.51" data-h="38.79"><p><span data-t="37.51">sempena</span><br /><span data-t="37.87">Tahun</span><span data-t="38.15">Baru</span></p></div>
+        <div class="ayat" id="k21" data-m="38.79" data-h="40.79"><p><span data-t="38.79">Namun</span><span data-t="39.15">kedua-dua</span><span data-t="39.59">pihak</span><br /><span data-t="40.03">saling</span><span data-t="40.39">menuduh</span></p></div>
+        <div class="ayat" id="k22" data-m="40.79" data-h="42.79"><p><span data-t="40.79">melakukan</span><span data-t="41.39">ribuan</span><br /><span data-t="41.75">pelanggaran</span></p></div>
+        <div class="ayat" id="k23" data-m="42.79" data-h="44.63"><p><span data-t="42.79">Di</span><span data-t="42.91">Kashmir,</span><br /><span data-t="43.75">runtuhan</span><span data-t="44.23">salji</span></p></div>
+        <div class="ayat" id="k24" data-m="44.63" data-h="45.91"><p><span data-t="44.63">meragut</span><br /><span data-t="45.03">sekurang-kurangnya</span></p></div>
+        <div class="ayat" id="k25" data-m="45.91" data-h="47.43"><p><span data-t="45.91">72</span><span data-t="46.63">nyawa</span></p></div>
+        <div class="ayat" id="k26" data-m="47.43" data-h="50.31"><p><span data-t="47.43">Setakat</span><span data-t="47.75">1</span><span data-t="47.99">Januari,</span><br /><span data-t="48.79">10</span><span data-t="49.11">orang</span><span data-t="49.43">masih</span><span data-t="49.79">hilang</span></p></div>
+        <div class="ayat" id="k27" data-m="50.31" data-h="52.46"><p><span data-t="50.31">dan</span><span data-t="50.51">operasi</span><span data-t="50.83">mencari</span><br /><span data-t="51.31">diteruskan</span></p></div>
+        <div class="ayat" id="k28" data-m="52.46" data-h="53.67"><p><span data-t="52.46">Amerika</span><span data-t="52.75">Syarikat</span><br /><span data-t="53.19">menyerang</span></p></div>
+        <div class="ayat" id="k29" data-m="53.67" data-h="55.27"><p><span data-t="53.67">limbungan</span><span data-t="54.07">tentera</span><br /><span data-t="54.39">laut</span><span data-t="54.67">di</span><span data-t="54.79">Havana</span></p></div>
+        <div class="ayat" id="k30" data-m="55.27" data-h="57.39"><p><span data-t="55.27">Cuba,</span><span data-t="55.71">pada</span><br /><span data-t="55.99">28</span><span data-t="56.55">Disember</span></p></div>
+        <div class="ayat" id="k31" data-m="57.39" data-h="59.27"><p><span data-t="57.39">Ia</span><span data-t="57.56" class=m>dilaporkan</span><br /><span data-t="58.15">tindakan</span><span data-t="58.63">ketenteraan</span></p></div>
+        <div class="ayat" id="k32" data-m="59.27" data-h="60.87"><p><span data-t="59.27" class=m>paling</span><span data-t="59.75" class=m>langsung</span><br /><span data-t="60.07">terhadap</span><span data-t="60.47">Cuba</span></p></div>
+        <div class="ayat" id="k33" data-m="60.87" data-h="63.35"><p><span data-t="60.87">sejak</span><span data-t="61.19" class=m>1961</span></p></div>
+        <div class="ayat" id="k34" data-m="63.35" data-h="65.59"><p><span data-t="63.35">Letupan</span><span data-t="63.79" class=m>dilaporkan</span><br /><span data-t="64.39">di</span><span data-t="64.55">selatan</span><span data-t="64.95">Iran</span></p></div>
+        <div class="ayat" id="k35" data-m="65.59" data-h="67.11"><p><span data-t="65.59">Amerika</span><span data-t="65.99">dan</span><span data-t="66.15">Iran</span><br /><span data-t="66.47" class=m>menafikan</span></p></div>
+        <div class="ayat" id="k36" data-m="67.11" data-h="68.55"><p><span data-t="67.11">berlaku</span><span data-t="67.51">sebarang</span><br /><span data-t="67.91">serangan</span></p></div>
+        <div class="ayat" id="k37" data-m="68.55" data-h="70.87"><p><span data-t="68.55">Puncanya</span><span data-t="69.31">masih</span><br /><span data-t="69.71" class=m>belum</span><span data-t="69.95" class=m>disahkan</span></p></div>
+        <div class="ayat" id="k38" data-m="70.87" data-h="74.07"><p><span data-t="70.87">Di</span><span data-t="71.03">Malaysia,</span><br /><span data-t="71.87">Akta</span><span data-t="72.15">Jenayah</span><span data-t="72.55">Siber</span><span data-t="72.95">2026</span></p></div>
+        <div class="ayat" id="k39" data-m="74.07" data-h="75.43"><p><span data-t="74.07">kini</span><span data-t="74.43">berkuat</span><span data-t="74.75">kuasa</span></p></div>
+        <div class="ayat" id="k40" data-m="75.43" data-h="77.19"><p><span data-t="75.43">Menyebarkan</span><span data-t="76.07">deepfake</span><br /><span data-t="76.68">dengan</span><span data-t="76.87" class=m>niat</span></p></div>
+        <div class="ayat" id="k41" data-m="77.19" data-h="79.11"><p><span data-t="77.19">melakukan</span><span data-t="77.83">atau</span><br /><span data-t="78.04">membantu</span><span data-t="78.55">jenayah</span></p></div>
+        <div class="ayat" id="k42" data-m="79.11" data-h="81.71"><p><span data-t="79.11">boleh</span><span data-t="79.51">didenda</span><br /><span data-t="79.95">sehingga</span><span data-t="80.31" class=m>RM500,000</span></p></div>
+        <div class="ayat" id="k43" data-m="81.71" data-h="83.43"><p><span data-t="81.71">penjara</span><span data-t="82.15">hingga</span><br /><span data-t="82.47" class=m>7</span><span data-t="82.79" class=m>tahun</span></p></div>
+        <div class="ayat" id="k44" data-m="83.43" data-h="85.01"><p><span data-t="83.43">atau</span><span data-t="83.67">kedua-duanya</span></p></div>
+        <div class="ayat" id="k45" data-m="85.01" data-h="86.59"><p><span data-t="85.01">Antara</span><span data-t="85.27">7</span><span data-t="85.59">berita</span><span data-t="86.07">ini,</span></p></div>
+        <div class="ayat" id="k46" data-m="86.59" data-h="88.07"><p><span data-t="86.59">mana</span><span data-t="86.75">satu</span><span data-t="87.11">paling</span><br /><span data-t="87.43">memberi</span><span data-t="87.71">kesan</span></p></div>
+        <div class="ayat" id="k47" data-m="88.07" data-h="89.11"><p><span data-t="88.07">pada</span><span data-t="88.35">tahun</span><span data-t="88.59">ini?</span></p></div>
+        <div class="ayat" id="k48" data-m="89.11" data-h="92.6"><p><span data-t="89.11">Tulis</span><span data-t="89.35">nombor</span><span data-t="89.63">pilihan</span><br /><span data-t="89.99">anda</span><span data-t="90.27">di</span><span data-t="90.39">komen</span></p></div>
+      </div>
+    </div>
+    <script>
+      const D=92.6, CFG={"kamera": [{"t": 0, "lon": 18, "lat": 27, "k": 0.205}, {"t": 5.15, "d": 1.5, "lon": 106, "lat": 6, "k": 0.62}, {"t": 7.44, "d": 1.7, "lon": -1.6, "lat": 54.1, "k": 2.2}, {"t": 16.8, "d": 1.8, "lon": -97, "lat": 49, "k": 0.62}, {"t": 24.8, "d": 1.8, "lon": 39.6, "lat": 19.0, "k": 1.95}, {"t": 33.28, "d": 1.5, "lon": 36.2, "lat": 51.2, "k": 1.55}, {"t": 42.24, "d": 1.5, "lon": 75, "lat": 36.1, "k": 3.0}, {"t": 51.91, "d": 1.9, "lon": -79.8, "lat": 24.4, "k": 2.5}, {"t": 62.8, "d": 1.9, "lon": 54, "lat": 33.0, "k": 1.75}, {"t": 70.32, "d": 1.5, "lon": 109.4, "lat": 7.2, "k": 1.9}, {"t": 84.46, "d": 1.6, "lon": 25, "lat": 24, "k": 0.2}], "negara": [{"id": 826, "m": 8.05, "h": 17.05, "t": 26}, {"id": 124, "m": 17.65, "h": 25.05, "t": 22}, {"id": 682, "m": 26.15, "h": 33.55, "t": 18}, {"id": 804, "m": 34.05, "h": 42.55, "t": 24}, {"id": 643, "m": 33.85, "h": 42.55, "t": 12}, {"id": 192, "m": 54.75, "h": 63.05, "t": 24}, {"id": 364, "m": 63.75, "h": 70.55, "t": 22}, {"id": 458, "m": 71.15, "h": 84.75, "t": 26}, {"id": 458, "m": 5.65, "h": 7.65, "t": 14}, {"id": 826, "m": 0.45, "h": 5.35, "t": 8}, {"id": 124, "m": 0.45, "h": 5.35, "t": 8}, {"id": 804, "m": 0.45, "h": 5.35, "t": 8}, {"id": 643, "m": 0.45, "h": 5.35, "t": 8}, {"id": 192, "m": 0.45, "h": 5.35, "t": 8}, {"id": 364, "m": 0.45, "h": 5.35, "t": 8}, {"id": 826, "m": 85.45, "h": 99, "t": 8}, {"id": 124, "m": 85.45, "h": 99, "t": 8}, {"id": 804, "m": 85.45, "h": 99, "t": 8}, {"id": 643, "m": 85.45, "h": 99, "t": 8}, {"id": 192, "m": 85.45, "h": 99, "t": 8}, {"id": 364, "m": 85.45, "h": 99, "t": 8}, {"id": 458, "m": 85.45, "h": 99, "t": 8}], "cakera": [{"di": [74.9, 34.63], "r": 44, "isi": 1, "m": 43.15, "h": 52.15}, {"di": [54.6, 28.4], "r": 78, "m": 64.35, "h": 70.55}, {"di": [75, 34.5], "r": 52, "isi": 1, "m": 0.65, "h": 5.35}, {"di": [75, 34.5], "r": 52, "isi": 1, "m": 85.55, "h": 99}], "garis": [{"lengkung": [[-98, 54], [-97, 37.5], -0.1], "m": 19.05, "d": 1.6, "h": 24.85, "w": "#16324f", "px": 20, "anak": 1}, {"titik": [[45.5, 12.1], [43.35, 12.6], [42.2, 14.4], [40.3, 17.6], [38.3, 20.9], [36.3, 24.4], [34.3, 27.3]], "m": 26.25, "d": 1.7, "h": 33.45, "w": "#fbf4e2", "px": 12, "putus": 1}], "titik": [{"pts": [[43.16, 13.05], [43.14, 13.39], [43.0, 13.6], [42.52, 13.55], [43.32, 13.89], [43.14, 13.79], [42.38, 14.09], [42.37, 14.52], [41.45, 14.55], [41.72, 15.21], [42.32, 15.0], [42.24, 15.22], [41.84, 15.46], [40.77, 16.14], [40.92, 15.99], [41.92, 16.62], [40.72, 16.92], [40.94, 16.99], [40.28, 17.38], [40.85, 17.64], [40.99, 17.5], [40.03, 17.68], [39.55, 17.87], [39.62, 18.45], [39.02, 18.75], [39.36, 18.79]], "m": 28.25, "d": 1.3, "x": 30.15, "dx": 1.1}]};
+      const tl=gsap.timeline({paused:true});
+      function babak(s,a,b,ka,tk,tl_){
+        tl.fromTo("#hi-"+s,{opacity:0,x:-60},{opacity:1,x:0,duration:.35,ease:"power3.out"},a+.02);
+        tl.fromTo("#no-"+s,{scale:1.7,rotation:-10},{scale:1,rotation:-3,duration:.28,ease:"power4.in"},a+.1);
+        tl.to("#hi-"+s,{opacity:0,duration:.2},b-.24);
+        tl.fromTo("#ki-"+s,{opacity:0,y:-46,rotation:-1.5},{opacity:1,y:0,rotation:0,duration:.4,ease:"power3.out"},ka+.01);
+        if(tk-ka>.5) tl.fromTo("#isi-"+s,{opacity:0,y:20},{opacity:1,y:0,duration:.3,ease:"power2.out"},tk-.05);
+        if(tl_-ka>.5) tl.fromTo("#lab-"+s,{scale:1},{scale:1.09,duration:.16,yoyo:true,repeat:1,ease:"power2.out"},tl_-.05);
+        tl.to("#ki-"+s,{opacity:0,duration:.2},b-.24);
+      }
+      babak("uk",7.89,17.25,11.870,11.990,15.630);
+      babak("ca",17.25,25.25,18.590,18.710,22.870);
+      babak("lm",25.25,33.73,28.270,28.390,31.190);
+      babak("ua",33.73,42.69,35.310,35.430,40.030);
+      babak("ka",42.69,52.36,45.790,45.910,48.790);
+      babak("cu",52.36,63.25,57.440,58.630,57.560);
+      babak("ir",63.25,70.77,63.670,63.790,63.790);
+      babak("my",70.77,84.91,79.390,79.510,81.710);
+      // pembukaan: bingkai pertama sudah menunjukkan tajuk
+      tl.fromTo("#tj1",{scale:1.12},{scale:1,duration:.3,ease:"power3.out"},0);
+      tl.fromTo("#tj2",{scale:1.06},{scale:1,duration:.3,ease:"power3.out"},.15);
+      tl.to("#tajuk",{opacity:0,y:-50,duration:.3,ease:"power2.in"},7.4);
+      // ikon tegak seperti buku timbul
+      document.querySelectorAll(".pin").forEach((p)=>{ const a=p.firstElementChild;
+        gsap.set(a,{xPercent:-50});
+        tl.fromTo(a,{scaleY:0,scaleX:.7},{scaleY:1,scaleX:1,duration:.42,ease:"back.out(1.5)"},+p.dataset.m);
+        tl.to(a,{scaleY:0,opacity:0,duration:.25,ease:"power2.in"},+p.dataset.h); });
+      const nombor=(id,a,b,m,d,akhir)=>{ const o={v:a}, e=document.querySelector(id); tl.to(o,{v:b,duration:d,ease:"power1.inOut",onUpdate:()=>{e.textContent=Math.round(o.v)+akhir}},m); };
+      tl.fromTo("#pan",{opacity:0,x:-30},{opacity:1,x:0,duration:.25},20.6); tl.fromTo("#tarif2",{opacity:0},{opacity:1,duration:.15},21.0);
+      nombor("#tarif2",25,35,20.85,.95,"%"); nombor("#periuk",0,26,28.25,1.3,"");
+      tl.fromTo("#jarum",{rotation:0,svgOrigin:"105 105"},{rotation:720,svgOrigin:"105 105",duration:4.2,ease:"power1.inOut"},35.5);
+      tl.to("#gm",{attr:{"stroke-dashoffset":0},duration:1.0,ease:"power2.inOut"},61.1);
+      tl.fromTo("#cop",{opacity:0,scale:2,rotation:-14},{opacity:1,scale:1,rotation:-8,duration:.22,ease:"power4.in"},74.3);
+      // salji lembut (Kashmir)
+      { let s=11; const r=()=>{s=(s*16807)%2147483647;return s/2147483647}; const h=document.getElementById("salji");
+        for(let i=0;i<46;i++){ const e=document.createElement("div"); e.className="salju"; const z=6+r()*10; e.style.cssText=`left:${r()*1080}px;top:-20px;width:${z}px;height:${z}px`; h.appendChild(e);
+          const m=42.9+r()*3, y=640+r()*520; tl.fromTo(e,{y:380,x:0,opacity:0},{y:y,x:-60+r()*120,duration:6.2,ease:"none"},m); tl.to(e,{opacity:.85,duration:.8},m); tl.to(e,{opacity:0,duration:.5},Math.min(51.7,m+5.6)); } }
+      // penutup
+      tl.fromTo("#tanya",{opacity:0,y:-60},{opacity:1,y:0,duration:.4,ease:"power3.out"},85.0);
+      document.querySelectorAll(".pil").forEach((p,i)=>tl.fromTo(p,{opacity:0,y:50},{opacity:1,y:0,duration:.3,ease:"back.out(1.4)"},85.5+i*.13));
+      tl.fromTo("#tanya2",{scale:1},{scale:1.07,duration:.35,yoyo:true,repeat:3,ease:"sine.inOut",immediateRender:false},89.1);
+      // kapsyen ikut suara
+      document.querySelectorAll(".ayat").forEach((a)=>{ const m=+a.dataset.m,h=+a.dataset.h;
+        tl.fromTo(a,{opacity:0},{opacity:1,duration:.1},m);
+        a.querySelectorAll("span").forEach((s)=>{ tl.to(s,{color:s.classList.contains("m")?"#b5482f":"#16324f",duration:.08},+s.dataset.t); });
+        if(h<D-.05) tl.set(a,{opacity:0},h); });
+      tl.to("#p-my",{"--s":.8,duration:.4,ease:"power2.inOut"},79.2);
+
+      const jam={t:0};
+      Atlas.mula(CFG);
+      tl.to(jam,{t:D,duration:D,ease:"none",onUpdate:()=>Atlas.lukis(jam.t)},0);
+      window.__hf=window.__hf||{}; window.__hf.buildReady=window.__hf.buildReady||{};
+      Atlas.lukis(0);
+      window.__timelines=window.__timelines||{}; window.__timelines["main"]=tl;
+    </script>
+  </body>
+</html>

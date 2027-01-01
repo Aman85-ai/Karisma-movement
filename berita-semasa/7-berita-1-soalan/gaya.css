@@ -1,0 +1,46 @@
+      @font-face { font-family: "Archivo Black"; src: url(assets/fonts/ab.woff2); }
+      @font-face { font-family: "Montserrat"; font-weight: 700; src: url(assets/fonts/mo.woff2); }
+      :root { --biru: #16324f; --merah: #b5482f; --krim: #fbf4e2; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #5fa5a6; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; color: var(--biru); font-family: "Montserrat", sans-serif; font-weight: 700; }
+      .lapis { position: absolute; inset: 0; }
+      .tebal { font-family: "Archivo Black", sans-serif; font-weight: 400; }
+      #kertas { position: absolute; width: 1px; height: 1px; opacity: .01; }
+      #peta { overflow: hidden; } #atlas { position: absolute; }
+      #cahaya { background: linear-gradient(rgba(251,244,226,.72) 0, rgba(251,244,226,.42) 17%, rgba(251,244,226,0) 36%, rgba(22,50,79,0) 70%, rgba(22,50,79,.24) 100%); }
+      .salju { position: absolute; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px rgba(84,124,146,.55), 2px 4px 5px rgba(30,40,50,.3); opacity: 0; }
+      #pins { overflow: hidden; } .pin { position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: 0; }
+      .tegak { position: absolute; bottom: 0; left: 0; transform-origin: 50% 100%; width: max-content; }
+      .tegak svg { display: block; filter: drop-shadow(5px 12px 7px rgba(30,24,18,.38)); }
+      .lbl b { display: block; font-size: 32px; letter-spacing: 1px; white-space: nowrap; padding: 5px 15px; background: var(--krim); color: var(--biru); box-shadow: 3px 7px 9px rgba(30,24,18,.3); }
+      .lbl.putih b { background: var(--biru); color: #fff; }
+      .bulat { width: 84px; height: 84px; border-radius: 50%; background: var(--biru); color: #fff; border: 7px solid var(--krim); font-size: 42px; line-height: 70px; text-align: center; box-shadow: 4px 10px 12px rgba(30,24,18,.4); }
+      .bulat.my { width: 124px; height: 124px; line-height: 110px; background: var(--merah); }
+      .cop { position: absolute; left: -26px; bottom: 40px; padding: 6px 14px; border: 6px solid #a23a23; color: #a23a23; font-size: 30px; background: #fbf4e2; white-space: nowrap; }
+      #tajuk { position: absolute; left: 90px; right: 90px; top: 210px; padding: 34px 20px 30px; text-align: center; background: var(--krim); box-shadow: 0 7px 0 #d9c9a8, 0 26px 34px rgba(30,24,18,.35); }
+      #tj1 { font-size: 150px; line-height: 1; letter-spacing: -3px; color: var(--merah); } #tj2 { font-size: 132px; line-height: 1.05; letter-spacing: -2px; } #tj3 { margin-top: 14px; font-size: 38px; letter-spacing: 6px; }
+      .hud-isi { position: absolute; left: 72px; top: 178px; width: 936px; height: 220px; }
+      .no { position: absolute; left: 0; top: 0; width: 142px; height: 142px; line-height: 138px; text-align: center; font-size: 104px; background: var(--merah); color: #fff; box-shadow: 0 6px 0 #7e2f21, 4px 16px 18px rgba(30,24,18,.35); }
+      #no-my { font-size: 68px; }
+      .nm { position: absolute; left: 172px; top: 8px; } .nama { font-size: 64px; line-height: 1.1; letter-spacing: -1px; white-space: nowrap; } .tarikh { margin-top: 8px; font-size: 34px; letter-spacing: 2px; }
+      .bar { position: absolute; left: 0; top: 168px; width: 936px; display: flex; gap: 10px; }
+      .bar i { flex: 1; height: 42px; line-height: 42px; text-align: center; font-style: normal; font-size: 28px; }
+      .bar .belum { background: #fbf4e2; color: #4c6076; } .bar .sudah { background: var(--biru); color: #fff; } .bar .kini { background: var(--merah); color: #fff; }
+      .kad { position: absolute; left: 72px; width: 936px; top: 420px; padding: 20px 26px 16px; text-align: center; background: var(--krim); box-shadow: 0 6px 0 #d9c9a8, 0 22px 28px rgba(30,24,18,.33); }
+      .isi { font-size: 82px; line-height: 1.04; letter-spacing: -2px; white-space: nowrap; } .isi em { font-style: normal; color: var(--merah); }
+      #isi-uk { font-size: 54px; line-height: 1.14; letter-spacing: -1px; } #isi-ca { font-size: 120px; line-height: 1; } #isi-lm { font-size: 92px; }
+      .pan { display: inline-block; font-style: normal; margin: 0 26px; font-size: 84px; }
+      #isi-ca b, #isi-lm b { font-weight: 400; display: inline-block; min-width: 1.5em; }
+      .label { display: inline-block; margin-top: 12px; padding: 7px 20px; font-size: 32px; letter-spacing: 1px; background: var(--biru); color: #fff; white-space: nowrap; }
+      .sumber { margin-top: 9px; font-size: 28px; color: #4c5d6e; }
+      #tanya { position: absolute; left: 90px; right: 90px; top: 190px; padding: 24px; text-align: center; background: var(--krim); box-shadow: 0 7px 0 #d9c9a8, 0 26px 34px rgba(30,24,18,.35); }
+      #tanya1 { font-size: 76px; line-height: 1.1; } #tanya2 { font-size: 150px; line-height: 1; color: var(--merah); }
+      #grid { position: absolute; left: 90px; right: 90px; top: 520px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; }
+      .pil { width: 442px; height: 118px; display: flex; align-items: center; gap: 18px; padding-right: 10px; background: var(--krim); box-shadow: 0 5px 0 #d9c9a8, 0 14px 18px rgba(30,24,18,.3); }
+      .pil b { width: 104px; height: 118px; line-height: 116px; text-align: center; font-size: 66px; font-weight: 400; background: var(--merah); color: #fff; } .pil span { font-size: 36px; white-space: nowrap; }
+      #akaun-nama { position: absolute; left: 290px; width: 500px; top: 1322px; text-align: center; font-size: 30px; line-height: 44px; color: #fff; background: var(--biru); }
+      .ayat { position: absolute; left: 60px; right: 60px; top: 1110px; height: 196px; display: flex; align-items: center; justify-content: center; opacity: 0; }
+      .ayat p { padding: 14px 20px 16px; text-align: center; font-size: 60px; line-height: 1.16; letter-spacing: -1px; text-transform: uppercase; background: var(--krim); box-shadow: 0 5px 0 #d9c9a8, 0 16px 22px rgba(30,24,18,.35); }
+      .ayat span { display: inline-block; margin: 0 .14em; color: #6b7988; white-space: nowrap; }
+      #p-my { --s: 1; } #p-my .tegak { zoom: var(--s); }

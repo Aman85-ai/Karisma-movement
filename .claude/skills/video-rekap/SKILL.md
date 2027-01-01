@@ -143,3 +143,12 @@ Pengajaran teknikal (ditemui semasa membina):
 - Bunyi yang diukur pada puncak kedengaran terlalu perlahan di telefon: ukur RMS dalam jalur 200 Hz ke atas.
 - Retakan pada angka 0 membuatnya seperti "Q": retak melintang merentas semua nombor.
 - Emoji: jangan namakan font emoji dalam CSS, `check` akan gagal.
+
+## 9. Gaya kedua: atlas kertas (hitung mundur berita)
+
+Contoh siap: `berita-semasa/7-berita-1-soalan/` (7 berita, satu kamera berterusan, 92 saat). Guna apabila pengguna minta "peta kertas", "atlas" atau hitung mundur 7 ke 1. Salin folder itu dan baca `NOTA.md` di dalamnya.
+
+- Satu komposisi `index.html` dijana oleh `bina.py`; tiada render glob berasingan. `alat/lihat.cjs` memberi lembaran bingkai dalam beberapa saat.
+- Kad maklumat sehingga y 740, kapsyen dari y 1110: ikon dan negara utama mesti berada di antaranya.
+- Ada alas ambien lembut (`alas` dalam `alat/bunyi.py`), hampir senyap pada babak korban.
+- Jalankan `alat/ukur.cjs`: kapsyen yang terlalu panjang akan menjadi tiga baris tanpa amaran.
