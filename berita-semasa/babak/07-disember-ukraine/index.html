@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Goodbye 2026 - Babak 7: Disember, Ukraine</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root { --malam: #04070f; --putih: #ffffff; --emas: #ffc53d; --merah: #ff4b40; --malap: #8d9bb5; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--malam); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; color: var(--putih); font-family: "Montserrat", sans-serif; }
+      #glob { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 0; }
+      .lapis { position: absolute; inset: 0; }
+      .tebal { font-family: "Archivo Black", sans-serif; }
+
+
+      #hud { z-index: 4; }
+      #hud::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 520px; background: linear-gradient(rgba(4, 7, 15, .9) 0%, rgba(4, 7, 15, .82) 62%, rgba(4, 7, 15, 0) 100%); }
+      #hud-isi { position: absolute; top: 196px; left: 80px; right: 80px; }
+      #hud-baris { display: flex; align-items: baseline; gap: 22px; }
+      #hud-bulan { font-size: 118px; line-height: 1; color: var(--emas); letter-spacing: -2px; }
+      #hud-tahun { font-size: 52px; font-weight: 700; letter-spacing: 2px; }
+      #hud-garis { display: flex; gap: 10px; margin-top: 20px; }
+      #hud-garis i { display: block; flex: 1; height: 10px; border-radius: 5px; background: rgba(255, 255, 255, .2); overflow: hidden; }
+      #hud-garis b { display: block; width: 100%; height: 100%; background: var(--emas); transform-origin: 0 50%; }
+
+      .foto { z-index: 4; }
+      .kad { position: absolute; left: 70px; top: 400px; width: 940px; padding: 18px; background: #f6f3ec; box-shadow: 0 26px 60px rgba(0, 0, 0, .7); }
+      .gambar { position: relative; overflow: hidden; height: 560px; }
+      .gambar img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+      .tanda { position: absolute; left: 0; top: 0; padding: 12px 20px; font-size: 32px; color: #fff; background: #14161d; }
+      .kredit { z-index: 5; }
+      .kredit div { position: absolute; left: 40px; right: 40px; top: 1030px; text-align: center; font-size: 28px; font-weight: 700; color: #dbe3f2; text-shadow: 0 2px 10px #000; }
+      #henti { z-index: 5; }
+      #henti-kad { position: absolute; left: 70px; right: 70px; top: 690px; padding: 26px 36px 30px; background: rgba(4, 8, 18, .95); border: 3px solid var(--emas); border-radius: 22px; }
+      #henti-tajuk { font-size: 34px; font-weight: 700; letter-spacing: 1px; color: var(--emas); }
+      #henti-baris { display: flex; align-items: baseline; gap: 26px; margin-top: 6px; }
+      #jam { width: 310px; font-size: 210px; line-height: 1.05; letter-spacing: -6px; }
+      #jam-kata { font-size: 110px; }
+      #henti-garis { height: 16px; margin-top: 12px; border-radius: 8px; background: rgba(255, 255, 255, .2); overflow: hidden; }
+      #henti-isi { width: 100%; height: 100%; background: var(--emas); transform-origin: 0 50%; }
+      #henti-nota { margin-top: 18px; font-size: 30px; line-height: 1.35; font-weight: 700; color: #dbe3f2; }
+      #akaun { z-index: 4; }
+      #akaun-nama { position: absolute; left: 0; right: 0; top: 1400px; text-align: center; font-size: 30px; font-weight: 700; letter-spacing: 1px; color: #c3cde0; }
+
+      #kapsyen { z-index: 6; }
+      .ayat { position: absolute; left: 70px; right: 70px; top: 1206px; text-align: center; font-size: 66px; line-height: 1.12; text-transform: uppercase; text-shadow: 0 4px 22px rgba(0, 0, 0, .95); opacity: 0; }
+      .ayat span { display: inline-block; margin: 0 .16em; color: var(--malap); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="7.0" data-width="1080" data-height="1920" data-fps="30">
+      <video id="glob" class="clip" src="assets/glob-malam-glob.mp4" muted playsinline data-start="0" data-duration="7.0" data-track-index="0"></video>
+      <audio id="suara" src="assets/suara.wav" data-start="0.2" data-duration="6.4" data-track-index="9"></audio>
+      <div id="hud" class="clip lapis" data-start="0" data-duration="7.0" data-track-index="2">
+        <div id="hud-isi">
+          <div id="hud-baris"><div id="hud-bulan" class="tebal">DIS</div><div id="hud-tahun">2026</div></div>
+          <div id="hud-garis"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b id="hud-isi-10"></b></i><i><b id="hud-isi-11"></b></i><i><b id="hud-isi-12"></b></i></div>
+        </div>
+      </div>
+      <div id="kyiv" class="clip lapis foto" data-start="1.5" data-duration="1.65" data-track-index="4"><div class="kad" id="kyiv-kad"><div class="gambar" data-layout-allow-overflow>
+        <img id="kyiv-img" src="assets/kyiv.jpg" alt="Bomba memadam kebakaran kereta di Kyiv selepas serangan 2 Disember 2026" /><div class="tebal tanda" data-layout-allow-overlap>KYIV, 2 DISEMBER 2026</div></div></div></div>
+      <div id="kyiv-kr" class="clip lapis kredit" data-start="1.5" data-duration="1.65" data-track-index="5"><div id="kyiv-krt">Foto: Perkhidmatan Kecemasan Ukraine, CC BY 4.0</div></div>
+      <div id="henti" class="clip lapis" data-start="3.3" data-duration="3.7" data-track-index="6"><div id="henti-kad">
+        <div id="henti-tajuk">GENCATAN SENJATA TAHUN BARU</div>
+        <div id="henti-baris"><div id="jam" class="tebal">48</div><div id="jam-kata" class="tebal">JAM</div></div>
+        <div id="henti-garis"><div id="henti-isi"></div></div>
+        <div id="henti-nota">30 Dis, 11 malam hingga 1 Jan, 11 malam (waktu Kyiv)</div>
+      </div></div>
+      <div id="akaun" class="clip lapis" data-start="0" data-duration="7.0" data-track-index="7"><div id="akaun-nama">@penulis_berita_semasa</div></div>
+      <div id="kapsyen" class="clip lapis tebal" data-start="0" data-duration="7.0" data-track-index="10" data-track-kind="captions">
+        <div class="ayat" id="a1" data-m="0.2" data-h="1.06"><span data-t="0.25" data-w="emas">Disember,</span></div>
+        <div class="ayat" id="a2" data-m="1.08" data-h="3.16"><span data-t="1.12">perang</span><span data-t="1.42" data-w="emas">Ukraine</span><br /><span data-t="1.76">masih</span><span data-t="2.16">belum</span><span data-t="2.5" data-w="merah">tamat</span></div>
+        <div class="ayat" id="a3" data-m="3.18" data-h="4.5"><span data-t="3.26">Senjata</span><br /><span data-t="3.7" data-w="emas">berhenti,</span></div>
+        <div class="ayat" id="a4" data-m="4.52" data-h="7.0"><span data-t="4.58">tapi</span><span data-t="4.82">hanya</span><br /><span data-t="5.22" data-w="merah">48</span><span data-t="5.88" data-w="merah">jam</span></div>
+      </div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const warna = { emas: "#ffc53d", merah: "#ff6a5f" };
+      const bulan = { v: 0 }, elBulan = document.getElementById("hud-bulan"), senarai = ["SEP", "OKT", "NOV", "DIS"];
+      tl.fromTo(bulan, { v: 0 }, { v: 3, duration: 0.6, ease: "none", onUpdate: () => { elBulan.textContent = senarai[Math.round(bulan.v)]; } }, 0);
+      tl.fromTo("#hud-isi-10", { scaleX: 0 }, { scaleX: 1, duration: 0.2, ease: "none" }, 0.1);
+      tl.fromTo("#hud-isi-11", { scaleX: 0 }, { scaleX: 1, duration: 0.2, ease: "none" }, 0.3);
+      tl.fromTo("#hud-isi-12", { scaleX: 0 }, { scaleX: 1, duration: 6.4, ease: "none" }, 0.5);
+      tl.fromTo("#kyiv-kad", { opacity: 0, y: 240, rotation: 4 }, { opacity: 1, y: 0, rotation: -1, duration: 0.36, ease: "power3.out" }, 1.52);
+      tl.fromTo("#kyiv-img", { scale: 1 }, { scale: 1.08, duration: 1.65, ease: "none" }, 1.5);
+      tl.fromTo("#kyiv-krt", { opacity: 0 }, { opacity: 1, duration: 0.15 }, 1.60);
+      tl.to(["#kyiv-kad", "#kyiv-krt"], { opacity: 0, duration: 0.16 }, 2.97);
+
+      tl.fromTo("#henti-kad", { opacity: 0, y: 90 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 3.32);
+      const jam = { v: 0 }, elJam = document.getElementById("jam");
+      tl.fromTo(jam, { v: 0 }, { v: 48, duration: 1.75, ease: "power1.out", onUpdate: () => { elJam.textContent = Math.round(jam.v); } }, 3.45);
+      tl.fromTo("#henti-isi", { scaleX: 0 }, { scaleX: 1, duration: 1.75, ease: "power1.out" }, 3.45);
+      tl.to("#jam", { color: "#ffc53d", duration: 0.15 }, 5.2);
+      tl.fromTo("#henti-baris", { scale: 1 }, { scale: 1.06, duration: 0.14, yoyo: true, repeat: 1, transformOrigin: "0% 60%" }, 5.25);
+
+      // Kapsyen menyala ikut suara
+      document.querySelectorAll(".ayat").forEach((a) => {
+        const m = +a.dataset.m, h = +a.dataset.h;
+        tl.fromTo(a, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, m);
+        a.querySelectorAll("span").forEach((s) => {
+          tl.to(s, { color: warna[s.dataset.w] || "#ffffff", duration: 0.08 }, +s.dataset.t);
+          tl.fromTo(s, { scale: 1 }, { scale: 1.09, duration: 0.08, yoyo: true, repeat: 1, immediateRender: false }, +s.dataset.t);
+        });
+        if (h < 7.0) tl.set(a, { opacity: 0 }, h);
+      });
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

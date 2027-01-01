@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Goodbye 2026 - Babak 8: Amerika dan Cuba</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root { --malam: #04070f; --putih: #ffffff; --emas: #ffc53d; --merah: #ff4b40; --malap: #8d9bb5; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--malam); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; color: var(--putih); font-family: "Montserrat", sans-serif; }
+      #glob { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 0; }
+      .lapis { position: absolute; inset: 0; }
+      .tebal { font-family: "Archivo Black", sans-serif; }
+
+
+      #hud { z-index: 4; }
+      #hud::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 520px; background: linear-gradient(rgba(4, 7, 15, .9) 0%, rgba(4, 7, 15, .82) 62%, rgba(4, 7, 15, 0) 100%); }
+      #hud-isi { position: absolute; top: 196px; left: 80px; right: 80px; }
+      #hud-baris { display: flex; align-items: baseline; gap: 22px; }
+      #hud-bulan { font-size: 118px; line-height: 1; color: var(--emas); letter-spacing: -2px; }
+      #hud-tahun { font-size: 52px; font-weight: 700; letter-spacing: 2px; }
+      #hud-garis { display: flex; gap: 10px; margin-top: 20px; }
+      #hud-garis i { display: block; flex: 1; height: 10px; border-radius: 5px; background: rgba(255, 255, 255, .2); overflow: hidden; }
+      #hud-garis b { display: block; width: 100%; height: 100%; background: var(--emas); transform-origin: 0 50%; }
+
+      .foto { z-index: 4; }
+      .kad { position: absolute; left: 70px; top: 400px; width: 940px; padding: 18px; background: #f6f3ec; box-shadow: 0 26px 60px rgba(0, 0, 0, .7); }
+      .gambar { position: relative; overflow: hidden; height: 560px; }
+      .gambar img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+      .tanda { position: absolute; left: 0; top: 0; padding: 12px 20px; font-size: 32px; color: #fff; background: #14161d; }
+      .kredit { z-index: 5; }
+      .kredit div { position: absolute; left: 40px; right: 40px; top: 1030px; text-align: center; font-size: 28px; font-weight: 700; color: #dbe3f2; text-shadow: 0 2px 10px #000; }
+      .pinb { z-index: 3; }
+      .pinb div { position: absolute; padding: 8px 18px; border-radius: 10px; background: #fff; color: #14161d; font-size: 36px; }
+      #pilih { z-index: 4; }
+      .soal { position: absolute; top: 1012px; width: 455px; padding: 28px 0; text-align: center; font-size: 50px; border-radius: 20px; }
+      #runding { left: 70px; background: #ffc53d; color: #14161d; }
+      #perang { left: 555px; background: #b3201a; color: #fff; }
+      #akaun { z-index: 4; }
+      #akaun-nama { position: absolute; left: 0; right: 0; top: 1400px; text-align: center; font-size: 30px; font-weight: 700; letter-spacing: 1px; color: #c3cde0; }
+
+      #kapsyen { z-index: 6; }
+      .ayat { position: absolute; left: 70px; right: 70px; top: 1206px; text-align: center; font-size: 66px; line-height: 1.12; text-transform: uppercase; text-shadow: 0 4px 22px rgba(0, 0, 0, .95); opacity: 0; }
+      .ayat span { display: inline-block; margin: 0 .16em; color: var(--malap); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="7.2" data-width="1080" data-height="1920" data-fps="30">
+      <video id="glob" class="clip" src="assets/glob-malam-glob.mp4" muted playsinline data-start="0" data-duration="7.2" data-track-index="0"></video>
+      <audio id="suara" src="assets/suara.wav" data-start="0.2" data-duration="6.56" data-track-index="9"></audio>
+      <div id="hud" class="clip lapis" data-start="0" data-duration="7.2" data-track-index="2">
+        <div id="hud-isi">
+          <div id="hud-baris"><div id="hud-bulan" class="tebal">DIS</div><div id="hud-tahun">2026</div></div>
+          <div id="hud-garis"><i><b id="hud-isi-1"></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+        </div>
+      </div>
+      <div id="nh" class="clip lapis pinb" data-start="2.2" data-duration="0.95" data-track-index="3"><div id="nh-t" class="tebal" style="left:190px;top:800px">HAVANA</div></div>
+      <div id="dron" class="clip lapis foto" data-start="3.05" data-duration="1.9" data-track-index="4"><div class="kad" id="dron-kad"><div class="gambar" data-layout-allow-overflow>
+        <img id="dron-img" src="assets/dron.jpg" alt="Dron yang dikenal pasti tentera Amerika sebagai sasaran serangan di Havana" /><div class="tebal tanda" data-layout-allow-overlap>SASARAN, KATA TENTERA AS</div></div></div></div>
+      <div id="dron-kr" class="clip lapis kredit" data-start="3.05" data-duration="1.9" data-track-index="5"><div id="dron-krt">Foto: Komando Selatan AS / DVIDS, 28 Dis 2026</div></div>
+      <div id="pilih" class="clip lapis" data-start="4.9" data-duration="2.3" data-track-index="6"><div id="runding" class="soal tebal">RUNDING?</div><div id="perang" class="soal tebal">PERANG?</div></div>
+      <div id="akaun" class="clip lapis" data-start="0" data-duration="7.2" data-track-index="7"><div id="akaun-nama">@penulis_berita_semasa</div></div>
+      <div id="kapsyen" class="clip lapis tebal" data-start="0" data-duration="7.2" data-track-index="10" data-track-kind="captions">
+        <div class="ayat" id="a1" data-m="0.2" data-h="1.58"><span data-t="0.25" data-w="emas">28</span><span data-t="0.58" data-w="emas">Disember,</span></div>
+        <div class="ayat" id="a2" data-m="1.6" data-h="3.72"><span data-t="1.7">Amerika</span><span data-t="2.16" data-w="merah">serang</span><br /><span data-t="2.72" data-w="merah">Havana</span></div>
+        <div class="ayat" id="a3" data-m="3.74" data-h="5.02"><span data-t="3.86" data-w="emas">2027,</span></div>
+        <div class="ayat" id="a4" data-m="5.04" data-h="7.2"><span data-t="5.14" data-w="emas">berunding</span><br /><span data-t="5.92">atau</span><span data-t="6.1" data-w="merah">perang?</span></div>
+      </div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const warna = { emas: "#ffc53d", merah: "#ff6a5f" };
+      // Kaunter bertukar daripada DIS 2026 kepada 2027 semasa suara sebut "2027"
+      const th = { v: 0 }, elB = document.getElementById("hud-bulan"), elT = document.getElementById("hud-tahun");
+      tl.fromTo(th, { v: 0 }, { v: 1, duration: 0.2, ease: "none", onUpdate: () => { const k = th.v > 0.5; elB.textContent = k ? "2027" : "DIS"; elT.textContent = k ? "" : "2026"; } }, 3.8);
+      tl.fromTo("#hud-baris", { scale: 1 }, { scale: 1.12, duration: 0.15, yoyo: true, repeat: 1, transformOrigin: "0% 60%" }, 3.88);
+      tl.to("#hud-garis b", { scaleX: 0, duration: 0.3, ease: "power2.in" }, 3.7);
+
+      tl.fromTo("#nh-t", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.25, ease: "power3.out" }, 2.25);
+      tl.fromTo("#dron-kad", { opacity: 0, y: 240, rotation: 4 }, { opacity: 1, y: 0, rotation: -1, duration: 0.36, ease: "power3.out" }, 3.07);
+      tl.fromTo("#dron-img", { scale: 1 }, { scale: 1.08, duration: 1.9, ease: "none" }, 3.05);
+      tl.fromTo("#dron-krt", { opacity: 0 }, { opacity: 1, duration: 0.15 }, 3.15);
+      tl.to(["#dron-kad", "#dron-krt"], { opacity: 0, duration: 0.16 }, 4.77);
+
+      tl.fromTo("#runding", { opacity: 0, x: -200 }, { opacity: 1, x: 0, duration: 0.3, ease: "back.out(1.4)" }, 5.08);
+      tl.fromTo("#perang", { opacity: 0, x: 200 }, { opacity: 1, x: 0, duration: 0.3, ease: "back.out(1.4)" }, 5.98);
+      tl.fromTo("#perang", { scale: 1 }, { scale: 1.07, duration: 0.16, yoyo: true, repeat: 3, immediateRender: false }, 6.35);
+
+      // Kapsyen menyala ikut suara
+      document.querySelectorAll(".ayat").forEach((a) => {
+        const m = +a.dataset.m, h = +a.dataset.h;
+        tl.fromTo(a, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, m);
+        a.querySelectorAll("span").forEach((s) => {
+          tl.to(s, { color: warna[s.dataset.w] || "#ffffff", duration: 0.08 }, +s.dataset.t);
+          tl.fromTo(s, { scale: 1 }, { scale: 1.09, duration: 0.08, yoyo: true, repeat: 1, immediateRender: false }, +s.dataset.t);
+        });
+        if (h < 7.2) tl.set(a, { opacity: 0 }, h);
+      });
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

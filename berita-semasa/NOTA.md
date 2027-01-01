@@ -7,7 +7,9 @@ Untuk TikTok **@penulis_berita_semasa**. Tiada kaitan dengan Karisma: jangan gun
 - Gambar sebenar berlesen bebas dengan kredit. Tiada gambar AI bagi peristiwa sebenar, tiada tiruan kad agensi berita.
 - Fakta dicari sendiri dan disemak semula sebelum video akhir (Cuba, Iran dan Ukraine masih bergerak).
 
-## Skrip (±80 saat)
+## Skrip (88.3 saat)
+Video penuh: `hasil/goodbye-2026-welcome-2027-penuh.mp4`. Kapsyen TikTok dengan kredit: `KAPSYEN-TIKTOK.md`.
+
 | Babak | Suara |
 |---|---|
 | 1 Pembukaan (siap) | 2026. Tahun dunia tak sempat tarik nafas. |
@@ -17,17 +19,19 @@ Untuk TikTok **@penulis_berita_semasa**. Tiada kaitan dengan Karisma: jangan gun
 | 4 JUL (siap) | Julai, Sepanyol juara Piala Dunia. Argentina tewas 1-0. |
 | 5 OGOS (siap) | Ogos, glasier runtuh di Nepal. Lebih 5,000 terkorban. Di Pakistan, banjir ragut lebih 180 nyawa. |
 | 6 SEP (siap) | September, jerebu. Bacaan di Serian melebihi 500. |
-| 7 DIS | Disember, perang Ukraine masih belum tamat. Senjata berhenti, tapi hanya 48 jam. |
-| 8 AS-Cuba (ringkas) | 28 Disember, Amerika serang Havana. 2027, berunding atau perang? |
-| 9 Teknologi | Teknologi pula? Robot manusia dijangka mula bekerja di kilang. Teksi tanpa pemandu masuk lebih banyak bandar. Dan NASA rancang hantar empat lagi angkasawan ke orbit. (label: Jangkaan 2027) |
-| 10 Malaysia | Dan Malaysia pula... bagaimana agaknya keadaan kita pada 2027? |
-| 11 Penutup | Goodbye 2026. Welcome 2027. (teks: Tulis harapan anda di komen) |
+| 7 DIS (siap) | Disember, perang Ukraine masih belum tamat. Senjata berhenti, tapi hanya 48 jam. |
+| 8 AS-Cuba (ringkas) (siap) | 28 Disember, Amerika serang Havana. 2027, berunding atau perang? |
+| 9 Teknologi (siap) | Teknologi pula? Robot manusia dijangka mula bekerja di kilang. Teksi tanpa pemandu masuk lebih banyak bandar. Dan NASA rancang hantar empat lagi angkasawan ke orbit. (label: Jangkaan 2027) |
+| 10 Malaysia (siap) | Dan Malaysia pula... bagaimana agaknya keadaan kita pada 2027? |
+| 11 Penutup (siap) | Goodbye 2026. Welcome 2027. (teks: Tulis harapan anda di komen) |
 
 ## Cara bina
 1. `bash alat/sedia-data.sh` (data peta, ±230 MB, tidak di-commit).
 2. `python3 alat/glob.py babak/<nama>/glob.json x --frame 0,2,5 uji.png` untuk uji, kemudian
    `python3 alat/glob.py babak/<nama>/glob.json babak/<nama>/assets/glob-malam-glob.mp4`.
 3. `bash alat/siap.sh babak/<nama> hasil/<nama>.mp4 <10 masa>`: semak, render, mampat dan buat lembaran 10 bingkai untuk dilihat.
+
+4. `bash alat/gabung.sh hasil/goodbye-2026-welcome-2027-penuh.mp4`: gabung semua babak daripada `babak/*/renders/v.mp4` (tidak di-commit; jalankan langkah 2 dan 3 dahulu dalam sesi baru).
 
 `glob.json`: `kamera` (t, lon, lat, r = jejari piksel, cy = pusat menegak), `negara` (kod ISO angka, warna, kunci terang), `pin`.
 Pilihan: `garis` (lengkung serangan bercahaya), `letupan` (gelang di lokasi), `palang` (garisan sekatan), `api` (titik api berkelip) dan `asap` (asap hanyut, contoh: `babak/06-september-jerebu/glob.json`). Contoh: `babak/02-februari-iran/glob.json`.
@@ -59,3 +63,10 @@ arahan `[serious, confident news narration, brisk pace]`. Masa setiap perkataan 
 - Ayat Pakistan kekal "lebih 180" (keputusan pemilik; jumlah akhir musim 199).
 - Imej September: [NASA Earth Observatory, 1 September 2026](https://science.nasa.gov/missions/aqua/peatland-fires-darken-skies-in-indonesia), dipotong.
 - Fakta September: IPU Serian 521 pada 2 petang, 4 September; darurat diisytiharkan hari yang sama ([NST](https://nst.com.my/news/nation/2026/09/1525711/updated-king-consents-emergency-declaration-serian-watch)), punca kebakaran di Indonesia ([Reuters](https://yahoo.com/news/world/articles/malaysias-sarawak-declares-emergency-serian-080130767.html)). Titik api pada glob ialah ilustrasi, bukan koordinat sebenar.
+- Sempadan: Crimea dilukis sebagai sebahagian Ukraine (sempadan yang diiktiraf PBB); data Natural Earth asal meletakkannya di Rusia.
+- Foto Disember: [Kyiv, 2 Dis 2026](https://commons.wikimedia.org/wiki/File:Destructions_in_Kyiv_after_Russian_attack,_2026-12-02_(31).jpg), dsns.gov.ua, CC BY 4.0 (kredit wajib), dipotong.
+- Fakta Ukraine: gencatan 48 jam, 11 malam 30 Dis hingga 11 malam 1 Jan waktu Kyiv ([BBC](https://www.bbc.com/news/articles/ckz66dxqwvqyo), [DW](https://www.dw.com/en/ukraine-war-new-year-ceasefire-begins/live-80321708)). Disemak 1 Jan 2027.
+- Foto dron Cuba: [DVIDS 10178650](https://www.dvidshub.net/image/10178650/cuba-strike), domain awam; kapsyen asal: dron yang disasarkan tentera AS pada 28 Dis 2026. Tulis "kata tentera AS" kerana sumbernya satu pihak.
+- Fakta Cuba: [Reuters](https://www.reuters.com/world/us/trumps-cuba-strikes-open-new-chapter-with-no-clear-endgame-2026-12-31/). Garisan dari Florida ialah ilustrasi, bukan laluan serangan sebenar.
+- Foto teknologi: [Atlas](https://commons.wikimedia.org/wiki/File:Boston_Dynamics_Atlas_(1).jpg) Damian B Oh, CC BY-SA 4.0; [Waymo](https://commons.wikimedia.org/wiki/File:Waymo_Ojai_robotaxi_on_Mission_Street_San_Francisco_2026_dllu.jpg) Daniel Lu, CC BY-SA 4.0; [kru Artemis III](https://commons.wikimedia.org/wiki/File:Artemis_III_Crew_Visit_to_KSC_(KSC-20261117-PH-KLS01_0010).jpg) NASA, domain awam. Semua dipotong.
+- Jangkaan 2027: robot ([Morgan Stanley](https://finance.yahoo.com/technology/ai/articles/morgan-stanley-sees-humanoid-deployments-003141846.html)), teksi ([Longbridge](https://longbridge.com/en/news/309698041)), Artemis III ke orbit rendah Bumi, bukan mendarat di Bulan ([NASA](https://www.nasa.gov/mission/artemis-iii/)).

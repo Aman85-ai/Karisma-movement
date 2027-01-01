@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Goodbye 2026 - Babak 11: Penutup</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root { --malam: #04070f; --putih: #ffffff; --emas: #ffc53d; --merah: #ff4b40; --malap: #8d9bb5; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--malam); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; color: var(--putih); font-family: "Montserrat", sans-serif; }
+      #glob { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 0; }
+      .lapis { position: absolute; inset: 0; }
+      .tebal { font-family: "Archivo Black", sans-serif; }
+
+
+      #hud { z-index: 4; }
+      #hud::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 520px; background: linear-gradient(rgba(4, 7, 15, .9) 0%, rgba(4, 7, 15, .82) 62%, rgba(4, 7, 15, 0) 100%); }
+      #hud-isi { position: absolute; top: 196px; left: 80px; right: 80px; }
+      #hud-baris { display: flex; align-items: baseline; gap: 22px; }
+      #hud-bulan { font-size: 118px; line-height: 1; color: var(--emas); letter-spacing: -2px; }
+      #hud-tahun { font-size: 52px; font-weight: 700; letter-spacing: 2px; }
+      #hud-garis { display: flex; gap: 10px; margin-top: 20px; }
+      #hud-garis i { display: block; flex: 1; height: 10px; border-radius: 5px; background: rgba(255, 255, 255, .2); overflow: hidden; }
+      #hud-garis b { display: block; width: 100%; height: 100%; background: var(--emas); transform-origin: 0 50%; }
+
+      .foto { z-index: 4; }
+      .kad { position: absolute; left: 70px; top: 400px; width: 940px; padding: 18px; background: #f6f3ec; box-shadow: 0 26px 60px rgba(0, 0, 0, .7); }
+      .gambar { position: relative; overflow: hidden; height: 560px; }
+      .gambar img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+      .tanda { position: absolute; left: 0; top: 0; padding: 12px 20px; font-size: 32px; color: #fff; background: #14161d; }
+      .kredit { z-index: 5; }
+      .kredit div { position: absolute; left: 40px; right: 40px; top: 1030px; text-align: center; font-size: 28px; font-weight: 700; color: #dbe3f2; text-shadow: 0 2px 10px #000; }
+      #bunga { z-index: 2; }
+      #bunga canvas { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+      .tengah { z-index: 5; text-align: center; }
+      .kira { position: absolute; left: 0; right: 0; top: 560px; font-size: 520px; line-height: 1; color: var(--emas); text-shadow: 0 16px 60px rgba(0, 0, 0, .8); opacity: 0; }
+      .kata { position: absolute; left: 0; right: 0; top: 470px; font-size: 116px; line-height: 1.1; letter-spacing: 2px; text-shadow: 0 8px 34px #000; }
+      #pecah { position: absolute; left: 90px; top: 620px; width: 900px; height: 340px; }
+      .serpih { position: absolute; inset: 0; font-size: 320px; line-height: 340px; letter-spacing: -12px; color: #fff; }
+      #baru { position: absolute; left: 0; right: 0; top: 620px; font-size: 340px; line-height: 340px; letter-spacing: -12px; color: var(--emas); text-shadow: 0 14px 60px rgba(255, 160, 20, .55), 0 10px 40px #000; }
+      #ajak-teks { position: absolute; left: 70px; right: 70px; top: 1090px; padding: 30px 20px; border-radius: 24px; background: #fff; color: #14161d; font-size: 54px; line-height: 1.2; }
+      #jari { position: absolute; left: 0; right: 0; top: 1262px; font-size: 100px; line-height: 1.1; }
+      #akaun { z-index: 4; }
+      #akaun-nama { position: absolute; left: 0; right: 0; top: 1400px; text-align: center; font-size: 30px; font-weight: 700; letter-spacing: 1px; color: #c3cde0; }
+
+      #kapsyen { z-index: 6; }
+      .ayat { position: absolute; left: 70px; right: 70px; top: 1206px; text-align: center; font-size: 66px; line-height: 1.12; text-transform: uppercase; text-shadow: 0 4px 22px rgba(0, 0, 0, .95); opacity: 0; }
+      .ayat span { display: inline-block; margin: 0 .16em; color: var(--malap); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="8.0" data-width="1080" data-height="1920" data-fps="30">
+      <video id="glob" class="clip" src="assets/glob-malam-glob.mp4" muted playsinline data-start="0" data-duration="8.0" data-track-index="0"></video>
+      <audio id="suara" src="assets/suara.wav" data-start="1.35" data-duration="4.32" data-track-index="9"></audio>
+      <div id="bunga" class="clip lapis" data-start="3.6" data-duration="4.4" data-track-index="1"><canvas id="kanvas" width="1080" height="1920"></canvas></div>
+      <div id="kira" class="clip lapis tengah tebal" data-start="0" data-duration="1.38" data-track-index="3"><div class="kira" id="k3" data-layout-ignore>3</div><div class="kira" id="k2" data-layout-ignore>2</div><div class="kira" id="k1" data-layout-ignore>1</div></div>
+      <div id="lama" class="clip lapis tengah" data-start="1.38" data-duration="2.5" data-track-index="4"><div class="kata tebal" id="goodbye">GOODBYE</div><div id="pecah"><div class="serpih tebal" style="clip-path:polygon(0% 0%,18% 0%,9% 55%)" data-layout-ignore>2026</div><div class="serpih tebal" style="clip-path:polygon(18% 0%,38% 0%,30% 48%,9% 55%)" aria-hidden="true" data-layout-ignore>2026</div><div class="serpih tebal" style="clip-path:polygon(38% 0%,60% 0%,54% 60%,30% 48%)" aria-hidden="true" data-layout-ignore>2026</div><div class="serpih tebal" style="clip-path:polygon(60% 0%,80% 0%,74% 44%,54% 60%)" aria-hidden="true" data-layout-ignore>2026</div><div class="serpih tebal" style="clip-path:polygon(80% 0%,100% 0%,100% 50%,74% 44%)" aria-hidden="true" data-layout-ignore>2026</div><div class="serpih tebal" style="clip-path:polygon(0% 0%,9% 55%,0% 100%)" aria-hidden="true" data-layout-ignore>2026</div><div class="serpih tebal" style="clip-path:polygon(9% 55%,30% 48%,24% 100%,0% 100%)" aria-hidden="true" data-layout-ignore>2026</div><div class="serpih tebal" style="clip-path:polygon(30% 48%,54% 60%,50% 100%,24% 100%)" aria-hidden="true" data-layout-ignore>2026</div><div class="serpih tebal" style="clip-path:polygon(54% 60%,74% 44%,78% 100%,50% 100%)" aria-hidden="true" data-layout-ignore>2026</div><div class="serpih tebal" style="clip-path:polygon(74% 44%,100% 50%,100% 100%,78% 100%)" aria-hidden="true" data-layout-ignore>2026</div></div></div>
+      <div id="datang" class="clip lapis tengah tebal" data-start="3.45" data-duration="4.55" data-track-index="5"><div class="kata" id="welcome">WELCOME</div><div id="baru">2027</div></div>
+      <div id="ajak" class="clip lapis tengah tebal" data-start="5.2" data-duration="2.8" data-track-index="6"><div id="ajak-teks">Tulis harapan anda di komen</div><div id="jari" data-layout-ignore>👇</div></div>
+      <div id="akaun" class="clip lapis" data-start="0" data-duration="8.0" data-track-index="7"><div id="akaun-nama">@penulis_berita_semasa</div></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const warna = { emas: "#ffc53d", merah: "#ff6a5f" };
+      // Kiraan 3-2-1
+      ["#k3", "#k2", "#k1"].forEach((k, i) => {
+        tl.fromTo(k, { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.16, ease: "power3.out" }, i * 0.45);
+        tl.to(k, { opacity: 0, scale: 0.7, duration: 0.1 }, i * 0.45 + 0.34);
+      });
+      tl.fromTo("#goodbye", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, 1.4);
+      tl.fromTo("#pecah", { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power4.out" }, 1.85);
+      tl.to("#goodbye", { opacity: 0, y: -60, duration: 0.25 }, 3.1);
+      // 2026 pecah: setiap serpihan bergerak keluar dari pusat dan jatuh
+      document.querySelectorAll(".serpih").forEach((e, i) => {
+        const x = [-420, -230, -20, 210, 430][i % 5], atas = i < 5;
+        tl.to(e, { x: x, rotation: (i % 2 ? 1 : -1) * (30 + i * 9), duration: 0.8, ease: "power1.out" }, 3.08);
+        tl.to(e, { y: (atas ? -260 : 420) + i * 14, duration: 0.8, ease: atas ? "power2.out" : "power2.in" }, 3.08);
+        tl.to(e, { opacity: 0, duration: 0.3 }, 3.5);
+      });
+      tl.fromTo("#welcome", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, 3.5);
+      tl.fromTo("#baru", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.7)" }, 3.95);
+      tl.to("#baru", { scale: 1.05, duration: 1.6, yoyo: true, repeat: 1, ease: "sine.inOut" }, 4.6);
+      tl.fromTo("#ajak-teks", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.4)" }, 5.25);
+      tl.fromTo("#jari", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 5.5);
+      tl.fromTo("#jari", { y: 0 }, { y: 24, duration: 0.3, yoyo: true, repeat: 7, ease: "sine.inOut" }, 5.5);
+
+      // Bunga api: kedudukan setiap percikan dikira terus daripada masa, jadi setiap render sama
+      const cx = document.getElementById("kanvas").getContext("2d");
+      const letus = [[3.95, 240, 400, 40], [4.1, 850, 330, 205], [4.5, 540, 250, 320], [4.9, 180, 760, 190], [5.15, 900, 720, 45], [5.6, 320, 300, 10], [5.95, 780, 420, 280], [6.35, 540, 300, 45], [6.75, 200, 480, 205], [7.05, 880, 340, 340]];
+      const rawak = (n) => { const s = Math.sin(n * 127.1) * 43758.5453; return s - Math.floor(s); };
+      const lukis = (t) => {
+        cx.clearRect(0, 0, 1080, 1920); cx.globalCompositeOperation = "lighter"; cx.lineCap = "round";
+        letus.forEach(([m, x, y, h], j) => {
+          const u = t - m; if (u <= 0 || u > 1.5) return;
+          for (let i = 0; i < 90; i++) {
+            const a = (i / 90) * Math.PI * 2 + rawak(i + j * 91) * 0.1, v = 130 + 260 * Math.sqrt(rawak(i * 3 + j * 17));
+            const di = (q) => { const r = v * (1 - Math.exp(-3.2 * q)); return [x + Math.cos(a) * r, y + Math.sin(a) * r + 95 * q * q]; };
+            const p = di(Math.max(0, u - 0.09)), q = di(u), k = Math.max(0, 1 - u / 1.5) * (u > 0.8 ? 0.55 + 0.45 * Math.sin(u * 50 + i) : 1);
+            cx.strokeStyle = `hsla(${h + rawak(i) * 24}, 100%, ${u < 0.15 ? 88 : 64}%, ${k})`; cx.lineWidth = 5.5 - 2.5 * u;
+            cx.beginPath(); cx.moveTo(p[0], p[1]); cx.lineTo(q[0], q[1]); cx.stroke();
+          }
+        });
+      };
+      const masa = { t: 3.6 };
+      tl.fromTo(masa, { t: 3.6 }, { t: 8, duration: 4.4, ease: "none", onUpdate: () => lukis(masa.t) }, 3.6);
+
+      // Kapsyen menyala ikut suara
+      document.querySelectorAll(".ayat").forEach((a) => {
+        const m = +a.dataset.m, h = +a.dataset.h;
+        tl.fromTo(a, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, m);
+        a.querySelectorAll("span").forEach((s) => {
+          tl.to(s, { color: warna[s.dataset.w] || "#ffffff", duration: 0.08 }, +s.dataset.t);
+          tl.fromTo(s, { scale: 1 }, { scale: 1.09, duration: 0.08, yoyo: true, repeat: 1, immediateRender: false }, +s.dataset.t);
+        });
+        if (h < 8.0) tl.set(a, { opacity: 0 }, h);
+      });
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

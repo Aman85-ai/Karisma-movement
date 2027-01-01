@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Goodbye 2026 - Babak 9: Teknologi 2027</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root { --malam: #04070f; --putih: #ffffff; --emas: #ffc53d; --merah: #ff4b40; --malap: #8d9bb5; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--malam); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; color: var(--putih); font-family: "Montserrat", sans-serif; }
+      #glob { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 0; }
+      .lapis { position: absolute; inset: 0; }
+      .tebal { font-family: "Archivo Black", sans-serif; }
+
+
+      #hud { z-index: 4; }
+      #hud::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 520px; background: linear-gradient(rgba(4, 7, 15, .9) 0%, rgba(4, 7, 15, .82) 62%, rgba(4, 7, 15, 0) 100%); }
+      #hud-isi { position: absolute; top: 196px; left: 80px; right: 80px; }
+      #hud-baris { display: flex; align-items: baseline; gap: 22px; }
+      #hud-bulan { font-size: 118px; line-height: 1; color: var(--emas); letter-spacing: -2px; }
+      #hud-tahun { font-size: 52px; font-weight: 700; letter-spacing: 2px; }
+      #hud-garis { display: flex; gap: 10px; margin-top: 20px; }
+      #hud-garis i { display: block; flex: 1; height: 10px; border-radius: 5px; background: rgba(255, 255, 255, .2); overflow: hidden; }
+      #hud-garis b { display: block; width: 100%; height: 100%; background: var(--emas); transform-origin: 0 50%; }
+
+      .foto { z-index: 4; }
+      .kad { position: absolute; left: 70px; top: 400px; width: 940px; padding: 18px; background: #f6f3ec; box-shadow: 0 26px 60px rgba(0, 0, 0, .7); }
+      .gambar { position: relative; overflow: hidden; height: 560px; }
+      .gambar img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+      .tanda { position: absolute; left: 0; top: 0; padding: 12px 20px; font-size: 32px; color: #fff; background: #14161d; }
+      .kredit { z-index: 5; }
+      .kredit div { position: absolute; left: 40px; right: 40px; top: 1030px; text-align: center; font-size: 28px; font-weight: 700; color: #dbe3f2; text-shadow: 0 2px 10px #000; }
+      #hud-tahun { color: #7cc4ff; }
+      .gambar { box-shadow: 0 0 0 4px #2f9bff; }
+      #akaun { z-index: 4; }
+      #akaun-nama { position: absolute; left: 0; right: 0; top: 1400px; text-align: center; font-size: 30px; font-weight: 700; letter-spacing: 1px; color: #c3cde0; }
+
+      #kapsyen { z-index: 6; }
+      .ayat { position: absolute; left: 70px; right: 70px; top: 1206px; text-align: center; font-size: 66px; line-height: 1.12; text-transform: uppercase; text-shadow: 0 4px 22px rgba(0, 0, 0, .95); opacity: 0; }
+      .ayat span { display: inline-block; margin: 0 .16em; color: var(--malap); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="11.5" data-width="1080" data-height="1920" data-fps="30">
+      <video id="glob" class="clip" src="assets/glob-malam-glob.mp4" muted playsinline data-start="0" data-duration="11.5" data-track-index="0"></video>
+      <audio id="suara" src="assets/suara.wav" data-start="0.2" data-duration="10.88" data-track-index="9"></audio>
+      <div id="hud" class="clip lapis" data-start="0" data-duration="11.5" data-track-index="2">
+        <div id="hud-isi">
+          <div id="hud-baris"><div id="hud-bulan" class="tebal">2027</div><div id="hud-tahun">JANGKAAN</div></div>
+          <div id="hud-garis"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+      <div id="robot" class="clip lapis foto" data-start="1.45" data-duration="3.13" data-track-index="4"><div class="kad" id="robot-kad"><div class="gambar" data-layout-allow-overflow>
+        <img id="robot-img" src="assets/robot.jpg" alt="Robot Atlas buatan Boston Dynamics dipamerkan pada Julai 2026" /><div class="tebal tanda" data-layout-allow-overlap>ROBOT MANUSIA</div></div></div></div>
+      <div id="robot-kr" class="clip lapis kredit" data-start="1.45" data-duration="3.13" data-track-index="5"><div id="robot-krt">Atlas, Boston Dynamics. Foto: Damian B Oh, CC BY-SA 4.0</div></div>
+      <div id="teksi" class="clip lapis foto" data-start="4.6" data-duration="3.02" data-track-index="4"><div class="kad" id="teksi-kad"><div class="gambar" data-layout-allow-overflow>
+        <img id="teksi-img" src="assets/teksi.jpg" alt="Teksi tanpa pemandu Waymo di San Francisco, Julai 2026" /><div class="tebal tanda" data-layout-allow-overlap>TEKSI TANPA PEMANDU</div></div></div></div>
+      <div id="teksi-kr" class="clip lapis kredit" data-start="4.6" data-duration="3.02" data-track-index="5"><div id="teksi-krt">Waymo, San Francisco. Foto: Daniel Lu, CC BY-SA 4.0</div></div>
+      <div id="kru" class="clip lapis foto" data-start="7.64" data-duration="3.86" data-track-index="4"><div class="kad" id="kru-kad"><div class="gambar" data-layout-allow-overflow>
+        <img id="kru-img" src="assets/kru.jpg" alt="Empat angkasawan misi Artemis III melawat Pusat Angkasa Kennedy, November 2026" /><div class="tebal tanda" data-layout-allow-overlap>KRU ARTEMIS III</div></div></div></div>
+      <div id="kru-kr" class="clip lapis kredit" data-start="7.64" data-duration="3.86" data-track-index="5"><div id="kru-krt">Foto: NASA / Kim Shiflett</div></div>
+      <div id="akaun" class="clip lapis" data-start="0" data-duration="11.5" data-track-index="7"><div id="akaun-nama">@penulis_berita_semasa</div></div>
+      <div id="kapsyen" class="clip lapis tebal" data-start="0" data-duration="11.5" data-track-index="10" data-track-kind="captions">
+        <div class="ayat" id="a1" data-m="0.2" data-h="1.48"><span data-t="0.25" data-w="emas">Teknologi</span><br /><span data-t="0.94">pula?</span></div>
+        <div class="ayat" id="a2" data-m="1.5" data-h="2.96"><span data-t="1.56" data-w="emas">Robot</span><span data-t="1.94" data-w="emas">manusia</span><br /><span data-t="2.5">dijangka</span></div>
+        <div class="ayat" id="a3" data-m="2.98" data-h="4.6"><span data-t="3.0">mula</span><span data-t="3.28">bekerja</span><br /><span data-t="3.76">di</span><span data-t="3.9" data-w="emas">kilang</span></div>
+        <div class="ayat" id="a4" data-m="4.62" data-h="5.78"><span data-t="4.68" data-w="emas">Teksi</span><br /><span data-t="5.04" data-w="emas">tanpa</span><span data-t="5.34" data-w="emas">pemandu</span></div>
+        <div class="ayat" id="a5" data-m="5.8" data-h="7.62"><span data-t="5.84">masuk</span><span data-t="6.14">lebih</span><br /><span data-t="6.54">banyak</span><span data-t="6.9" data-w="emas">bandar</span></div>
+        <div class="ayat" id="a6" data-m="7.64" data-h="9.14"><span data-t="7.68">Dan</span><span data-t="7.92" data-w="emas">NASA</span><br /><span data-t="8.32">rancang</span><span data-t="8.86">hantar</span></div>
+        <div class="ayat" id="a7" data-m="9.16" data-h="10.32"><span data-t="9.2" data-w="emas">empat</span><span data-t="9.58">lagi</span><br /><span data-t="9.76" data-w="emas">angkasawan</span></div>
+        <div class="ayat" id="a8" data-m="10.34" data-h="11.5"><span data-t="10.38">ke</span><span data-t="10.52" data-w="emas">orbit</span></div>
+      </div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const warna = { emas: "#ffc53d", merah: "#ff6a5f" };
+      tl.fromTo("#hud-tahun", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 0.3);
+      tl.fromTo("#robot-kad", { opacity: 0, y: 240, rotation: 4 }, { opacity: 1, y: 0, rotation: -1, duration: 0.36, ease: "power3.out" }, 1.47);
+      tl.fromTo("#robot-img", { scale: 1 }, { scale: 1.08, duration: 3.13, ease: "none" }, 1.45);
+      tl.fromTo("#robot-krt", { opacity: 0 }, { opacity: 1, duration: 0.15 }, 1.55);
+      tl.to(["#robot-kad", "#robot-krt"], { opacity: 0, duration: 0.16 }, 4.40);
+      tl.fromTo("#teksi-kad", { opacity: 0, y: 240, rotation: 6 }, { opacity: 1, y: 0, rotation: 1, duration: 0.36, ease: "power3.out" }, 4.62);
+      tl.fromTo("#teksi-img", { scale: 1 }, { scale: 1.08, duration: 3.02, ease: "none" }, 4.6);
+      tl.fromTo("#teksi-krt", { opacity: 0 }, { opacity: 1, duration: 0.15 }, 4.70);
+      tl.to(["#teksi-kad", "#teksi-krt"], { opacity: 0, duration: 0.16 }, 7.44);
+      tl.fromTo("#kru-kad", { opacity: 0, y: 240, rotation: 4 }, { opacity: 1, y: 0, rotation: -1, duration: 0.36, ease: "power3.out" }, 7.66);
+      tl.fromTo("#kru-img", { scale: 1 }, { scale: 1.08, duration: 3.86, ease: "none" }, 7.64);
+      tl.fromTo("#kru-krt", { opacity: 0 }, { opacity: 1, duration: 0.15 }, 7.74);
+
+      // Kapsyen menyala ikut suara
+      document.querySelectorAll(".ayat").forEach((a) => {
+        const m = +a.dataset.m, h = +a.dataset.h;
+        tl.fromTo(a, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, m);
+        a.querySelectorAll("span").forEach((s) => {
+          tl.to(s, { color: warna[s.dataset.w] || "#ffffff", duration: 0.08 }, +s.dataset.t);
+          tl.fromTo(s, { scale: 1 }, { scale: 1.09, duration: 0.08, yoyo: true, repeat: 1, immediateRender: false }, +s.dataset.t);
+        });
+        if (h < 11.5) tl.set(a, { opacity: 0 }, h);
+      });
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

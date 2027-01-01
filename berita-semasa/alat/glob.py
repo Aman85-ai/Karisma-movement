@@ -71,6 +71,9 @@ def init(cfg):
     G['night'] = cv2.imread(f'{D}/earth-night.jpg')
     if 'bulan' in cfg: G['bulan'] = cv2.imread(f'{D}/bulan-lroc-4k.jpg')
     c, arcs = topo(f'{D}/countries-10m.json', 'countries')
+    # Natural Earth meletakkan Crimea dalam Rusia; ikut sempadan yang diiktiraf PBB (Ukraine)
+    krim = [q for q in c['643'] if 32 < q[0][:, 0].mean() < 37 and 44 < q[0][:, 1].mean() < 46.5]
+    c['804'] = c['804'] + krim; c['643'] = [q for q in c['643'] if not any(q is k for k in krim)]
     G['neg'] = {n['id']: [[xyz(r) for r in p] for p in c[n['id']]] for n in cfg['negara']}
     c5, arcs5 = topo(f'{D}/countries-50m.json', 'countries')
     G['arcs'] = [xyz(a) for a in arcs if len(a) > 1]
