@@ -12,7 +12,7 @@ Untuk TikTok **@penulis_berita_semasa**. Tiada kaitan dengan Karisma: jangan gun
 |---|---|
 | 1 Pembukaan (siap) | 2026. Tahun dunia tak sempat tarik nafas. |
 | 1 JAN (siap) | Baru tiga hari tahun baru, tentera Amerika tangkap Presiden Venezuela, Maduro. |
-| 2 FEB | Februari, Amerika dan Israel serang Iran. Khamenei terbunuh. Selat Hormuz ditutup, harga minyak melambung. (angka $118) |
+| 2 FEB (siap) | Februari, Amerika dan Israel serang Iran. Khamenei terbunuh. Selat Hormuz ditutup, harga minyak melambung. (angka $118) |
 | 3 APR | April, empat manusia terbang mengelilingi Bulan. Kali pertama sejak 1972. |
 | 4 JUL | Julai, Sepanyol juara Piala Dunia. Argentina tewas 1-0. |
 | 5 OGOS | Ogos, glasier runtuh di Nepal. Lebih 5,000 terkorban. Di Pakistan, banjir ragut lebih 180 nyawa. |
@@ -30,6 +30,7 @@ Untuk TikTok **@penulis_berita_semasa**. Tiada kaitan dengan Karisma: jangan gun
 3. Dalam folder babak: `hyperframes check --json`, kemudian `hyperframes render -o renders/x.mp4`.
 
 `glob.json`: `kamera` (t, lon, lat, r = jejari piksel, cy = pusat menegak), `negara` (kod ISO angka, warna, kunci terang), `pin`.
+Pilihan: `garis` (lengkung serangan bercahaya), `letupan` (gelang di lokasi), `palang` (garisan sekatan). Contoh: `babak/02-februari-iran/glob.json`.
 
 ## Suara
 ElevenLabs `eleven_v4`, suara "Shahrul - Energetic Social Media Creator" (`1uDSnuWUOvbosqTWAzfW`),
@@ -39,3 +40,6 @@ arahan `[serious, confident news narration, brisk pace]`. Masa setiap perkataan 
 - Peta: Natural Earth (domain awam), world-atlas, lampu malam NASA.
 - Gambar Maduro: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Nicolas_Maduro_on_board_the_USS_Iwo_Jima.jpg), domain awam, tentera AS, 3 Jan 2026.
 - Fakta Januari: [PBS](https://www.pbs.org/newshour/world/how-u-s-forces-captured-venezuelan-leader-nicolas-maduro-in-caracas).
+- Gambar Khamenei: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ali_Khamenei_2025_(3x4_cropped).jpg), Khamenei.ir, CC BY 4.0 (kredit wajib), Jun 2025.
+- Fakta Februari: serangan dan kematian Khamenei 28 Feb 2026 ([NPR](https://www.npr.org/2026/02/28/nx-s1-5730158/israel-iran-strikes-trump)).
+- Brent: $72.48 pada 27 Feb ([PFL](https://pflpetroleum.com/reports/petroleum-daily-report-2-27-2026/)), sekitar $118 akhir Mac ([Wikipedia](https://en.wikipedia.org/wiki/2026_Iran_war_fuel_crisis)). Jangan tulis "paras tertinggi": harga spot dilaporkan lebih tinggi pada April.

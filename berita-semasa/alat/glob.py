@@ -81,6 +81,43 @@ def kamera(t):
     f = lambda n: kunci([[c['t'], c[n]] for c in k if n in c], t)
     return f('lon'), f('lat'), float(np.exp(kunci([[c['t'], np.log(c['r'])] for c in k if 'r' in c], t))), f('cy')
 
+def lapisan(out, t, proj, R):
+    """Animasi atas glob: garis (lengkung serangan), letupan (gelang), palang (garisan sekatan)."""
+    C = G['cfg']; bgr = lambda h: np.array([int(h.lstrip('#')[i:i + 2], 16) for i in (4, 2, 0)], np.float32) / 255
+    def tambah(m, c, lebar, kuat=1.0):
+        nonlocal out
+        m = m.astype(np.float32) / 255
+        g = cv2.resize(cv2.GaussianBlur(cv2.resize(m, (W // 2, H // 2)), (0, 0), lebar), (W, H))
+        out = out * (1 - m[..., None] * kuat) + m[..., None] * kuat * (c * .6 + .4) + g[..., None] * c * kuat * 1.1
+    def garis(a, b, u0, u1, angkat):
+        a, b = xyz(np.array([a], float))[0], xyz(np.array([b], float))[0]; w = np.arccos(np.clip(a @ b, -1, 1))
+        u = np.linspace(u0, u1, 90)[:, None]
+        v = (np.sin((1 - u) * w) * a + np.sin(u * w) * b) / np.sin(w) * (1 + angkat * np.sin(np.pi * u))
+        q, p = proj(v); return p[(q[:, 2] > 0) | (np.hypot(q[:, 0], q[:, 1]) > 1)]
+    for g in C.get('garis', []):
+        u = float(smooth((t - g['mula']) / (g['tiba'] - g['mula']))); ekor = float(np.clip((t - g['tiba']) / .45, 0, 1))
+        if u <= 0 or ekor >= 1: continue
+        p = garis(g['dari'], g['ke'], ekor, max(u, ekor + .01), g.get('angkat', .22)); m = np.zeros((H, W), np.uint8)
+        if len(p) > 1:
+            cv2.polylines(m, [np.int32(p * 16)], False, 255, 7, cv2.LINE_AA, 4)
+            if u < 1: cv2.circle(m, tuple(int(x * 16) for x in p[-1]), 12 * 16, 255, -1, cv2.LINE_AA, 4)
+            tambah(m, bgr(g['warna']), 7)
+    for l in C.get('letupan', []):
+        u = (t - l['t']) / l.get('tempoh', .7)
+        if not 0 < u < 1: continue
+        q, p = proj(xyz(np.array([l['di']], float)))
+        if q[0, 2] < 0: continue
+        m = np.zeros((H, W), np.uint8); c = tuple(int(x * 16) for x in p[0]); e = 1 - (1 - u) ** 3
+        cv2.circle(m, c, int((12 + 95 * e) * 16), 255, max(1, int(13 * (1 - u))), cv2.LINE_AA, 4)
+        cv2.circle(m, c, int(44 * (1 - u) * 16), 255, -1, cv2.LINE_AA, 4)
+        tambah(m, bgr(l.get('warna', '#FFB020')), 13, 1 - u ** 2)
+    for b in C.get('palang', []):
+        u = float(np.clip((t - b['t']) / .25, 0, 1))
+        if u <= 0: continue
+        m = np.zeros((H, W), np.uint8); cv2.polylines(m, [np.int32(garis(b['dari'], b['ke'], 0, max(u, .01), 0) * 16)], False, 255, 16, cv2.LINE_AA, 4)
+        tambah(m, bgr(b.get('warna', '#FF2D20')), 9)
+    return out
+
 def bingkai(t):
     lon, lat, R, cy = kamera(t); cx = W / 2; M = rot(lon, lat)
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
@@ -154,6 +191,7 @@ def bingkai(t):
     bg += atm[..., None] * biru
     ins = inside[..., None]
     out = bg * (1 - ins) + (col + rim * biru) * ins + glow * (1 - .8 * muka_m)
+    out = lapisan(out, t, proj, R)
     # gelapkan atas dan bawah untuk tulisan
     v = np.ones(H, np.float32); y = np.arange(H)
     v *= 1 - .62 * np.clip(1 - y / 420, 0, 1); v *= 1 - .72 * np.clip((y - 1020) / 420, 0, 1)
@@ -174,7 +212,7 @@ if __name__ == '__main__':
         cv2.imwrite(sys.argv[k + 2], np.hstack([cv2.resize(bingkai(float(t))[0], (540, 960), interpolation=cv2.INTER_AREA) for t in sys.argv[k + 1].split(',')])); sys.exit()
     N = round(cfg['durasi'] * FPS); pins = []
     ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
-        '-c:v', 'libx264', '-preset', 'fast', '-crf', '14', '-g', '1', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
+        '-c:v', 'libx264', '-preset', 'fast', '-crf', '18', '-g', '1', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
     with Pool(4, init, (cfg,)) as pool:
         for i, (b, p) in enumerate(pool.imap(kerja, range(N), 2)):
             ff.stdin.write(b); pins.append(p)

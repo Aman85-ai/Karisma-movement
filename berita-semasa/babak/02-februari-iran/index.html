@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Goodbye 2026 - Babak 2: Februari, perang Iran</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root { --malam: #04070f; --putih: #ffffff; --emas: #ffc53d; --merah: #ff4b40; --malap: #8d9bb5; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--malam); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; color: var(--putih); font-family: "Montserrat", sans-serif; }
+      #glob { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 0; }
+      .lapis { position: absolute; inset: 0; }
+      .tebal { font-family: "Archivo Black", sans-serif; }
+
+
+      #hud { z-index: 4; }
+      #hud::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 520px; background: linear-gradient(rgba(4, 7, 15, .9) 0%, rgba(4, 7, 15, .82) 62%, rgba(4, 7, 15, 0) 100%); }
+      #hud-isi { position: absolute; top: 196px; left: 80px; right: 80px; }
+      #hud-baris { display: flex; align-items: baseline; gap: 22px; }
+      #hud-bulan { font-size: 118px; line-height: 1; color: var(--emas); letter-spacing: -2px; }
+      #hud-tahun { font-size: 52px; font-weight: 700; letter-spacing: 2px; }
+      #hud-garis { display: flex; gap: 10px; margin-top: 20px; }
+      #hud-garis i { display: block; flex: 1; height: 10px; border-radius: 5px; background: rgba(255, 255, 255, .2); overflow: hidden; }
+      #hud-garis b { display: block; width: 100%; height: 100%; background: var(--emas); transform-origin: 0 50%; }
+
+      .pin { position: absolute; width: 0; height: 0; }
+      .pin .titik { position: absolute; left: -11px; top: -11px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 7px rgba(150, 0, 0, .9); }
+      .pin-nama { position: absolute; padding: 9px 20px; border-radius: 10px; background: #fff; color: #10131c; font-size: 32px; font-weight: 700; letter-spacing: 2px; white-space: nowrap; }
+      #label, #selat { z-index: 3; }
+      #label-iran { position: absolute; left: 400px; top: 596px; width: 300px; text-align: center; font-size: 84px; letter-spacing: 2px; text-shadow: 0 4px 18px rgba(70, 0, 0, .9); }
+      #ditutup { position: absolute; left: 640px; top: 760px; padding: 10px 26px 12px; background: #c8201a; border-radius: 12px; font-size: 54px; letter-spacing: 1px; }
+
+      #minyak { z-index: 4; }
+      #minyak-kad { position: absolute; left: 80px; right: 80px; top: 880px; padding: 24px 34px 26px; background: rgba(4, 8, 18, .92); border: 3px solid var(--emas); border-radius: 22px; }
+      #minyak-tajuk { font-size: 32px; font-weight: 700; letter-spacing: 2px; color: var(--emas); }
+      #minyak-baris { display: flex; align-items: flex-end; justify-content: space-between; margin-top: 8px; }
+      #minyak-baris .kecil { font-size: 28px; font-weight: 700; color: #c3cde0; }
+      #minyak-dulu .tebal { font-size: 76px; line-height: 1.1; }
+      #minyak-kini { text-align: right; }
+      #minyak-kini .tebal { font-size: 132px; line-height: 1; color: #ff6a5f; letter-spacing: -3px; font-variant-numeric: tabular-nums; }
+      #anak-panah { width: 190px; height: 110px; margin-bottom: 22px; }
+
+      #tarikh { z-index: 4; }
+      #tarikh-kotak { position: absolute; left: 80px; top: 880px; width: 330px; padding: 24px 0 20px; text-align: center; background: rgba(4, 8, 18, .88); border: 3px solid var(--merah); border-radius: 22px; }
+      #tarikh-hari { font-size: 170px; line-height: .95; }
+      #tarikh-bulan { font-size: 36px; font-weight: 700; letter-spacing: 3px; color: var(--emas); }
+
+      #foto { z-index: 5; }
+      #foto-bingkai { position: absolute; right: 78px; top: 752px; width: 352px; padding: 16px 16px 14px; background: #f6f3ec; color: #14161d; box-shadow: 0 26px 60px rgba(0, 0, 0, .7); }
+      #foto-bingkai img { display: block; width: 320px; height: 300px; object-fit: cover; object-position: 50% 12%; }
+      #foto-nama { margin-top: 14px; font-size: 32px; line-height: 1.1; text-align: center; }
+      #foto-kredit { margin-top: 6px; font-size: 21px; font-weight: 700; text-align: center; color: #4a4f5c; }
+
+      #akaun { z-index: 4; }
+      #akaun-nama { position: absolute; left: 0; right: 0; top: 1400px; text-align: center; font-size: 30px; font-weight: 700; letter-spacing: 1px; color: #c3cde0; }
+
+      #kapsyen { z-index: 6; }
+      .ayat { position: absolute; left: 70px; right: 70px; top: 1206px; text-align: center; font-size: 66px; line-height: 1.12; text-transform: uppercase; text-shadow: 0 4px 22px rgba(0, 0, 0, .95); opacity: 0; }
+      .ayat span { display: inline-block; margin: 0 .16em; color: var(--malap); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="8.8" data-width="1080" data-height="1920" data-fps="30">
+      <video id="glob" class="clip" src="assets/glob-malam-glob.mp4" muted playsinline data-start="0" data-duration="8.8" data-track-index="0"></video>
+      <audio id="suara" src="assets/suara.wav" data-start="0.2" data-duration="7.6" data-track-index="9"></audio>
+
+      <div id="hud" class="clip lapis" data-start="0" data-duration="8.8" data-track-index="2">
+        <div id="hud-isi">
+          <div id="hud-baris"><div id="hud-bulan" class="tebal">FEB</div><div id="hud-tahun">2026</div></div>
+          <div id="hud-garis"><i><b></b></i><i><b id="hud-isi-2"></b></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+
+      <div id="tarikh" class="clip lapis" data-start="1" data-duration="4.1" data-track-index="4">
+        <div id="tarikh-kotak"><div id="tarikh-hari" class="tebal">28</div><div id="tarikh-bulan">FEBRUARI</div></div>
+      </div>
+
+      <div id="label" class="clip lapis" data-start="2.7" data-duration="2.2" data-track-index="3">
+        <div id="label-iran" class="tebal">IRAN</div>
+        <div class="pin" id="pin-tehran" style="left:459px;top:497px"><div class="titik" id="titik-tehran"></div><div class="pin-nama" id="nama-tehran" style="left:30px;top:-76px">TEHRAN</div></div>
+      </div>
+
+      <div id="foto" class="clip lapis" data-start="3.3" data-duration="1.8" data-track-index="5">
+        <div id="foto-bingkai" data-layout-allow-overlap>
+          <img id="foto-khamenei" src="assets/khamenei.jpg" alt="Ali Khamenei, gambar fail Jun 2025" />
+          <div id="foto-nama" class="tebal">KHAMENEI</div>
+          <div id="foto-kredit" data-layout-ignore>Gambar fail 2025<br />Khamenei.ir, CC BY 4.0</div>
+        </div>
+      </div>
+
+      <div id="selat" class="clip lapis" data-start="5.1" data-duration="3.7" data-track-index="3">
+        <div class="pin-nama" id="nama-hormuz" style="left:640px;top:694px">SELAT HORMUZ</div>
+        <div id="ditutup" class="tebal">DITUTUP</div>
+      </div>
+
+      <div id="minyak" class="clip lapis" data-start="6.2" data-duration="2.6" data-track-index="4">
+        <div id="minyak-kad">
+          <div id="minyak-tajuk">MINYAK MENTAH BRENT, SETONG</div>
+          <div id="minyak-baris">
+            <div id="minyak-dulu"><div class="tebal">$72</div><div class="kecil">Sebelum perang</div></div>
+            <svg id="anak-panah" viewBox="0 0 190 110" fill="none" stroke="#ff6a5f" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><path id="garis-panah" d="M8 98 L62 66 L98 80 L176 16 M128 12 L178 14 L172 62" pathLength="1" stroke-dasharray="1" /></svg>
+            <div id="minyak-kini"><div class="tebal" id="harga">$118</div><div class="kecil">Akhir Mac 2026</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="akaun" class="clip lapis" data-start="0" data-duration="8.8" data-track-index="6"><div id="akaun-nama">@penulis_berita_semasa</div></div>
+
+      <div id="kapsyen" class="clip lapis tebal" data-start="0" data-duration="8.8" data-track-index="7" data-track-kind="captions">
+        <div class="ayat" id="a1" data-m="0.2" data-h="1.08"><span data-t="0.25" data-w="emas">Februari,</span></div>
+        <div class="ayat" id="a2" data-m="1.1" data-h="3.36"><span data-t="1.13">Amerika</span><span data-t="1.69">dan</span><span data-t="1.85">Israel</span><br /><span data-t="2.41" data-w="merah">serang</span><span data-t="2.81" data-w="merah">Iran</span></div>
+        <div class="ayat" id="a3" data-m="3.38" data-h="4.8"><span data-t="3.45">Khamenei</span><br /><span data-t="4.0" data-w="merah">terbunuh</span></div>
+        <div class="ayat" id="a4" data-m="4.82" data-h="6.28"><span data-t="4.89">Selat</span><span data-t="5.17">Hormuz</span><br /><span data-t="5.65" data-w="merah">ditutup,</span></div>
+        <div class="ayat" id="a5" data-m="6.3" data-h="8.8"><span data-t="6.33">harga</span><span data-t="6.65">minyak</span><br /><span data-t="7.09" data-w="emas">melambung</span></div>
+      </div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const warna = { emas: "#ffc53d", merah: "#ff6a5f" };
+
+      // Kaunter bulan: JAN penuh, FEB mula berjalan
+      tl.fromTo("#hud-bulan", { y: 46, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, 0);
+      tl.fromTo("#hud-isi-2", { scaleX: 0 }, { scaleX: 1, duration: 8.3, ease: "none" }, 0.2);
+
+      // Serangan: cap tarikh, kemudian gegaran kecil bila letupan pertama (2.75s)
+      tl.fromTo("#tarikh-kotak", { opacity: 0, scale: 1.7, rotation: -12 }, { opacity: 1, scale: 1, rotation: -4, duration: 0.32, ease: "power4.in" }, 1.05);
+      tl.to("#glob", { keyframes: [{ x: -14, y: 9 }, { x: 12, y: -8 }, { x: -7, y: 5 }, { x: 4, y: -3 }, { x: 0, y: 0 }], duration: 0.4, ease: "none" }, 2.75);
+      tl.fromTo("#glob", { scale: 1.03 }, { scale: 1.03, duration: 8.7, ease: "none" }, 0);
+      tl.fromTo("#label-iran", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 3.0);
+      tl.fromTo("#titik-tehran", { scale: 0 }, { scale: 1, duration: 0.3, ease: "back.out(2.5)" }, 3.15);
+      tl.fromTo("#nama-tehran", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, 3.2);
+      tl.fromTo("#foto-bingkai", { opacity: 0, y: 420, rotation: 18 }, { opacity: 1, y: 0, rotation: 5, duration: 0.45, ease: "back.out(1.25)" }, 3.38);
+      tl.to("#foto-bingkai", { rotation: 3.6, scale: 1.03, duration: 0.95, ease: "none" }, 3.83);
+
+      // Zum ke Selat Hormuz
+      tl.to("#label", { opacity: 0, duration: 0.14 }, 4.74);
+      tl.to("#foto-bingkai", { x: 620, rotation: 16, duration: 0.28, ease: "power3.in" }, 4.78);
+      tl.to("#tarikh-kotak", { x: -520, duration: 0.28, ease: "power3.in" }, 4.78);
+      tl.fromTo("#nama-hormuz", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, 5.35);
+      tl.fromTo("#ditutup", { opacity: 0, scale: 1.8, rotation: -10 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.26, ease: "power4.in" }, 5.62);
+
+      // Harga minyak
+      tl.fromTo("#minyak-kad", { opacity: 0, y: 120 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 6.25);
+      tl.fromTo("#garis-panah", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.8, ease: "power2.inOut" }, 6.6);
+      const harga = { v: 72 }, el = document.getElementById("harga");
+      tl.fromTo(harga, { v: 72 }, { v: 118, duration: 0.9, ease: "power2.inOut", onUpdate: () => { el.textContent = "$" + Math.round(harga.v); } }, 6.6);
+      tl.fromTo("#harga", { scale: 1 }, { scale: 1.08, duration: 0.12, yoyo: true, repeat: 1, transformOrigin: "100% 60%" }, 7.5);
+
+      // Kapsyen menyala ikut suara
+      document.querySelectorAll(".ayat").forEach((a) => {
+        const m = +a.dataset.m, h = +a.dataset.h;
+        tl.fromTo(a, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, m);
+        a.querySelectorAll("span").forEach((s) => {
+          tl.to(s, { color: warna[s.dataset.w] || "#ffffff", duration: 0.08 }, +s.dataset.t);
+          tl.fromTo(s, { scale: 1 }, { scale: 1.09, duration: 0.08, yoyo: true, repeat: 1, immediateRender: false }, +s.dataset.t);
+        });
+        if (h < 8.8) tl.set(a, { opacity: 0 }, h);
+      });
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
