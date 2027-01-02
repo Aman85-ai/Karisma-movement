@@ -53,5 +53,6 @@
 
 ## Video berita semasa (`berita-semasa/`, TikTok @penulis_berita_semasa)
 - Pengguna **tidak mahu lagi gaya glob** (2 Jan 2027). Gaya semasa: **kolaj kertas** dengan foto sebenar berlesen bebas; kredit foto dalam kapsyen TikTok.
+- **Guna skill `/video-kolaj`** untuk setiap video berita (cara kerja, alatan, templat). Projek baru: `bash .claude/skills/video-kolaj/mula.sh berita-semasa/<nama>`.
 - Contoh dan cara bina: `berita-semasa/perang-kembali/NOTA.md` (`bina.py`, `alat/potong.py` untuk keratan foto, `alat/bunyi.py` untuk kesan bunyi).
 - Tiada apa-apa tentang Karisma Car Rental dalam video berita kecuali jika diminta.

@@ -1,6 +1,6 @@
 ---
 name: video-rekap
-description: Buat video rekap berita TikTok 9:16 gaya "Glob 365 Hari" (glob malam 3D, negara timbul menyala, foto berita sebenar, kapsyen ikut suara lelaki Melayu, kesan bunyi kecil, cover) untuk @penulis_berita_semasa. Guna bila pengguna minta video rekap tahunan atau bulanan, video berita dunia atas peta atau glob, "goodbye/welcome tahun", atau video seperti Goodbye 2026. Skrip wajib diluluskan pengguna sebelum apa-apa dibina.
+description: Gaya lama "Glob 365 Hari" (glob malam 3D, negara menyala) untuk video rekap @penulis_berita_semasa. Pengguna tidak mahu lagi gaya glob (2 Jan 2027), jadi guna skill video-kolaj untuk video berita. Guna skill ini hanya jika pengguna sendiri minta glob semula atau mahu mengubah video Goodbye 2026. Skrip wajib diluluskan pengguna sebelum apa-apa dibina.
 ---
 
 # Video rekap berita (gaya Glob 365 Hari)

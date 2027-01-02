@@ -1,0 +1,6 @@
+foto/asal/
+video/renders/
+video/snapshots/
+video/.hyperframes/
+node_modules/
+__pycache__/
