@@ -34,3 +34,8 @@ Suara yang tiada (`suara/<babak>.mp3`) dibiarkan senyap dengan masa anggaran. Le
 
 ## Suara
 Versi pertama guna Amirul; pengguna rasa terlalu kasar dan laju. Diganti dengan **Imran**, arahan `[calm, warm news narration, slow relaxed pace]` (Kashmir: `calm, respectful`). Skrip sama. Rakaman Amirul masih ada dalam sejarah git. Pelan percuma kadang-kadang sibuk: cuba semula beberapa minit kemudian.
+
+## Iklan penutup (pilihan)
+Diminta pengguna 2 Jan 2027: poster Karisma Car Rental, 8.4 saat, disambung selepas soalan penutup. Versi tanpa iklan kekal.
+`iklan/` ialah projek HyperFrames kecil. Render ke `renders/iklan-v.mp4`, kemudian `python3 iklan/gabung.py`; peta tidak perlu dirender semula.
+Lesen: pelan percuma ElevenLabs tidak membenarkan kegunaan komersial, dan naik taraf kemudian tidak meliputi audio lama (pusat bantuan ElevenLabs). Jana semula suara dalam pelan berbayar sebelum pos versi iklan.
