@@ -35,6 +35,11 @@
   Render semua: `bash promo-video/render-semua.sh`.
 - `kartun/src/lib/toon.js` dan `characters.js` datang dari repo peribadi `Aman85-ai/karisma-kartun` dan **tidak di-commit** ke repo ini.
 
+## Pos media sosial dan Google Business
+- Guna skill `karisma-pos-sosial` (`.claude/skills/karisma-pos-sosial/`) untuk pos ke Facebook, TikTok dan Google Business, serta semak atau baiki profil Google.
+- Tunjuk draf dan tunggu kelulusan sebelum pos. Video ringkas boleh disalin daripada `promo-video/fb-ringkas/`.
+- Repo ini awam: jangan commit ID akaun, token, statistik atau maklumat pelanggan.
+
 ## HyperFrames: video HTML → MP4 (alat utama untuk video baru)
 - **Setiap permintaan video, animasi, motion graphics, video promosi, kapsyen atau tajuk animasi: guna skill `/hyperframes` dahulu**
   (skill rasmi HeyGen, v0.9.20, dalam `.claude/skills/`: `hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `media-use`).
