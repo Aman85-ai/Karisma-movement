@@ -50,3 +50,8 @@
   Muzik latar: fail audio pengguna, atau jana dengan FFmpeg. Jangan guna lagu berhak cipta.
 - CLI menghantar telemetri penggunaan. Pengguna boleh matikan dengan `npx hyperframes telemetry disable` atau `HYPERFRAMES_NO_TELEMETRY=1`.
 - Kemas kini kemudian: `npx hyperframes update` (CLI + skill). Salin semula skill dari `~/.claude/skills/` ke `.claude/skills/` dan commit.
+
+## Video berita semasa (`berita-semasa/`, TikTok @penulis_berita_semasa)
+- Pengguna **tidak mahu lagi gaya glob** (2 Jan 2027). Gaya semasa: **kolaj kertas** dengan foto sebenar berlesen bebas; kredit foto dalam kapsyen TikTok.
+- Contoh dan cara bina: `berita-semasa/perang-kembali/NOTA.md` (`bina.py`, `alat/potong.py` untuk keratan foto, `alat/bunyi.py` untuk kesan bunyi).
+- Tiada apa-apa tentang Karisma Car Rental dalam video berita kecuali jika diminta.
