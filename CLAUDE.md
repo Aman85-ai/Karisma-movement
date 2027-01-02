@@ -39,6 +39,7 @@
 - **Setiap permintaan video, animasi, motion graphics, video promosi, kapsyen atau tajuk animasi: guna skill `/hyperframes` dahulu**
   (skill rasmi HeyGen, v0.9.20, dalam `.claude/skills/`: `hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `media-use`).
   Projek lama `promo-video/` (render.py + kartun) kekal untuk video Karisma yang sedia ada.
+- Gaya video berita sedia ada: `/papan-berita` (satu berita, jalan cerita pantas, soalan YA/TIDAK) dan `/video-rekap` (rekap banyak berita atas glob).
 - Persediaan sesi: `bash tools/setup-hyperframes.sh` (pasang CLI `hyperframes@0.9.20` + semak sistem).
   Untuk render pantas dalam sesi awan:
   `export HYPERFRAMES_BROWSER_PATH=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell`
