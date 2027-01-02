@@ -1,0 +1,32 @@
+{
+  "tajuk": "Contoh gaya Papan Berita",
+  "tempoh": 24.8,
+  "akaun": "@penulis_berita_semasa",
+  "kulit": {"atas": "RAHSIA VIDEO", "bawah": "SUSAH NAK SKIP"},
+  "babak": [
+    {"jenis": "hook", "mula": 0, "tamat": 2.2, "gaya": "api", "atas": "RAHSIA VIDEO", "bawah": "YANG SUSAH NAK SKIP"},
+    {"jenis": "latar", "mula": 2.2, "tamat": 4, "gaya": "senja", "tajuk": "2 SAAT PERTAMA"},
+    {"jenis": "telefon", "mula": 4, "tamat": 6.6, "nama": "SIAPA?", "sub": "Nombor tidak dikenali", "huruf": "?"},
+    {"jenis": "foto", "mula": 6.6, "tamat": 9, "gambar": "watak-a.jpg", "nama": "WATAK PERTAMA", "sub": "SIAPA DIA?"},
+    {"jenis": "foto", "mula": 9, "tamat": 11, "gambar": "watak-b.jpg", "nama": "WATAK KEDUA"},
+    {"jenis": "mikrofon", "mula": 11, "tamat": 13, "tajuk": "SEBUT SUMBER"},
+    {"jenis": "peta", "mula": 13, "tamat": 16, "pusat": [102.2, 4.6], "lebar": 9, "fokus": ["Malaysia"],
+     "laluan": [{"dari": [101.69, 3.14], "ke": [102.25, 6.12], "masa": 14.3, "tempoh": 1.1}],
+     "label": [{"di": [101.69, 3.14], "teks": "KUALA LUMPUR", "masa": 13.9}, {"di": [102.25, 6.12], "teks": "KOTA BHARU", "masa": 15.2}]},
+    {"jenis": "neraca", "mula": 16, "tamat": 18.3, "kiri": "VERSI A", "kanan": "VERSI B", "tajuk": "DUA VERSI"},
+    {"jenis": "tiket", "mula": 18.3, "tamat": 20.8, "kepala": "TIKET CONTOH", "cop": "BATAL", "kad": ["ISNIN", "SELASA", "RABU", "KHAMIS", "JUMAAT"], "tajuk": "KESAN PADA ORANG"},
+    {"jenis": "soalan", "mula": 20.8, "tamat": 24.8, "gambar": "watak-a.jpg", "butang": ["YA", "TIDAK"], "butang_masa": 22.2}
+  ],
+  "ayat": [
+    [0.1, 2.0, "Kenapa video macam ini susah nak skip?"],
+    [2.3, 3.8, "Dua saat pertama terus masuk cerita."],
+    [4.1, 6.3, "Kemudian timbul tanda tanya. Siapa yang call?"],
+    [6.7, 8.8, "Baru kita kenalkan watak pertama,"],
+    [9.1, 10.8, "dan lawannya, watak kedua."],
+    [11.1, 12.8, "Setiap dakwaan, sebut sumbernya."],
+    [13.1, 15.8, "Peta tunjuk di mana ia berlaku, dari sini ke sini."],
+    [16.1, 18.1, "Kalau ada dua versi, timbang dua-dua."],
+    [18.4, 20.6, "Lepas itu, apa kesannya pada orang biasa?"],
+    [20.9, 23.4, "Jadi, awak suka gaya ini? Ya atau tidak?"]
+  ]
+}

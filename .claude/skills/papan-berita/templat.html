@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>@@TAJUK@@</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Anton"; src: url("assets/fonts/Anton-Regular.ttf"); }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0b0d12; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; color: #fff; font-family: "Poppins", sans-serif; }
+      .lapis, .penuh { position: absolute; inset: 0; overflow: hidden; }
+      .penuh { width: 100%; height: 100%; object-fit: cover; }
+      .anton { font-family: "Anton", sans-serif; font-weight: 400; text-transform: uppercase; line-height: 1.16; white-space: nowrap; }
+      .tajuk { position: absolute; left: 0; right: 0; top: 250px; text-align: center; text-shadow: 0 6px 26px rgba(0, 0, 0, .75); }
+      .gelapatas { position: absolute; inset: 0; background: linear-gradient(rgba(5, 7, 12, .55), rgba(5, 7, 12, 0) 34%, rgba(5, 7, 12, 0) 66%, rgba(5, 7, 12, .45)); }
+
+      .hook { position: absolute; left: 0; right: 0; top: 190px; display: flex; flex-direction: column; align-items: center; rotate: -2.5deg; }
+      .hook.tengah { top: 800px; }
+      .hook div { padding: 4px 34px 8px; box-shadow: 0 14px 34px rgba(0, 0, 0, .4); }
+      .hook .putih { background: #fff; color: #0c0d10; z-index: 1; }
+      .hook .merah { background: #c5121f; color: #fff; margin-top: -8px; }
+
+      #papan { background: #eceef1; }
+      #dunia { position: absolute; left: 0; top: 0; transform-origin: 0 0; background: repeating-linear-gradient(0deg, rgba(110, 125, 150, .1) 0 2px, transparent 2px 170px), repeating-linear-gradient(90deg, rgba(110, 125, 150, .1) 0 2px, transparent 2px 170px); }
+      .vignet { position: absolute; inset: 0; background: radial-gradient(ellipse 75% 62% at 50% 45%, rgba(255, 255, 255, .25) 0%, rgba(255, 255, 255, 0) 55%, rgba(50, 55, 65, .55) 115%); }
+      .kad { position: absolute; width: 810px; height: 810px; }
+      .kadisi { position: absolute; inset: 0; }
+      .bingkai { position: absolute; inset: 0; border: 15px solid #0e1014; border-radius: 38px; overflow: hidden; background: #2b313c; box-shadow: 0 26px 50px rgba(20, 25, 35, .38); }
+      .bingkai img, .bingkai video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .pin { position: absolute; left: 50%; top: -14px; width: 38px; height: 38px; margin-left: -19px; border-radius: 50%; box-shadow: inset 6px 6px 9px rgba(255, 255, 255, .55), 4px 10px 10px rgba(0, 0, 0, .4); }
+      .plat { position: absolute; left: 0; right: 0; text-align: center; color: #fff; }
+      .plat span { display: inline-block; padding: 6px 32px 10px; background: #14171d; border-radius: 8px; box-shadow: 0 10px 22px rgba(20, 25, 35, .35); }
+      .kreditkad { position: absolute; left: 0; right: 0; top: 822px; text-align: center; font-size: 26px; font-weight: 600; letter-spacing: 1px; color: #3b414d; }
+      .butang { position: absolute; top: 862px; width: 385px; height: 200px; border-radius: 30px; display: grid; place-items: center; font-size: 128px; color: #fff; box-shadow: 0 16px 30px rgba(20, 25, 35, .35); }
+
+      .meja { position: absolute; inset: 0; background: radial-gradient(circle at 88% 52%, rgba(255, 214, 150, .75), rgba(190, 100, 40, .28) 20%, transparent 46%), repeating-linear-gradient(3deg, rgba(0, 0, 0, .25) 0 6px, transparent 6px 34px), linear-gradient(#170b08, #3a1a12 55%, #1a0c09); }
+      .kertas { position: absolute; left: -330px; top: 360px; width: 620px; height: 860px; rotate: -14deg; background: repeating-linear-gradient(0deg, #e9e7ef 0 34px, #8f8c9c 34px 39px); border: 50px solid #e9e7ef; box-shadow: 0 20px 50px rgba(0, 0, 0, .6); }
+      .fon { position: absolute; left: 250px; top: 330px; width: 580px; height: 1060px; }
+      .skrin { position: absolute; inset: 0; border-radius: 62px; border: 12px solid #05060a; outline: 4px solid #3a3f4c; background: linear-gradient(#0a1c4d, #050a1c 50%, #04060d); box-shadow: 26px 34px 60px rgba(0, 0, 0, .75); display: flex; flex-direction: column; align-items: center; padding-top: 74px; }
+      .kecilfon { font-size: 36px; font-weight: 500; color: #dfe6f6; }
+      .namafon { text-shadow: 0 0 24px rgba(160, 200, 255, .7); }
+      .bulat { position: relative; width: 250px; height: 250px; margin: 54px 0 42px; }
+      .bulat i { position: absolute; inset: 0; border: 4px solid #8fb4ff; border-radius: 50%; opacity: 0; }
+      .bulat div { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; background: #2456c4; display: grid; place-items: center; }
+      .bulat b { font-size: 140px; } .bulat img { width: 100%; height: 100%; object-fit: cover; }
+      .jawab { position: absolute; bottom: 86px; left: 70px; right: 70px; display: flex; justify-content: space-between; }
+      .jawab span { width: 136px; height: 136px; border-radius: 50%; display: grid; place-items: center; }
+      .jawab svg { width: 74px; fill: #fff; }
+
+      .tirai { position: absolute; inset: 0; background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .05) 0 14px, transparent 14px 70px, rgba(0, 0, 0, .18) 70px 92px), linear-gradient(#071250, #0d1f78 60%, #08124a); }
+      .podium { position: absolute; left: 90px; right: 90px; top: 1240px; height: 800px; background: repeating-linear-gradient(90deg, rgba(0, 0, 0, .13) 0 8px, transparent 8px 60px), linear-gradient(#7d3a22, #4b2013); box-shadow: 0 -38px 0 0 #96492c, 0 -46px 40px rgba(0, 0, 0, .5); }
+      .mik { position: absolute; width: 150px; height: 720px; }
+      .mik .batang { position: absolute; left: 70px; top: 170px; width: 11px; height: 520px; background: linear-gradient(90deg, #d8dbe2, #6a6e78); rotate: var(--r); transform-origin: 50% 0; }
+      .mik .kepala { position: absolute; left: 34px; top: 0; width: 82px; height: 104px; border-radius: 42px 42px 26px 26px; background: radial-gradient(circle at 35% 30%, #565b66, #14161b 70%); }
+      .mik .kotak { position: absolute; left: 6px; top: 88px; width: 138px; height: 96px; border-radius: 10px; display: grid; place-items: center; box-shadow: 0 12px 18px rgba(0, 0, 0, .4); }
+      .kilat { position: absolute; width: 240px; height: 240px; border-radius: 50%; opacity: 0; background: radial-gradient(circle, #fff, rgba(200, 220, 255, .5) 25%, transparent 65%); }
+
+      .lantai { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 22% at 100% 72%, rgba(255, 150, 70, .6), transparent), linear-gradient(#060608 0 66%, #33222b 66.2%, #171019); }
+      .tiang { position: absolute; left: 524px; top: 640px; width: 32px; height: 690px; background: linear-gradient(90deg, #fbe08f, #b9811c 60%, #7c5410); }
+      .galang { position: absolute; left: 205px; top: 634px; width: 670px; height: 18px; border-radius: 9px; background: linear-gradient(#ffe79a, #b57d18); }
+      .bola { position: absolute; left: 506px; top: 608px; width: 68px; height: 68px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff1b8, #c08a20 65%); }
+      .tapak { position: absolute; left: 370px; top: 1316px; width: 340px; height: 74px; border-radius: 50% 50% 16px 16px; background: linear-gradient(#e7b748, #6e4109); }
+      .dulang { position: absolute; top: 643px; width: 300px; height: 330px; } .dulang svg { width: 300px; }
+      .beban { position: absolute; left: 50%; bottom: 82px; translate: -50% 0; padding: 12px 22px; border-radius: 10px; box-shadow: 0 10px 20px rgba(0, 0, 0, .5); }
+
+      .tiket { position: absolute; left: 110px; width: 860px; height: 300px; background: #f5f3ee; border-radius: 16px; overflow: hidden; color: #14161b; box-shadow: 0 20px 34px rgba(0, 0, 0, .55); }
+      .jalur { height: 62px; padding: 8px 30px; font-size: 32px; font-weight: 700; letter-spacing: 3px; color: #fff; }
+      .isitiket { height: 238px; padding: 14px 30px; }
+      .bar { position: absolute; right: 28px; top: 84px; width: 130px; height: 190px; background: repeating-linear-gradient(90deg, #14161b 0 5px, transparent 5px 9px, #14161b 9px 18px, transparent 18px 25px); }
+      .cop { position: absolute; left: 350px; top: 64px; } .cop span { display: inline-block; rotate: -6deg; padding: 0 24px 4px; font-size: 78px; color: #b80f1c; border: 9px solid #b80f1c; border-radius: 10px; background: rgba(245, 243, 238, .82); }
+
+      .laut { position: absolute; inset: 0; background: radial-gradient(circle at 50% 45%, #1d4a78, #0c2344 60%, #061226); }
+      .petadunia { position: absolute; left: -540px; top: -960px; width: 2160px; height: 3840px; transform-origin: 1080px 1720px; } .petadunia > svg { position: absolute; inset: 0; width: 2160px; height: 3840px; }
+      .titik { position: absolute; width: 0; height: 0; } .titik b { position: absolute; left: -13px; top: -13px; width: 26px; height: 26px; border-radius: 50%; background: #ff4b40; border: 5px solid #fff; }
+      .titik i { position: absolute; left: -40px; top: -40px; width: 80px; height: 80px; border-radius: 50%; border: 6px solid #ff4b40; opacity: 0; }
+      .labelpeta { position: absolute; width: 0; height: 190px; display: flex; flex-direction: column; align-items: center; } .labelpeta span { padding: 4px 26px 8px; background: #fff; color: #0c0d10; border-radius: 8px; box-shadow: 0 12px 24px rgba(0, 0, 0, .45); } .labelpeta u { width: 5px; flex: 1; margin-bottom: 14px; background: #fff; }
+      .ikon { position: absolute; z-index: 3; width: 110px; height: 110px; } .ikon svg { width: 110px; fill: #14171d; stroke: #fff; stroke-width: 1.4; paint-order: stroke; }
+
+      .gaya-malam { background: radial-gradient(ellipse 90% 30% at 50% 62%, #31508a, transparent), linear-gradient(#060a18, #14264c 62%, #05070f 64%, #0b1426); }
+      .gaya-senja { background: radial-gradient(circle at 50% 54%, #ffd9a0, rgba(240, 130, 80, .55) 16%, transparent 48%), linear-gradient(#4a4f63, #8d7d86 52%, #2f2a35 70%, #14131a); }
+      .gaya-langit { background: radial-gradient(ellipse 70% 12% at 30% 70%, rgba(255, 255, 255, .8), transparent), radial-gradient(ellipse 60% 9% at 80% 56%, rgba(255, 255, 255, .65), transparent), linear-gradient(#3b6fa8, #9fc3df 75%, #d8e5ec); }
+      .gaya-api { background: radial-gradient(circle at 30% 30%, #ffc247, transparent 32%), radial-gradient(circle at 75% 45%, #ff9a2e, transparent 36%), radial-gradient(circle at 45% 70%, #ffb43a, transparent 30%), linear-gradient(#8a2407, #d9540f 50%, #3c0f05); }
+      .gaya-merah { background: radial-gradient(circle at 50% 30%, #a80f1a, #1b0507 62%, #050304); }
+
+      .pil { position: absolute; left: 0; right: 0; top: 1462px; text-align: center; opacity: 0; }
+      .pil p { display: inline-block; padding: 12px 24px; border-radius: 18px; background: #23272f; box-shadow: 0 8px 20px rgba(0, 0, 0, .35); font-size: 48px; font-weight: 700; line-height: 1.2; white-space: nowrap; }
+      .pil span { display: inline-block; margin: 0 .13em; color: #9aa2b0; }
+      #akaun p { position: absolute; left: 0; right: 0; top: 1572px; text-align: center; font-size: 28px; font-weight: 600; }
+      #akaun span { display: inline-block; padding: 4px 18px; border-radius: 12px; background: rgba(20, 23, 29, .82); color: #fff; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="@@TEMPOH@@" data-width="1080" data-height="1920">
+@@BADAN@@
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+@@JS@@
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
